@@ -9,14 +9,14 @@ Tickets are on the dashboard under **Tickets** in the sidebar. The quickest way 
 
 ## Panels
 
-A panel is a message with a button for each kind of ticket. Under **Tickets → Panels** you can:
+A panel is a message with an option for each kind of ticket. Under **Tickets → Panels** you can:
 
-- add up to 25 buttons, each with its own label, emoji, colour and line of text;
-- choose **How members choose**: a button for each kind of ticket, or one **Dropdown** that lists each button with its description, which keeps a long list tidy. You can set the dropdown's text; it is "Choose a subject" otherwise;
-- give a button its own **Opening message**, used instead of the server's for its tickets (Quark Pro). It can use `{member}`, `{category}`, `{ticket}`, `{staff}` and `{reply_time}`;
-- choose **Where tickets open** for each button: a private thread in the panel's channel, or **Open as channels** (see [ticket channels](#ticket-channels));
-- limit a common question to particular buttons, so it is only suggested for their tickets;
-- set the staff roles who answer each button's tickets, and whether only those roles see them;
+- press **Add an option**, up to 25 times, each with its own label, emoji, button colour and line of text;
+- choose **How members choose**: a button for each option, or one **Dropdown** that lists each option with its description, which keeps a long list tidy. You can set the dropdown's text; it is "Choose a subject" otherwise;
+- give an option its own **Opening message**, used instead of the server's for its tickets (Quark Pro). It can use `{member}`, `{category}`, `{ticket}`, `{staff}` and `{reply_time}`;
+- choose **Where tickets open** for each option: a private thread in the panel's channel, or **Open as channels** (see [ticket channels](#ticket-channels)). An option that opens as a channel is always private: **Public** can't be turned on for it;
+- limit a common question to particular options, so it is only suggested for their tickets;
+- set the staff roles who answer each option's tickets, and whether only those roles see them;
 - add a form of up to 5 questions that the member answers before the ticket opens, including file questions;
 - see a preview of the panel exactly as Discord will show it, then **Save and post** (or update the one already posted).
 
@@ -40,15 +40,21 @@ On the dashboard, **Tickets** lists every ticket beside the one you have open. T
 
 When a ticket is closed, Quark posts its transcript to your transcript channel and can ask the member to rate the help they got.
 
+### Opening message
+
+A ticket whose option has no opening message of its own uses the server-wide opening message, under **Tickets → Settings**. After the message, Quark still mentions the option's staff roles, unless the message contains `{staff}`. `{reply_time}` is empty until there are enough tickets to estimate it. An opening message per option needs Quark Pro, and Pro Lite counts as the free plan here.
+
 ## Ticket channels
 
-For servers that reach Discord's limit on threads, a button can open each ticket as a **channel of its own** instead (**Open as channels**). Choose the Discord category they go in, or leave it on the panel channel's category.
+For servers that reach Discord's limit on threads, an option can open each ticket as a **channel of its own** instead (**Open as channels**). Choose the Discord category they go in, or leave it on the panel channel's category.
 
 - Only the member, the people added and the staff roles can see the channel. Server administrators always can. When a ticket is kept to whoever claims it, the other staff roles are taken off.
 - Quark needs **Manage Channels** and **Manage Roles**. Without them, the member is told Quark can't make ticket channels there.
-- Discord allows 50 channels in a category and 500 in a server. When there is no room, the member is told, and staff can close some tickets or choose another category for the button.
-- Dragging a ticket's channel into the category of another button that opens channels moves the ticket to that button, and the ticket says so.
-- A closed ticket's channel is deleted after its transcript is posted. Reopening the ticket makes a new channel.
+- Discord allows 50 channels in a category and 500 in a server. When there is no room, the member is told, and staff can close some tickets or choose another category for the option.
+- Dragging a ticket's channel into the category of another option that opens channels moves the ticket to that option, and the ticket says so. If no option opens channels in that category, nothing changes.
+- Moving a channel ticket to another option with `/ticket move` or **More actions → Move** renames its channel and moves it into that option's category.
+- When a ticket that opened as a channel is closed, Quark posts the transcript and then deletes the channel. If no transcript channel is set, or the transcript couldn't be posted, the channel is kept. Merging a channel ticket into another deletes its channel. Reopening makes a new channel.
+- A ticket that opened as a channel can only be reopened, or have its transcript fetched, from the dashboard.
 - A ticket channel is always private.
 
 ## Settings
@@ -57,9 +63,10 @@ For servers that reach Discord's limit on threads, a button can open each ticket
 
 **Waiting on staff** makes sure nobody is left without a reply. It starts when the ticket opens or the member writes, and stops when staff reply, mark it waiting on the member, or close it.
 
-- **Ping staff after**: Quark pings whoever claimed the ticket, or the staff roles if nobody has.
-- **Escalate after**: Quark pings the staff roles too, and posts in the response target channel if one is set. When a ticket is kept to whoever claimed it, only they are pinged in the ticket.
-- Each is sent once per wait. It runs alongside the timers that close quiet tickets.
+- **Ping staff after**: Quark pings whoever claimed the ticket, or the staff roles if nobody has. You can choose 2, 4, 8, 12, 24 or 48 hours.
+- **Escalate after**: Quark pings the staff roles too, and the response target role if one is set, and posts in the response target channel if one is set. When a ticket is kept to whoever claimed it, only they are pinged in the ticket. You can choose 8, 12, 24, 48 or 72 hours.
+- Both are off by default. The dashboard warns you if escalation would come before the ping.
+- Each is sent once per wait. Quark checks every 5 minutes, so a ping can be up to 5 minutes late. It runs alongside the timers that close quiet tickets.
 
 ## Stats
 
@@ -74,7 +81,7 @@ For servers that reach Discord's limit on threads, a button can open each ticket
 | Claiming, notes, priority and waiting on the member | Yes | Yes | Yes |
 | Waiting on staff pings and escalation | Yes | Yes | Yes |
 | Dropdown panels and ticket channels | Yes | Yes | Yes |
-| An opening message per button | No | Yes | Yes |
+| An opening message per option | No | Yes | Yes |
 | Ratings and business hours | Yes | Yes | Yes |
 | Replies from the dashboard, live updates and bulk actions | Yes | Yes | Yes |
 | Tags as slash commands | Yes | Yes | Yes |

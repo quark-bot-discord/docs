@@ -25,7 +25,7 @@ On the [pricing page](https://quark.bot/pricing), a subscriber sees **Change Per
 
 When you cancel, the cancellation page may offer **Buy Lifetime**. Lifetime then covers the servers your plan covers, each priced by its size, and stays on them. Your subscription is set to end at the close of its paid period and is not charged again.
 
-Packs cannot run alongside a subscription. Cancel the subscription first and buy a pack once it ends. The cancellation page also offers a pack that starts when your paid period ends.
+A pack can't run on a server that already has a subscription. For a different server you can buy any kind of Pro. The cancellation page also offers a pack that starts when your paid period ends.
 
 ## Stop Pro on one server
 
@@ -38,6 +38,8 @@ On a subscription that covers more than one server, you can stop paying for one 
 - You are not charged for the server again.
 - Your other servers are re-priced at renewal, so the biggest one left is the full-price one.
 - Until the renewal, **Keep Pro on this server** undoes it.
+- The stop dialog shows the new prices when the biggest server is the one stopping.
+- A server that has its own plan, such as a pack or Lifetime bought for it, is stopped from that server's own **Billing** tab.
 
 Only the person paying for the plan can do this. If it is your only server, the button is **Cancel Pro** instead. See [cancel](#cancel).
 
@@ -69,7 +71,7 @@ See the [refund policy](https://quark.bot/legal/refunds).
 
 - Paid features switch off on the servers the plan covered.
 - **Your settings are kept.** Custom colours, formats and per-log channels stay saved but stop being applied. They apply again if the server gets a plan later.
-- Quark goes back to keeping message content for 12 hours, and the log viewer goes back to the last hour.
+- Quark goes back to keeping message content for 12 hours, and the log viewer goes back to 30 days of history.
 - Tags above the free limit of 25 are not deleted, but you cannot add more.
 - [Automation](/dashboard/automations) rules are not deleted. Rules with an advanced condition, rules that change a log's colour on the free plan, and rules beyond the new plan's number, are parked until the server has the plan again.
 - The Quark Pro bot leaves the server.
@@ -109,12 +111,13 @@ Which servers you can choose:
 | You have Administrator, Manage Server, Manage Channels or Manage Webhooks in it | It is not listed |
 | It is no bigger than the size the gift was bought for. A smaller server is fine | "Too big for this gift" |
 | Nobody else's plan is on it | "That server already has someone's Pro on it" |
-| If you have a pack running, it is the server that pack is for | "Your running pack is for another server" |
+| For a pack gift, it has no subscription running | The redeem is refused |
+| It does not already have Lifetime | The redeem is refused |
 
 A refused redeem leaves the gift unused, so you can try again.
 
-- If you already have a pack running on the server, the gifted months are added to the end. A gift for a smaller server than your pack cannot extend it.
+- If you already have a pack running on that server, the gifted months are added to the end. A gift for a smaller server size than the running pack can't extend it.
 - A gift bought before per-server pricing still asks for a server, and covers up to 10 servers of any size.
-- If you have a running subscription, a gifted pack cannot be redeemed until it ends. The link will still work then. A gifted Lifetime can be redeemed straight away. Your subscription then ends at the close of its paid period and is not charged again.
+- A gift is for the server you choose. Pro you hold on other servers never blocks it, and redeeming does not end your own subscription, apart from the case below.
 - If your subscription's last renewal payment failed and is still being retried, the gift page says so and offers **End subscription and redeem**. That ends the subscription now, and you are not charged for that renewal. The gift starts the same day. It may ask why you are leaving, which is optional. **Not now** leaves everything as it is.
-- If you already have Lifetime, you cannot redeem it. Pass the link on to someone else.
+
