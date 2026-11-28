@@ -28,7 +28,7 @@ What happens with an older message:
 
 How long a message is kept is decided when it is sent. Upgrading does not bring back messages that were stored under the 12-hour limit.
 
-Quark cannot show messages that were sent before it joined, or in channels it could not see.
+Quark cannot show messages that were sent before it joined, or in channels it could not see. For a message sent before Quark joined, the Deleted or Edited log says Quark has no copy of it. It does not mention Quark Pro, because no plan has a copy.
 
 ## Edited embeds
 
@@ -41,6 +41,14 @@ A bot that edits the embeds on its own message, such as a now-playing card or a 
 ## Forum and media channel settings
 
 **Channel Updated** says when the settings of a forum or media channel change: its guidelines, a tag renamed or given another emoji or made moderators-only, the default reaction, the post slowmode, the sort order, the default layout, whether a tag is required, and how long before a post is hidden for inactivity. They are part of Channel Updated, not log types of their own. An update whose changes the log has no words for, such as a flag Discord added, is not sent.
+
+## Components V2 messages
+
+Messages laid out with Discord's Components V2, which many bots now use, are logged the way embeds are.
+
+- **Message Deleted** reposts the message's containers next to the log, as it does a deleted message's embeds. When your delete log is laid out with Components V2 itself, the message is posted again as it was: its containers, sections, separators, link buttons and the pictures that are hosted elsewhere. Other buttons and menus are left out, since nothing could answer them. Files, and the pictures the message uploaded itself, are not posted again inside the containers. The log posts them on its own. If it doesn't fit beside the log, it is shown as embeds instead.
+- The no-embed format and the bulk delete file write the containers out like embeds.
+- When a bot edits its Components V2 message, **Message Edited** says what changed, as for [edited embeds](#edited-embeds).
 
 ## Forwarded messages and command replies
 
@@ -64,11 +72,20 @@ An action a moderator takes through Wick, YAGPDB, Sapphire or ProBot counts as t
 Discord does not tell a bot who performed most actions. Quark finds out from the server's audit log, which needs the **View Audit Log** permission. Without it, many log types are not sent at all and others lose the moderator. See [permissions](/permissions#view-audit-log).
 
 - When a moderator acted through Wick, YAGPDB, Sapphire or ProBot, the log names the moderator and adds which bot was used, for example "using Sapphire#8184". This applies to every log built from the audit log, apart from single deleted messages and voice moves, disconnects, mutes and deafens. See [bot integrations](/logs/integrations).
-- A deleted message shows **Deleted by** when someone other than the author deleted it. If a bot deleted it for a moderator, this shows the bot.
+- A deleted message shows **Deleted by** when someone other than the author deleted it. If a bot deleted it for a moderator, this shows the bot. If Quark deleted it, this shows Quark.
+- When Quark itself does something, the log names Quark as who did it, even where the audit log can't. That covers an automation, an Auto-mod protection, Team shifts and Quark's own housekeeping. The log also gets a **Notice** saying why, such as "Done by the automation …", "Undone by the automation …", "Done by Auto-mod: …", "Done by Team shifts" or "Done by Quark: …". Modlogs only get the automation, Auto-mod and shift notices. [Automations](/dashboard/automations) never run on these logs.
 - Soundboard and AutoMod rule logs are sent either way, but only say who made the change if Quark can read the audit log.
 - Message Pinned and Message Unpinned only say who pinned or unpinned the message when the audit log says. Without View Audit Log they are only sent for a message Quark had stored.
 - A voice move or disconnect done by a moderator is logged as **Moved** or **Disconnected**. If the member did it themselves, it is **Changed Channel** or **Left Channel**. If a bot did it for a moderator, these show the bot.
 - Server mutes and deafens show the moderator on Quark Pro only.
+
+## Hidden channels
+
+Discord hides a channel from Quark if Quark's role can't view it.
+
+- Logs about the channel are still posted, but show the channel's ID instead of its name.
+- The channel is not offered in the dashboard's channel pickers. A saved setting that points at one shows **Hidden channel**.
+- The [troubleshooter](/troubleshooting#problems-that-stop-logs) says "Quark can't see this channel". Give Quark **View Channel** in that channel to fix it.
 
 ## Bundling
 
@@ -115,6 +132,7 @@ Some voice logs say how long something lasted.
 Quark keeps a copy of each file posted in your server for a short time, so that it can re-post the file if the message is deleted. See [data](/data/behaviour) for how long.
 
 - Very large files cannot be re-posted. The cut-off rises with your server's boost level.
+- If a log's files are over Discord's upload limit, the log is posted without them.
 - With **Spoilers** switched on, re-posted files are marked as spoilers.
 - Bulk deletes attach a text file listing the deleted messages. For a message from a bot or a webhook, and any message with no text of its own, the file writes out what each embed said.
 

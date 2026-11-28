@@ -24,7 +24,7 @@ Rules are on the dashboard under **Automations** in the sidebar. There is also a
     The panel beside the rule reads it back **In plain English**, shows **What it does** on a sample log, and has a **Try it** button. For a first day, switch **Dry run** on.
   </Step>
   <Step title="Press Save rule">
-    The rule starts running straight away. Use the switch on its row to turn it off.
+    The rule starts running straight away. Use the switch on its row to turn it off. Until you save, the builder says there are unsaved changes; edits are kept only when you save.
   </Step>
 </Steps>
 
@@ -90,9 +90,10 @@ Each condition after the first is joined to the one above it by **And** or **Or*
 | It's a particular person | The person who did it, or the person it happened to, is or is not one member |
 | A bot did it | The person who did it, or the person it happened to, is or is not a bot |
 | It happened in a certain channel | In one channel, or outside it. A forum or media channel includes its posts: see [forums](#forums-and-their-posts) |
+| It happened in one of several categories | In any channel or thread inside one of the Discord categories you choose, or anywhere outside them |
 | The message says something | Some text of the log contains, doesn't contain, starts with or matches some text. Case is ignored. In **matches**, `*` stands for any run of characters without a space, so `discord.gift/*` catches every gift link. See [text a rule can read](#text-a-rule-can-read) |
 | It's on a list of words | Some text of the log **is one of**, **isn't one of**, **contains a word from** or **doesn't contain a word from** a list: your own words, or one of Quark's lists of swear words, scam links and more. See [lists of words](#lists-of-words) |
-| A number is more or less than | A number from the log is more than, at least, less than, at most, is or isn't a number you choose: how many files the message had, how many messages or members a bulk log covers, how many of an emoji a message has on Reaction Added, the message's age in seconds, or either person's account age in days |
+| A number is more or less than | A number from the log is more than, at least, less than, at most, is or isn't a number you choose: how many files the message had, how many messages or members a bulk log covers, how many of an emoji a message has on Reaction Added, the message's age in seconds, either person's account age in days, or either person's record on the server: their cases, active warns, timeouts, kicks, bans, mod notes, flagged logs and open tickets |
 | It keeps happening | It has happened a number of times in a window, from 1 minute to 24 hours, for the same member doing it, member it happens to, or channel |
 | It keeps happening across the server | The same count, kept for the whole server whoever each log is about. 10 joins in a minute is a raid that no one member's count would show |
 | The account is new | The account is newer than a number of days |
@@ -100,11 +101,16 @@ Each condition after the first is joined to the one above it by **And** or **Or*
 | No reason was given | No reason was given, or one was. Only on Ban, Unban, Kick, Timeout and Timeout Removed, which are the logs that carry a reason |
 | It's a certain time of day | It happened between two times of day, in a time zone you choose. Between 22:00 and 06:00 runs through midnight |
 | The message is new, or old | The message the log is about is newer, or older, than a length of time from 1 second to 30 days. A message deleted within 10 seconds of being posted, for example |
+| The message has a file | The message carried a file, or did not. If Quark never saw the message, this is not known and no rule runs |
+| Quark's log has a file | The log re-posts a file a member sent, such as a deleted picture, or does not. Files Quark makes itself, such as the text file for a long message, `reactions.txt`, exports and transcripts, do not count |
 
 - A condition about something the log does not say is not met. Its opposite is not met either. A rule about "the person who did it" does not run on a log that names nobody. **They did it to themselves** needs a log that names both people, **No reason was given** needs one of the five logs above, and **The message is new, or old** needs a log about one message. The builder warns when none of the logs a rule watches can answer a condition.
 - **It keeps happening** counts only the logs the rule's other conditions are true for. With "the message contains a link" beside it, 3 times means 3 messages with a link, not 3 messages of any kind. A log one of the other conditions cannot be answered for, such as a deleted message Quark never saw the text of, is not counted. A rule can have two counts. A rule that counts cannot also add a notice, hold the log back or change its colour.
 - **It's a certain time of day** is read on the clock of the time zone you choose, daylight saving included. The window starts at the first time and stops just before the second.
 - A message's age is measured from when it was posted to when the log is made.
+- **The message has a file** and **Quark's log has a file** are only offered on logs about a message.
+- A person's record is looked up only when a rule asks for it. It counts what the server still keeps: expired cases, warns and notes are not counted, and timeouts, kicks and bans are counted as cases too. When Quark can't look it up, the condition is not met. No record is looked up for Quark itself.
+- A rule that adds a notice, holds a log back or changes its colour can't read a person's record, and `{history}` is not available in it.
 
 #### Text a rule can read
 
@@ -226,6 +232,8 @@ An alert, a reply or a direct message, and an alert embed's title, can include t
 | `{match}` | The word, phrase or link from a [list](#lists-of-words) that matched. Only on a rule with a list condition. A notice can use it too. When the condition is "not on the list" (links not on a list, or `anyNotIn` in an expression), it is part of the message itself, so it counts like `{content}` |
 | `{message}` | A link to the message the log is about. Discord shows it as the channel and the message, and it pings nobody |
 | `{content}` | What the message says, as its author wrote it, formatting and line breaks included, up to 1,000 characters. Mentions in it do not ping |
+| `{actions}` | What the rule's steps above this one did, in order, such as "Message deleted, Timed out for 1 day". Steps that couldn't be done are left out. Not offered on the first step, or in a notice, which is written before anything is done |
+| `{history}` | The record on the server of the person the log is about, such as "3 cases (1 warn, 2 timeouts), 1 note". It covers cases, warns, notes, flagged logs and open tickets. It reads "no history" when there is none, and "not known" when it can't be read. Expired entries are not counted, and the warn count leaves out removed or expired warns |
 
 The text of an action can't contain hidden characters. A rule that has them can't be saved.
 
@@ -483,7 +491,7 @@ A bulk delete, a pin and a removed reaction have nobody they happened to, so a m
 **Also:**
 
 - A rule acts once on each event, however many times Discord reports it.
-- What Quark does itself never sets a rule off. A rule that bans does not trigger a rule that watches bans, and a rule that sets a voice channel's status when a status is set does it once.
+- What Quark does itself never sets a rule off. This includes logs of Quark's own actions: an automation, an Auto-mod protection, Team shifts and Quark's own housekeeping. A rule that bans does not trigger a rule that watches bans, and a rule that sets a voice channel's status when a status is set does it once.
 - A rule's timeout never shortens a longer timeout.
 - Rules only see logs that pass your [ignore rules](/logs/options#ignore-rules) and have a log channel. A log only goes to another channel when a rule [sends a copy](#copies) there. Message Sent and Reaction Added are not logs, so neither applies to them.
 
@@ -534,6 +542,7 @@ messageAgeSecs < 10 && content contains "<@"
 | `executor.bot`, `target.bot` | yes/no | Whether they are a bot |
 | `executor.roles`, `target.roles` | roles | The roles they have |
 | `executor.accountAgeDays`, `target.accountAgeDays` | number | Days since their account was made |
+| `executor.cases`, `executor.warns`, `executor.timeouts`, `executor.kicks`, `executor.bans`, `executor.notes`, `executor.flagged`, `executor.tickets`, and the same for `target` | number | Their record on the server: cases, active warns, timeouts, kicks, bans, mod notes, flagged logs and open tickets. Expired entries are not counted |
 | `channel` | channel | Where it happened. Compared with a forum or media channel, it matches the forum's posts too |
 | `content` | text | The message text. After an edit, the new text |
 | `contentBefore` | text | The text before an edit |
@@ -543,6 +552,8 @@ messageAgeSecs < 10 && content contains "<@"
 | `status` | text | A voice channel's new status, on Voice Channel Status Updated |
 | `fileNames` | text | The names of the files on the message, one per line |
 | `attachments` | number | How many files the message had |
+| `messageHasFile` | yes/no | Whether the message carried a file. Not known if Quark never saw the message |
+| `logHasFile` | yes/no | Whether the log re-posts a file a member sent. Files Quark makes itself do not count |
 | `messageAgeSecs` | number | Seconds since the message was posted |
 | `amount` | number | How many messages or members a bulk log covers. On Reaction Added, how many of that emoji the message has |
 
