@@ -9,15 +9,19 @@ permissions:
 
 jobs:
   log-types:
-    # GitHub-hosted on purpose: this repository is public, so pull requests
-    # from forks must not run on our own nodes (nirn-proxy does the same).
-    runs-on: ubuntu-latest
+    # GitHub-hosted runners are out of budget, so this runs on our own. This repository is
+    # public: a pull request from a fork must not run on our nodes, so it gets no run.
+    if: github.event_name == 'push' || github.event.pull_request.head.repo.full_name == github.repository
+    runs-on: quark-run
     timeout-minutes: 10
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-node@v4
         with:
           node-version: 22
+      # Fails if any workflow can start a job on a GitHub-hosted runner.
+      - name: No job on a GitHub-hosted runner
+        run: node scripts/check-runners.mjs
       - name: Check the docs cover every log type on constants main
         env:
           GIT_CONFIG_COUNT: "4"
