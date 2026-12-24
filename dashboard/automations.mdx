@@ -50,7 +50,8 @@ Two triggers are listed first in the **When** menu, under **Not logged**:
 Quark posts no log for either. They are things a rule can act on, not logs.
 
 - They are named on their own. No **Anything in** category includes them, so a rule on all of Messages does not start running on every message.
-- Quark's own messages and reactions never set them off, and neither does anything sent through a webhook, which is how every log is posted. Messages Discord posts itself, such as a join or a boost notice, do not count as sent. A reaction on one of Quark's messages or on a webhook message does not set off Reaction Added.
+- A message or reaction from Quark itself never sets them off. Message Sent also leaves out anything sent through a webhook, which is how every log is posted, and messages Discord posts itself, such as a join or a boost notice.
+- Reaction Added runs on a reaction to any message, including Quark's logs and the messages your automations send. To leave out your log channels, add a condition on where it happened.
 - Your [ignore rules](/logs/options#ignore-rules) and log channels play no part: there is no log to leave out or send.
 - **The person who did it** is the one who sent the message or added the reaction. Discord says who that is, so it is never a guess. There is nobody it happened to, so a rule that only watches these two cannot ask about or act on "the person it happened to".
 - With no log, a rule on either cannot add a notice, hold a log back, change a log's colour or send a copy of a log. Use an alert or [forward the message](#forwarding-the-message) instead.
