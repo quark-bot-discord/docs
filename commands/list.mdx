@@ -84,8 +84,10 @@ Replies are only visible to you, apart from:
 
 - To let a role use a moderation command without the Discord permission, use [command access](/moderation/command-access).
 - To change who sees any other command, go to **Server Settings → Integrations → Quark**.
-- `/logs` is shown to everyone, but only works for people who can read your logs on the web. See [who can use the log viewer](/logs/viewer#who-can-use-it).
+- `/logs` is shown to everyone, but only works for people who can see past logs on the web. See [who can use the log viewer](/logs/viewer#who-can-use-it).
 - `/ticket` is shown to everyone. `/ticket manage` is for ticket staff, `/ticket panel` and `/ticket settings` need **Manage Server**, and `/ticket stats` is for both.
+- `/tags create`, `/tags edit` and `/tags delete` also need **Manage Server**.
+- `/backup restore`, `/backup rewind` and `/backup deleted`, and locking or deleting a backup in `/backup list`, are only for the server owner, unless the owner lets Administrators restore too. See [who can do what](/dashboard/backups#who-can-do-what).
 
 <Note>If your Discord app is not set to English, some command names are translated. `/ban` is `/verbannen` in Dutch, for example.</Note>
 
