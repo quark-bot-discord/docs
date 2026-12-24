@@ -3,7 +3,27 @@ title: 'Overview'
 description: 'A tour of the web dashboard'
 ---
 
-The dashboard is at [quark.bot/dashboard](https://quark.bot/dashboard). Sign in with Discord. If you have Manage Channels and Manage Server, you can also run `/dashboard` in your server to get a link straight to it.
+The dashboard is at [quark.bot/dashboard](https://quark.bot/dashboard). Sign in with Discord, or open it from your server with `/dashboard`.
+
+## Open the dashboard from Discord
+
+If you have Manage Channels and Manage Server, run `/dashboard` in your server and press **Open dashboard**. The link opens that server's dashboard without a login.
+
+- The link works once, for 10 minutes. After you open it you stay signed in for up to 12 hours, for that server only.
+- It opens the dashboard, the log viewer and Replay. If you lose your permissions in Discord, it stops working.
+- If you are already signed in, you keep using your own login.
+
+<Warning>Do not share the link. Anyone who opens it can see and change the server's settings as you.</Warning>
+
+Some things still ask you to sign in with Discord:
+
+- paying, and changing your plan
+- giving, changing or removing dashboard access
+- API tokens, webhooks, integrations and company sign-in
+- applying or undoing a restore, deleting a backup, or keeping backups for a shorter time
+- Marketplace listings
+- links to share a team shift report
+- resetting the server
 
 ## Who can open a server's dashboard
 
@@ -21,13 +41,16 @@ Each server has these pages in the sidebar:
 | Page | What it is for |
 | --- | --- |
 | Logging | Log channels, ignore rules, and settings for each log type. See [where logs go](/logs/overview#where-logs-go) and [options](/logs/options) |
-| Log Viewer | Your logs on the web. See [log viewer](/logs/viewer) |
+| Log Viewer | Your logs on the web, and **Replay**, which shows your server as it was at any moment. See [log viewer](/logs/viewer) and [Replay](/logs/replay) |
 | Log Formats | How your logs look: Quark's own formats, and formats you build or add from a link. See [log formats](/dashboard/formats) |
 | Automations | Rules that do something extra when a log is produced. See [automations](/dashboard/automations) |
+| Moderation | Cases, appeals, Auto-mod, who can use which command, and moderation settings. See [moderation](/moderation/overview) |
+| Tickets | Private support tickets. See [tickets](/tickets/overview) |
 | Tags | Create, edit and share tags, and bundle them. See [tags](/commands/tags) |
+| Backups | Back up the server, and restore it. See [server backups](/dashboard/backups) |
 | Settings | Language, status updates, dashboard access, API tokens, importing settings and reset |
 
-The [Marketplace](/dashboard/marketplace), at [quark.bot/marketplace](https://quark.bot/marketplace), is where servers share tags, formats, automations, lists and ignore rules, and add what others share. The Tags, Log Formats and Automations pages link to it.
+The [Marketplace](/dashboard/marketplace), at [quark.bot/marketplace](https://quark.bot/marketplace), is where servers share tags, formats, automations, lists, ignore rules and server layouts, and add what others share. The Tags, Log Formats and Automations pages link to it.
 
 ### Logging
 
@@ -38,7 +61,7 @@ The Logging page has four tabs:
 | Channels | The main log channel, a channel or on/off switch for each category, and under each category a **Log types** list where each log type is switched on or off. The two special categories, Files and Age-restricted, cannot be switched off; the switch says why |
 | Ignore Rules | People, roles, channels, categories and message content to leave out, and whether actions by bots are logged |
 | Other | Spoilers, which buttons appear on logs, how long modlog reasons stay editable, PluralKit compatibility and Pro upsell logs |
-| Individual Log Config | Settings for one log type at a time: on or off, channel and colour. **Formats and Automations** at the end shows the [format](/dashboard/formats#a-format-for-one-log-type) the log is posted in and the automation rules that watch it, with links to both |
+| Individual Log Config | Settings for one log type at a time: on or off, its own channel, and whether bots are logged. **Formats and Automations** at the end shows the [format](/dashboard/formats#a-format-for-one-log-type) the log is posted in and the automation rules that watch it, with links to both |
 
 ### Settings
 
@@ -58,6 +81,8 @@ Status updates are a channel follow in Discord, so Quark needs the **Manage Webh
 <Warning>**Reset** removes your log channels, ignore rules, per-log settings, automation rules, tags, API tokens and access grants, and the history of changes to modlog reasons. It does not delete logs already posted in your Discord channels. Revoke your API tokens before you reset: the reset removes their records, so they can no longer be listed or revoked afterwards.</Warning>
 
 After a successful reset the dashboard takes you straight to the first step of setup, and shows the empty configuration. The **Finish setting up** card comes back, even if you dismissed it, and its **Set it up** button opens the setup page from the first step, as after adding Quark.
+
+In Discord, `/settings` changes the language, status updates, dashboard access and Quark's profile, and can reset Quark. It needs **Manage Server**.
 
 ### Import settings from another server
 
@@ -97,6 +122,8 @@ What an import does and does not do:
 
 At the top of each server's dashboard are two tabs, **Quark** and **Quark Pro**. They are two separate bots, and each has its own configuration. Settings you change on one tab do not affect the other. See [subscriptions](/subscriptions/overview) for what the Pro bot is.
 
+If both bots log the same things, each log arrives two times and logs can be late. The Logging page then says **Quark and Quark Pro both log here**. Press **Stop Quark logging what Quark Pro logs** to fix it. If some logs are still doubled, choose their channels in Quark Pro. You need to be able to manage log channels.
+
 ## Staying on top of problems
 
 - The **stethoscope** button opens the [troubleshooter](/troubleshooting). It shows a red badge when something is stopping logs and an amber one when some logs are affected.
@@ -106,4 +133,4 @@ At the top of each server's dashboard are two tabs, **Quark** and **Quark Pro**.
 
 ## If you remove and re-add Quark
 
-When Quark is removed from a server, its configuration for that server is kept for a limited time. If you add Quark again before it expires, the dashboard asks whether to **Load Old Configuration** or **Start Fresh**.
+When Quark is removed from a server, its configuration for that server is kept for 30 days. If you add Quark again before it expires, the dashboard asks whether to **Load Old Configuration** or **Start Fresh**.

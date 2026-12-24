@@ -11,7 +11,7 @@ Quark has a built-in troubleshooter. It checks your configuration, Quark's permi
   <Tab title="In Discord">
     Run `/troubleshoot` in your server. You need **Manage Channels** and **Manage Server**.
 
-    The reply is only visible to you. Set `share` to true to post it in the channel instead, for example when asking for help. A shared report shows channel names, ignore list entries and missing permissions to everyone who can see the channel, so share it in a staff channel. On a shared report, the fix buttons and **Send a test log** only work for members with **Manage Server**.
+    The reply is only visible to you. Set `public` to true to post it in the channel instead, for example when asking for help. A shared report shows channel names, ignore list entries and missing permissions to everyone who can see the channel, so share it in a staff channel. On a shared report, the fix buttons and **Send a test log** only work for members with **Manage Server**.
   </Tab>
   <Tab title="On the dashboard">
     Open your server on the [dashboard](https://quark.bot/dashboard) and press the stethoscope button in the header. If Quark already found a problem, a banner on the **Logging** page says so. Press **See details**.
@@ -216,6 +216,12 @@ These are choices your server has made. The troubleshooter lists them because th
 
     See [message age](/logs/behaviour#message-age).
   </Accordion>
+  <Accordion title="Every log arrives twice">
+    Quark and the Quark Pro bot are both logging the same things. Open the **Logging** page on the dashboard and press **Stop Quark logging what Quark Pro logs**. See [Quark and Quark Pro tabs](/dashboard/overview#quark-and-quark-pro-tabs).
+  </Accordion>
+  <Accordion title="The dashboard asks me to sign in after I used the /dashboard link">
+    The link opens one server's dashboard without a login, but some things still need one, such as paying, API tokens and restoring a backup. Sign in with Discord to carry on. See [open the dashboard from Discord](/dashboard/overview#open-the-dashboard-from-discord).
+  </Accordion>
   <Accordion title="A log is in the log viewer but was not posted in Discord">
     Open the entry in the log viewer. If it is marked **Held back by rule**, an [automation](/dashboard/automations) rule with **Don't send this log** held it back. Switch that rule off, or change its conditions, on the **Automations** page. Otherwise the entry's **Delivery status** says why the log did not reach Discord.
   </Accordion>
@@ -251,6 +257,8 @@ These are choices your server has made. The troubleshooter lists them because th
   </Accordion>
   <Accordion title="Quark's commands do not show up">
     Most commands are hidden from members without the required permission. Check **Server Settings → Integrations → Quark** to see who can use each command. See the [command list](/commands/list) for the defaults.
+
+    If a role was given a moderation command but its members do not see it, open **Moderation → Commands** on the dashboard and press **Update command list**. See [command access](/moderation/command-access#update-the-command-list).
   </Accordion>
   <Accordion title="The Quark Pro bot left my server">
     The Pro bot leaves any server that does not have Quark Pro when it joins. Pro is put on the server when checkout completes, so add the Pro bot from the page you land on afterwards. On a plan bought before Pro was locked to a server, apply it to the server first, then add the Pro bot. See [getting started with a subscription](/subscriptions/overview#getting-started).
@@ -267,6 +275,6 @@ These are choices your server has made. The troubleshooter lists them because th
 
 Ask in the [support server](https://quark.bot/support). Post a shared `/troubleshoot` report if you can.
 
-If support asks for a debug report, run `/debug`. It sends Quark's developers a report with your server ID, Quark's permissions, your plan and Quark's configuration for your server. Only run it when support asks.
+If support asks for a report, run `/troubleshoot` and press **Send report to Quark support**. The report has your server ID, Quark's permissions, your plan and your logging settings. Send it only when support asks.
 
 Check [status.quark.bot](https://status.quark.bot) to see whether Quark is having problems of its own.

@@ -105,7 +105,7 @@ const NOTES = {
   7: "Also an edit to a bot's embeds, with what changed in them. One embed-only edit per message every five minutes",
   29: "Includes a forum or media channel's guidelines, tags, default reaction, post slowmode, sort order, layout, require-a-tag and hide-after-inactivity settings",
   101: "What an automation rule did, and what an action button on a log or a tag did when it was pressed. A rule's moderation actions are logged even when this type is switched off",
-  102: "Names the AutoMod rule. Does not show what the blocked message said",
+  102: "Names the AutoMod rule and shows what the blocked message said, unless **Include content** is off",
   105: "Several thread joins and leaves at the same moment, sent as one log",
   106: "Only for moves with no audit log entry of their own. A move that has one is logged as Channel Update",
   108: "Lists the reactions Quark had a record of",
@@ -186,8 +186,14 @@ const OPTION_TYPES = {
   4: "whole number",
   5: "true / false",
   6: "user",
+  7: "channel",
+  8: "role",
   10: "number",
 };
+
+// A choice whose value is only a number, such as a log type ID, goes by its name.
+const choiceText = ({ name, value }) =>
+  typeof value === "string" && /^\d+$/.test(value) ? name : `\`${value}\``;
 
 function describeOption(option) {
   const parts = [OPTION_TYPES[option.type] ?? `type ${option.type}`];
@@ -196,8 +202,8 @@ function describeOption(option) {
     parts.push(`${option.min_value} to ${option.max_value}`);
   if (option.max_length !== undefined)
     parts.push(`up to ${option.max_length} characters`);
-  if (option.choices?.length && option.choices.length <= 5)
-    parts.push(option.choices.map((c) => `\`${c.value}\``).join(", "));
+  if (option.choices?.length && option.choices.length <= 7)
+    parts.push(option.choices.map(choiceText).join(", "));
   return `\`${option.name}\` (${parts.join(", ")})`;
 }
 
@@ -210,7 +216,9 @@ const MESSAGE_MENU_DESCRIPTIONS = {
   "Show edits": "Show what changed in an edited message, word by word",
   "Moderation profile": "See a member's warns, cases and appeals",
   "Save as evidence": "Save a log with a case as evidence (Quark Pro)",
-  "Send to review": "Put a message in the review queue for a moderator to decide",
+  Profile: "See the moderation profile of a message's author",
+  "Add note": "Add a note to a member",
+  "Replay from here": "Open Replay at the moment a message was sent",
   "Send to Jira": "Send a message to Jira as an issue (Quark Enterprise)",
   "Send to Linear": "Send a message to Linear as an issue (Quark Enterprise)",
   "Block image or file": "Block an image or file so Auto-mod catches it when it is posted again",

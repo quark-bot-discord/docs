@@ -5,6 +5,8 @@ description: 'Give a role or a person part of the dashboard without giving them 
 
 Anyone with Administrator, Manage Server, Manage Channels or Manage Webhooks in your server already has the full dashboard. Dashboard access is for everyone else: moderators who should read logs, or a helper who should manage ignore lists, without getting Discord permissions they do not need.
 
+This page is about the dashboard. To choose which roles can use Quark's commands in Discord, see [command access](/moderation/command-access).
+
 ## Give someone access
 
 <Steps>
@@ -24,11 +26,13 @@ Anyone with Administrator, Manage Server, Manage Channels or Manage Webhooks in 
 
 If you cannot find the person in the member list, press **Create an invite link instead**. The link works once and expires after seven days. The person opens it, signs in with Discord and presses **Accept**. They must already be a member of the server. You can have up to five unused links at a time.
 
+You can also give, change and remove access in Discord with `/settings`, under **Dashboard access**.
+
 ## Presets
 
 | Preset | What it allows |
 | --- | --- |
-| Log viewer | Read the log viewer, including history |
+| Log viewer | Read the log viewer, including history, and use [Replay](/logs/replay) |
 | Log analyst | Read and export logs, and see analytics |
 | Moderator | Everything a log analyst has, plus the ignore lists and per-type toggles |
 | Log configurator | A moderator, plus which channel each log goes to |

@@ -7,16 +7,20 @@ Message text, files and log history are kept for a limited time. This page lists
 
 ## How long data is kept
 
-| Data | Without Quark Pro | With Quark Pro |
-| --- | --- | --- |
-| Message text | 12 hours | 30 days |
-| Copies of attached files | Up to 1 day | Up to 30 days |
-| Log history on quark.bot | 30 days | 1 year |
-| Avatars, icons and similar images | Up to 180 days | Up to 180 days |
-| Backups of log history | 14 days | 14 days |
-| History of changes to modlog reasons and images | Until the configuration is reset | Same |
-| The copy of a log you are reporting with **Report log issue** | Up to 1 hour, or until the report is sent | Same |
-| Server configuration | Until the configuration is reset. After Quark is removed, it is kept for a limited time so it can be restored | Same |
+| Data | Without Quark Pro | Quark Pro | Quark Enterprise |
+| --- | --- | --- | --- |
+| Message text | 12 hours | 30 days | 1 year |
+| Copies of attached files | Up to 1 day | Up to 30 days | Up to 30 days |
+| Log history on quark.bot | 30 days | Up to 1 year | Up to 5 years |
+| Moderation history | 30 days | No set end | No set end |
+| Tickets | 30 days | 1 year | 5 years |
+| [Server backups](/dashboard/backups), automatic | Up to 30 days | Same | Same |
+| Server backups that your staff make | Until your staff delete them | Same | Same |
+| Avatars, icons and similar images | Up to 180 days | Same | Same |
+| Backups of Quark's databases | Up to 90 days | Same | Same |
+| History of changes to modlog reasons and images | Until the configuration is reset | Same | Same |
+| The copy of a log you are reporting with **Report log issue** | Up to 1 hour, or until the report is sent | Same | Same |
+| Server configuration | Until the configuration is reset. After Quark is removed, 30 days, so it can be restored | Same | Same |
 
 Pro Lite has the same limits as the free plan.
 
@@ -24,7 +28,7 @@ Details about your server's members, roles and channels are kept while Quark is 
 
 ### Messages
 
-Quark stores a message when it is sent and keeps it for 12 hours after it was sent or last edited, or 30 days on Quark Pro. After that, Quark cannot show what the message said. See [message age](/logs/behaviour#message-age).
+Quark stores a message when it is sent and keeps it for 12 hours after it was sent or last edited, 30 days on Quark Pro, or a year on Quark Enterprise. After that, Quark cannot show what the message said. See [message age](/logs/behaviour#message-age).
 
 The limit is set when the message is stored. Upgrading to Quark Pro extends it for messages sent from then on, not for messages already stored.
 
@@ -34,9 +38,9 @@ Quark keeps a copy of each attached file so that it can re-post it if the messag
 
 ### Log history
 
-Each log is also recorded so the [log viewer](/logs/viewer) can show it. That record holds text and file names. It does not hold the files themselves.
+Each log is also recorded so the [log viewer](/logs/viewer) and [Replay](/logs/replay) can show it. That record holds text and file names. It does not hold the files themselves.
 
-The limit is set when the log is recorded. Upgrading to Quark Pro extends it for logs recorded from then on, not for logs already recorded. A log recorded while the server had Quark Pro is kept for a year even if the plan ends sooner, but the log viewer then shows only the last 30 days.
+The limit is set when the log is recorded. Upgrading to Quark Pro extends it for logs recorded from then on, not for logs already recorded. See [how history builds up](/logs/viewer#how-history-builds-up). If Quark Pro ends, the log viewer shows only the last 30 days.
 
 ### Modlog reason history
 
@@ -45,6 +49,10 @@ When a moderator edits the reason on a modlog, adds or removes its images, or lo
 Quark does not keep the images. An image added to a modlog is passed to Discord and attached to the modlog's message, and from then on it is part of that message in your channel.
 
 The record is made on every plan. Quark does not remove it after a set time. It is deleted when the server's configuration is reset.
+
+### Server backups
+
+A [server backup](/dashboard/backups) holds your channels, roles, settings, emojis, bans, and the roles and nicknames of your members. It does not hold messages. Automatic backups are on unless you turn them off, and are kept for up to 30 days. Backups your staff make are kept until they delete them. When Quark is removed from the server, its backups are kept for 30 days.
 
 ### Log reports
 
@@ -62,6 +70,7 @@ A log that has been posted to your log channel is a message in your server. Quar
 | Stop Quark receiving a channel at all | Remove Quark's View Channel permission in that channel |
 | Stop logging a member or role | Add them to the ignore rules |
 | Stop a kind of log | Switch off the log type or its category |
+| Stop automatic backups, or keep them for a shorter time | **Backups → Automatic backups** on the dashboard |
 | Decide who can read logs on the web | Manage [dashboard access](/dashboard/access) |
 | Delete Quark's configuration for your server | **Settings → Reset** on the dashboard |
 
@@ -69,7 +78,7 @@ A log that has been posted to your log channel is a message in your server. Quar
 
 ## If you remove Quark
 
-Quark stops receiving anything from your server. Its configuration for the server is kept for a limited time, so that if you add Quark again soon you can choose to restore it. Stored files and log history are not deleted at that moment. They expire within the limits above.
+Quark stops receiving anything from your server. Its configuration for the server is kept for 30 days, so that if you add Quark again soon you can choose to restore it. Stored files and log history are not deleted at that moment. They expire within the limits above.
 
 ## Asking for your data to be deleted
 

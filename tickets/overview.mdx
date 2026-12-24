@@ -5,7 +5,7 @@ description: 'Private support tickets, opened from a panel in your server'
 
 Members open a ticket by pressing a button on a **panel** that Quark posts in one of your channels, or by choosing from its dropdown. Each ticket is a private thread, or a channel of its own, that only the member and your staff can see. Staff can answer in Discord or from the dashboard, and every ticket keeps a transcript.
 
-Tickets are on the dashboard under **Tickets** in the sidebar. The quickest way to start is `/setup` in Discord: choose **Tickets**, pick the channel for the panel and the staff roles, then post it.
+Tickets are on the dashboard under **Tickets** in the sidebar. The quickest way to start is `/setup` in Discord: choose **Tickets**, pick the channel for the panel and the staff roles, then post it. Later, `/ticket panel` changes your panels, `/ticket settings` changes how tickets work, and `/ticket stats` shows ticket numbers.
 
 ## Panels
 
@@ -34,7 +34,7 @@ Each ticket opens with a card of buttons for staff: **Claim**, **Add** a person,
 | Move it to another category, or merge it into another ticket | **More actions** |
 | Close it with a reason, or reopen it | **Close**, or the dashboard |
 
-Everything on the card is also on the dashboard, and in Discord with `/ticket` (for example `/ticket priority` or `/ticket wait`). See the [command list](/commands/list).
+Everything on the card is also on the dashboard, and `/ticket manage`, run inside a ticket, shows it again with every action. Staff can open a ticket for someone else with `/ticket open` and its `member` option. See the [command list](/commands/list).
 
 On the dashboard, **Tickets** lists every ticket beside the one you have open. Tickets where the member is waiting for a reply are marked **Waiting on staff**. Filter by Everyone's, Claimed by me, Unclaimed, Waiting on staff or category, and use J and K to move up and down. Each ticket shows the form answers, who claimed it, the member's warns, cases and earlier tickets, and the full transcript. You can reply from there, and replies show up in Discord straight away. Bulk actions close or claim several tickets at once.
 
@@ -52,7 +52,7 @@ For servers that reach Discord's limit on threads, an option can open each ticke
 - Quark needs **Manage Channels** and **Manage Roles**. Without them, the member is told Quark can't make ticket channels there.
 - Discord allows 50 channels in a category and 500 in a server. When there is no room, the member is told, and staff can close some tickets or choose another category for the option.
 - Dragging a ticket's channel into the category of another option that opens channels moves the ticket to that option, and the ticket says so. If no option opens channels in that category, nothing changes.
-- Moving a channel ticket to another option with `/ticket move` or **More actions → Move** renames its channel and moves it into that option's category.
+- Moving a channel ticket to another option with **Move to…** renames its channel and moves it into that option's category.
 - When a ticket that opened as a channel is closed, Quark posts the transcript and then deletes the channel. If no transcript channel is set, or the transcript couldn't be posted, the channel is kept. Merging a channel ticket into another deletes its channel. Reopening makes a new channel.
 - A ticket that opened as a channel can only be reopened, or have its transcript fetched, from the dashboard.
 - A ticket channel is always private.

@@ -97,6 +97,7 @@
         "dashboard/formats",
         "dashboard/automations",
         "dashboard/marketplace",
+        "dashboard/backups",
         "dashboard/access"
       ]
     },
@@ -110,6 +111,7 @@
         "logs/options",
         "logs/customization",
         "logs/viewer",
+        "logs/replay",
         "logs/search",
         "logs/integrations"
       ]
@@ -118,7 +120,8 @@
       "group": "Moderation",
       "pages": [
         "moderation/overview",
-        "moderation/automod"
+        "moderation/automod",
+        "moderation/command-access"
       ]
     },
     {

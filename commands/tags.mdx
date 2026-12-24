@@ -3,11 +3,11 @@ title: 'Tags'
 description: 'Saved answers your staff can post with one command'
 ---
 
-A tag is a saved message. Create it once on the dashboard, and your staff can post it in any channel with `/tags send`. Tags are useful for rules, FAQs, appeal instructions and anything else you find yourself typing again and again.
+A tag is a saved message. Create it once, and your staff can post it in any channel with `/tags send`. Tags are useful for rules, FAQs, appeal instructions and anything else you find yourself typing again and again.
 
 ## Create a tag
 
-Tags are created and edited on the dashboard, not in Discord.
+Create a tag on the dashboard, or in Discord with `/tags create`. In Discord, `/tags edit` changes a tag and `/tags delete` deletes it. A tag with a [layout](#layouts) can only be edited on the dashboard.
 
 <Steps>
   <Step title="Open Tags">
@@ -41,7 +41,7 @@ Tags are created and edited on the dashboard, not in Discord.
 - `user` mentions a member along with the tag, so they are notified.
 - The tag is posted for everyone in the channel, as an embed or as its [layout](#layouts). You get a private confirmation.
 
-`/tags list` shows every tag in the server.
+`/tags list` shows the server's tags, and can send, edit or delete each one.
 
 ## Layouts
 
@@ -98,6 +98,8 @@ Two automation triggers are about tags: **Tag Sent**, when a tag is sent, and **
 ## Who can use tags
 
 By default, members need both **Kick Members** and **Manage Messages** to see `/tags`. You can change who sees it in **Server Settings → Integrations → Quark**, but `/tags send` always needs both permissions, or Administrator.
+
+To create, edit or delete a tag in Discord, you need **Manage Server**.
 
 On the dashboard, anyone who manages the server in Discord can create and edit tags, as can anyone given **Manage tags** under [dashboard access](/dashboard/access).
 

@@ -11,15 +11,33 @@ A log that an [automation](/dashboard/automations) rule held back is not posted 
 
 A press of an [action button](/dashboard/formats#when-a-button-is-pressed) is listed as who pressed which button about which member.
 
+To see the whole server at a moment and not only its logs, use [Replay](/logs/replay). To search your logs in Discord, use [`/logs`](/commands/behaviour#searching-logs).
+
 ## Who can use it
 
-Anyone who can open the server's dashboard, plus anyone who has been given **View logs** under [dashboard access](/dashboard/access).
+People who [manage the server](/dashboard/overview#who-can-open-a-servers-dashboard), and anyone given both **View logs** and **View log history** under [dashboard access](/dashboard/access). Someone given only **View logs** sees new logs as they arrive, but no past logs.
 
 ## What each entry shows
 
-Each entry is one line saying what happened. A kick or ban reads as one: "jet was banned by mara.k". When a moderator acted through another bot, the line adds which one: "jet was banned by mara.k using Sapphire". See [bot integrations](/logs/integrations).
+Each entry is one line saying what happened. A kick or ban reads as one: "jet was banned by mara.k". When a moderator acted through another bot, the line adds which one: "jet was banned by mara.k using Sapphire". See [bot integrations](/logs/integrations). Under the line is the content of the log, and at most one short fact, such as a ghost ping, a new account, the time in voice or a case number.
 
-Click an entry to see its details: who did it, who it was done to, the channel, the reason, and the message content. Edits show the text before and after. Bulk deletes list the messages.
+A chart above the list shows how many logs there were over the time range. Press a bar to see only the logs from that time.
+
+Click an entry to see its details: who did it, who it was done to, the channel, the reason, and the message content. Bulk deletes list the messages. The details also show what happened around the log:
+
+| Log | What it shows |
+| --- | --- |
+| Joins and leaves | The invite and who made it, how old the account is, the member's roles, and how long they were in the server |
+| Voice | The time in the channel, who else was there, and the channels before it |
+| Deleted messages | When the message was sent, and the messages before and after it |
+| Edits, and changes to channels, roles and the server | Before and after |
+| Moderation | The reason, the case, how long it lasts, and earlier cases |
+
+- There is also a line about the member, with a link to all their logs.
+- The messages before and after are only shown to someone who can read that channel in Discord now.
+- Logs from before this was added have fewer details.
+- **Replay from here** opens [Replay](/logs/replay) at the moment of the log.
+
 
 - Attachments are listed by **name and size**. The viewer does not show the files themselves.
 - Images from embeds are shown, loaded from Discord's media servers and not from the site that originally hosted them.
@@ -29,6 +47,8 @@ Click an entry to see its details: who did it, who it was done to, the channel, 
 From an entry you can copy a link to it, filter to the member involved, or open the channel in Discord. On Quark Pro you can open the log message itself.
 
 ## Filters
+
+The filter menus show how many logs each choice has, most used first.
 
 | Filter | Notes |
 | --- | --- |
@@ -67,10 +87,12 @@ New logs appear as they happen, in order of when each one happened. A log that t
 | | Free | Pro Lite | Quark Pro | Quark Enterprise |
 | --- | --- | --- | --- | --- |
 | Live feed | Yes | Yes | Yes | Yes |
-| History | 30 days | 30 days | 1 year | 5 years |
-| Filters, search and questions | Across 30 days | Across 30 days | Across 1 year | Across 5 years |
+| History | 30 days | 30 days | Up to 1 year | Up to 5 years |
+| Filters, search and questions | Across your history | Across your history | Across your history | Across your history |
 | Export CSV | No | No | Yes | Yes |
 
 Whatever your plan, logs keep being posted to your Discord channels as normal. The plan only changes how far back you can look on the web.
 
-History starts when a log is recorded and builds up from there. A server that has just added Quark has no history yet. One that has just upgraded to Quark Pro starts with the 30 days it already had: logs recorded from then on are kept for a year, and the earlier ones for the 30 days they were recorded with.
+### How history builds up
+
+The limits above are the most a plan keeps. History builds up from when your logs were kept: each log keeps the time limit it was recorded with, and a longer limit only counts for logs recorded from then on. So a server that has just added Quark has no history yet, and one on Quark Pro can have less than a year at first. Older logs do not come back.

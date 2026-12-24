@@ -1,0 +1,53 @@
+---
+title: 'Command access'
+description: "Choose which roles can use each of Quark's moderation commands"
+---
+
+Give a role Quark's moderation commands without giving it Discord's moderation permissions. A trial moderator can warn and time out members with Quark, and still can't do it any other way.
+
+Set it up on the dashboard under **Moderation → Commands**, or in Discord with `/access role`. `/access view` shows what each role can use. It is on every plan.
+
+## Commands you can give
+
+| Command | Also gives | Discord permission that allows it |
+| --- | --- | --- |
+| `/warn` | `/clear-warns` | Timeout Members |
+| `/mute`, `/unmute` | | Timeout Members |
+| `/kick` | | Kick Members |
+| `/ban`, `/unban` | | Ban Members |
+| `/purge` | | Manage Messages |
+| `/note` | **Add note** in a member's **Apps** menu | Timeout, Kick or Ban Members |
+| `/profile` | **Moderation profile** and **Profile** in the **Apps** menu | Timeout, Kick or Ban Members |
+| `/case` | `/cases`, and **Save as evidence** in a message's **Apps** menu | Timeout, Kick or Ban Members |
+| Edit Reason | The button on modlogs | Timeout, Kick or Ban Members |
+
+When you add a role you can start from a preset:
+
+- **Trial mod**: `/warn`, `/mute`, `/unmute`, `/note`, `/profile` and `/case`
+- **Moderator**: all of them
+
+Up to 25 roles can be added.
+
+## Update the command list
+
+Discord decides which commands a member sees. After you change a role on the dashboard, press **Update command list** so that Discord shows its members the right commands. Until then they may not see a command they were given.
+
+You need **Manage Server** and **Manage Roles** for this. Discord may ask you to approve it.
+
+## Rules
+
+- The server owner and Administrators can always use every command.
+- **Discord permissions also work** is on to start with: a member with the Discord permission in the table can use the command too. Switch it off, and only the roles you added can.
+- Role order still counts. A member can only act on members whose highest role is below their own.
+- Quark needs its own permission for each action. See [permissions](/permissions#for-commands).
+- When a role is what allowed an action, the modlog and the case say "via" and the role.
+
+## Who can change it
+
+You need **Manage Server**. Anyone else who can open the page can only read it.
+
+- You can only give a command if you have the Discord permission for it. The owner and Administrators can give any.
+- You can only change a role that is below your highest role.
+- @everyone, bot roles and roles managed by an integration can't be added.
+
+Each change is recorded as a **Command Access Changed** log in Quark Events.

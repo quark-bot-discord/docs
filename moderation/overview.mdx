@@ -1,26 +1,39 @@
 ---
 title: 'Moderation'
-description: 'Warns, cases, member profiles, appeals and the review queue'
+description: 'Warns, cases, member profiles, notes and appeals'
 ---
 
 Quark keeps a record of every moderation action in your server, whether it was taken with Quark, with Discord, or with another bot. Each action is a **case** with a number, a reason and the moderator who took it. The record does not depend on logging: cases are kept even if you have no log channel set up.
 
-Moderation is on the dashboard under **Moderation** in the sidebar. Its tabs are **Cases**, **Appeals**, **Health report**, **Review**, **Auto-mod**, **Team**, **Moderators**, **Delivery** and **Settings**. To set up the basics from Discord, use `/setup` and choose **Moderation**.
+Moderation is on the dashboard under **Moderation** in the sidebar. Its tabs are **Cases**, **Appeals**, **Health report**, **Auto-mod**, **Team**, **Moderators**, **Commands**, **Delivery** and **Settings**. To set up the basics from Discord, use `/setup` and choose **Moderation**. `/moderation` changes the settings later.
 
 ## Commands
 
 | Command | What it does |
 | --- | --- |
 | `/warn` | Warn a member and run the server's warn steps. Choose the reason, whether they get a DM, and how long the warn counts |
-| `/profile` | See a member's warns, cases and appeals |
+| `/clear-warns` | Clear all of a member's active warns |
+| `/profile` | See a member's warns, notes, cases and appeals, and act on them |
+| `/note` | Add a note to a member. It doesn't count as a warn |
+| `/case`, `/cases` | Open one case by its number, or browse them all |
+| `/appeals` | Accept, deny or skip the appeals that are waiting |
+| `/moderation` | Change warn steps, saved reasons, messages to members, appeals and the other moderation settings |
 | `/mod-report` | See how moderation is going in the server over the last 7 or 30 days |
-| `/shift start`, `/shift end`, `/shift status` | Clock in and out of moderation shifts (Quark Enterprise) |
+| `/shift` | Clock in and out of moderation shifts (Quark Enterprise) |
 
-In the **Apps** menu, **Moderation profile** on a member shows their profile, and **Save as evidence** (Quark Pro) and **Send to review** work on a message. Every command is in the [command list](/commands/list).
+In the **Apps** menu of a member, **Moderation profile** shows their profile and **Add note** adds a note. In the **Apps** menu of a message, **Profile** shows its author's profile, and **Save as evidence** (Quark Pro) keeps a log with a case. Every command is in the [command list](/commands/list).
+
+To choose which roles can use these commands, see [command access](/moderation/command-access).
+
+### Replies in the channel
+
+Replies are only visible to the moderator who ran the command. Turn on **Show moderation replies to the team** under **Moderation → Settings**, or **Reply in the channel** in `/moderation`, and `/note`, `/profile` and `/case` also post in the channel they are used in, so that other moderators see who is looking into whom.
 
 ## Warns and warn steps
 
-A warn can count towards **warn steps** you set in **Moderation → Settings**: for example, a timeout at 3 warns and a ban at 5. A warn stops counting once it expires.
+A warn can count towards **warn steps** you set in **Moderation → Settings**: for example, a timeout at 3 warns and a ban at 5. A warn stops counting once it expires or is removed.
+
+To clear all of a member's active warns at once, use `/clear-warns`, or **Clear warns** on their profile, in Discord or on the dashboard.
 
 ## Cases
 
@@ -32,11 +45,11 @@ With Quark Pro, logs about the member can be saved with a case as evidence: the 
 
 ## Appeals
 
-Members can appeal a case. **Moderation → Appeals** is a queue of open appeals where you accept or deny each one. With Quark Pro you can add up to 10 questions of your own to the appeal form. Answering appeals is up to your server's moderators.
+Members can appeal a case. **Moderation → Appeals** is a queue of open appeals where you accept or deny each one. `/appeals` does the same in Discord. With Quark Pro you can add up to 10 questions of your own to the appeal form. Answering appeals is up to your server's moderators.
 
-## Review queue
+When you accept, choose **What accepting does**. Depending on the case you can lift it, shorten a ban or timeout, time the member out for a while if they come back, or accept the appeal and keep the case as it is. For a kick you can send the member an invite, which works once, for 7 days.
 
-With Quark Pro, a moderator can send a message to **Review** instead of acting straight away. Someone with permission to moderate then chooses what happens to it: nothing, delete, warn, timeout or ban.
+You can add **conditions** that apply to the member afterwards, for a number of days or for good: a role to give or take, stricter warn steps, or something Quark does if they are warned again.
 
 ## Health report
 
@@ -44,13 +57,14 @@ With Quark Pro, a moderator can send a message to **Review** instead of acting s
 
 ## Team shifts (Quark Enterprise)
 
-Moderators clock in with `/shift start` and out with `/shift end`. Quark only counts time someone has clocked in for; it never guesses from whether they are online. **Moderation → Team** shows hours, actions per shift, coverage across the week and response times, and can be exported as a CSV or PDF. A shared link to a shift report can be sent to someone without dashboard access.
+Moderators clock in and out with `/shift`. Quark only counts time someone has clocked in for; it never guesses from whether they are online. **Moderation → Team** shows hours, actions per shift, coverage across the week and response times, and can be exported as a CSV or PDF. A shared link to a shift report can be sent to someone without dashboard access.
 
 ## What each plan gets
 
 | | Free | Quark Pro | Quark Enterprise |
 | --- | --- | --- | --- |
-| Warns, member profiles and appeals | Yes | Yes | Yes |
+| Warns, member profiles, notes and appeals | Yes | Yes | Yes |
+| [Command access](/moderation/command-access) | Yes | Yes | Yes |
 | Health report | Yes | Yes | Yes |
 | Edit and lock reasons on the web | Yes | Yes | Yes |
 | Cases and moderation history | 30 days | Kept for all time | Kept for all time |
@@ -58,7 +72,6 @@ Moderators clock in with `/shift start` and out with `/shift end`. Quark only co
 | Warn steps | Up to 3 | Up to 10 | Up to 10 |
 | Custom appeal questions | No | Up to 10 | Up to 10 |
 | Your own messages to members | No | Yes | Yes |
-| Review queue | No | Yes | Yes |
 | Save logs as evidence | No | Yes | Yes |
 | Missing reasons | No | Ask the moderator | Ask, or require one |
 | Moderators page | No | No | Yes |
