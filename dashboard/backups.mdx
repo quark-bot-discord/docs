@@ -1,0 +1,145 @@
+---
+title: 'Server backups'
+description: 'Back up your server, and put it back after a raid or a mistake'
+---
+
+Quark backs up your server every day. You can restore a backup, bring back one deleted channel, or undo what one member did. Backups are on every plan.
+
+Open **Backups** in the dashboard sidebar, or run `/backup` in Discord.
+
+## What is backed up
+
+- Channels and categories, with their permissions
+- Roles and permissions
+- Server settings and the server icon
+- Emojis and stickers
+- Bans, if Quark has **Ban Members**
+- Each member's roles and nickname
+- Quark's own settings
+
+A backup does not hold messages. When a restore makes a deleted channel again, Quark can post its messages back from your logs. See [messages](#messages).
+
+## Kinds of backup
+
+| Kind | When it is made | How long it is kept |
+| --- | --- | --- |
+| Automatic | Every day, unless you change it | 30 days, unless you change it |
+| Manual | When someone presses **Back up now** or runs `/backup create` | Until someone deletes it. A server can have 250 |
+| Before restore | By Quark, just before it restores something | 30 days |
+
+If Quark is removed from the server, its backups are kept for 30 days.
+
+## Restore a backup
+
+<Steps>
+  <Step title="Choose the backup">
+    On the dashboard, open **Backups** and press **Restore** on a backup. In Discord, run `/backup restore`.
+  </Step>
+  <Step title="Choose what to restore, and how">
+    | How | What it does |
+    | --- | --- |
+    | Add back what's missing | Nothing is deleted |
+    | Make it match the backup | Also deletes channels and roles made since. You type the server's name to confirm |
+
+    On the dashboard you can also choose which parts to restore, and restore to another server where Quark is added and you can restore.
+  </Step>
+  <Step title="Check the changes">
+    Quark lists what it will make, change and delete, and anything it can't do. Nothing has changed yet.
+  </Step>
+  <Step title="Restore">
+    Quark backs up the server as it is now, then restores. You can stop it part way: what is done stays done, and you can undo it.
+  </Step>
+</Steps>
+
+Some things can't be restored:
+
+- Roles above Quark's highest role, or above your own unless you own the server.
+- People who left or were kicked. Quark can't add them back.
+- Anything past Discord's limits: 500 channels, 250 roles, and the emoji slots your server has.
+
+Quark needs **Administrator**, or the permissions for the parts you restore. If one is missing, the check says which.
+
+## Undo a restore
+
+Press **Undo restore** when a restore ends. It takes back only what that restore did, and leaves changes made since alone.
+
+You can undo a restore once, for a day after it finished, and only if no other restore came after it. Later than that, restore the **Before restore** backup.
+
+## Recently deleted
+
+**Recently deleted** lists the channels, roles, emojis and stickers deleted in the last 30 days. Bring one back without a full restore. In Discord, use `/backup deleted`.
+
+- A channel comes back with its category and permissions, and its messages if you choose.
+- A role comes back with its permissions and the members who had it.
+
+## Rewind
+
+With Quark Pro you can put the server back without a backup, from your logs:
+
+- **Restore to a minute**: the server as it was at a time in the last 30 days.
+- **Undo one member's changes**: only what that member changed.
+
+In Discord, use `/backup rewind`. `to` takes a time from the list, or something like `2h`, `1d` or `14:30` (UTC). Add `member` to undo only what they did.
+
+Rewind can't undo a change that was not logged. If a log type it needs is off, it says so.
+
+## Undo mass deletions automatically
+
+When one member deletes 3 or more channels, roles, emojis or stickers within 5 minutes, Quark makes them again and sends the server owner a DM with an **Undo restore** button. This is on by default. It never acts on what the server owner deletes.
+
+## Messages
+
+Quark posts messages back through a webhook, with each person's name and picture. A file comes back as its name only.
+
+| | Free and Pro Lite | Quark Pro |
+| --- | --- | --- |
+| Messages posted back in each deleted channel | The last 50 | Up to 5,000 |
+
+Only messages that Quark still had when the channel was deleted can come back.
+
+## Lock a backup
+
+With Quark Pro you can lock a backup, so that nobody can delete it. **Lock every backup**, in the settings, locks each one as it is made. A lock can't be taken off, and a locked backup still expires.
+
+If the server loses Quark Pro, its locks are removed.
+
+## Settings
+
+Under **Automatic backups** on the Backups page, or with `/backup settings`:
+
+| Setting | Choices | Default |
+| --- | --- | --- |
+| Back up automatically | On or off | On |
+| How often | Every 4 hours, 12 hours, day or week | Every day |
+| At | The hour, in UTC | An hour Quark picks for your server |
+| Keep for | 7, 14 or 30 days | 30 days |
+| Undo mass deletions automatically | On or off | On |
+| Lock every backup | On or off. Quark Pro | Off |
+| Who can restore | Server owner only, or Owner and Administrators | Server owner only |
+
+## Who can do what
+
+| To do this | You need |
+| --- | --- |
+| Make a backup | **Manage Server** in Discord |
+| Rename a backup, and change the settings | **Manage Server** in Discord. On the dashboard, **Manage server settings** under [dashboard access](/dashboard/access) is enough |
+| Restore, undo, rewind, bring back a deleted item, or lock, delete, download or share a backup | To be someone who can restore: the server owner, and Administrators if the owner allows it |
+| Switch off automatic backups or automatic undo, keep backups for a shorter time, or change Lock every backup | The same |
+| Change who can restore | To be the server owner |
+
+If you opened the dashboard with the `/dashboard` link, some of these ask you to sign in first. See [open the dashboard from Discord](/dashboard/overview#open-the-dashboard-from-discord).
+
+## Share a layout
+
+**Share as template**, in a backup's menu, lists its channels and roles on the [Marketplace](/dashboard/marketplace). Members, bans and messages are never in it.
+
+## What each plan gets
+
+| | Free and Pro Lite | Quark Pro |
+| --- | --- | --- |
+| Automatic and manual backups | Yes | Yes |
+| Restore, undo and recently deleted | Yes | Yes |
+| Undo mass deletions automatically | Yes | Yes |
+| Messages posted back in each deleted channel | The last 50 | Up to 5,000 |
+| Rewind to a minute, and undo one member's changes | No | Yes |
+| Lock backups | No | Yes |

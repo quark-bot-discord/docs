@@ -12,11 +12,11 @@ description: 'Change how your logs look and where each one goes'
 | Which standard buttons appear on logs. Some newly added servers start with none: see [log buttons](/logs/options#log-buttons) | Logging → Other → Buttons | Free |
 | Spoiler re-posted files | Logging → Other → Spoilers | Free |
 | Language | Settings → Language | Free |
-| Colour of a log type | Logging → Individual Log Config → Embed Color | Pro Lite or Pro |
+| Colour of a log type | Log Formats → your format → the log | Pro Lite or Pro |
 | One of Quark's own formats, for all logs | Log Formats | Free |
 | Which parts a log shows, its wording, buttons and layout, for every log or one log type | Log Formats → Create a format | Pro Lite or Pro |
 | Logs drawn as pictures | Log Formats → Image cards, or the Image layout | Pro |
-| A channel for one log type | Logging → Individual Log Config → Separate Logging Channel | Pro Lite or Pro |
+| A channel for one log type | Logging → Individual Log Config → Separate logging channel | Pro Lite or Pro |
 | Log actions by and to bots | Logging → Ignore Rules → Actions by bots, Actions on bots | Pro Lite or Pro |
 | The name and avatar logs are posted under, for the server or one log channel | Logging → Other → Log name and avatar | Pro Lite or Pro |
 
@@ -24,9 +24,9 @@ Quark's own formats are free on every plan, and so is building your own. Posting
 
 ## Colours
 
-Each log type has a default colour. To change one, go to **Logging → Individual Log Config**, choose the log type, and pick an **Embed Color**. You can reset it to the default at any time.
+Each log type has a default colour. To change one, [build a format](/dashboard/formats#build-your-own) and give the log a colour in it. See [change the colour or layout](/dashboard/formats#change-the-colour-or-layout).
 
-Colours are set per log type. There is no single colour for all logs.
+A colour set for a log type before Log Formats existed still works. **Logging → Individual Log Config** shows it, and lets you go back to the log's own colour.
 
 ## Formats
 
@@ -42,7 +42,7 @@ Colours are set per log type. There is no single colour for all logs.
 | Components | Laid out with Discord's newer components, with the buttons inside the message |
 | Image cards | Each log drawn as a picture. Quark Pro only |
 
-Set the format on the **Log Formats** page. Individual Log Config no longer has a Format option: to make one log type look different, build a format and change that log in it.
+Set the format on the **Log Formats** page, or with `/formats` in Discord. Individual Log Config no longer has a Format option: to make one log type look different, build a format and change that log in it.
 
 A deleted message's own embeds, such as a link preview or a GIF, are posted with its log in every format except JSON. See [a deleted message's embeds](/dashboard/formats#a-deleted-messages-embeds).
 
@@ -52,13 +52,13 @@ On the same page you can build a format of your own: hide or spoiler parts of a 
 
 By default a log goes to its category's channel. With Pro Lite or Pro you can send a single log type somewhere else, for example bans to a channel of their own while other modlogs stay together.
 
-Go to **Logging → Individual Log Config**, choose the log type, and set **Separate Logging Channel**. You can also do this in Discord: run `/logging`, pick the category, then the log type.
+Go to **Logging → Individual Log Config**, choose the log type, and set **Separate logging channel**. You can also do this in Discord: run `/logging`, pick the category, then the log type.
 
 ## Name and avatar
 
 Logs are posted under **Quark**, **Quark Pro Lite** or **Quark Pro**, with Quark's picture. With Pro Lite or Pro you can post them under a name and picture of your own, for the whole server and for each log channel.
 
-Go to **Logging → Other** and scroll to **Log name and avatar** at the bottom. Type a name, and choose an avatar. Changes save as you make them: an avatar straight away, a name when you stop typing or leave the field. The preview shows how logs will look. Leave the name empty to keep Quark's.
+Go to **Logging → Other** and scroll to **Log name and avatar** at the bottom. In Discord, run `/logging` and choose **Name and picture**. Type a name, and choose an avatar. Changes save as you make them: an avatar straight away, a name when you stop typing or leave the field. The preview shows how logs will look. Leave the name empty to keep Quark's.
 
 | Avatar | What it is |
 | --- | --- |
@@ -68,7 +68,9 @@ Go to **Logging → Other** and scroll to **Log name and avatar** at the bottom.
 | Server emojis | Any of your server's custom emojis. Under **More pictures** |
 | Role icons | The icon of any role that has one. Under **More pictures**. Role icons need server boost level 2 |
 
-You can't upload a picture. If the emoji or role icon you chose is deleted, or your server removes its icon, logs go back to Quark's picture. No log is lost over it.
+You can also upload a picture of your own: a PNG, JPEG, GIF or WebP of up to 8 MB. Each upload is checked before it is used.
+
+If the emoji or role icon you chose is deleted, or your server removes its icon, logs go back to Quark's picture. No log is lost over it.
 
 A name can be up to 80 characters. Discord doesn't allow "discord" or "clyde" in it, "everyone" or "here" as the whole name, or @, #, :, ``` and invisible characters. The field says so as you type, and a name Discord would refuse is not saved.
 

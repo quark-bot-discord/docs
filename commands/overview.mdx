@@ -3,30 +3,53 @@ title: 'Overview'
 description: 'What Quark commands are for'
 ---
 
-Logging is Quark's job, and most of it is set up on the dashboard. The commands are there for the things that are quicker in Discord.
+Almost everything on the dashboard can also be done in Discord. Run `/help` and pick an area to see its commands.
 
 | For | Commands |
 | --- | --- |
-| Setting up and fixing logging | `/logging`, `/troubleshoot`, `/dashboard`, `/language`, `/debug` |
-| Moderation | `/ban`, `/unban`, `/kick`, `/mute`, `/unmute`, `/purge` |
-| Tags | `/tags send`, `/tags list`, `/tags help` |
-| Information | `/help`, `/commands`, `/invite`, `/privacy`, `/premium`, `/vote`, `/ping` |
-| Reactions | **See initial reactors**, in a message's **Apps** menu |
-| Logs | **Get IDs** and **Report log issue**, in a log's **Apps** menu |
+| Logging | `/logging`, `/formats`, `/logs`, `/troubleshoot` |
+| Moderation | `/warn`, `/clear-warns`, `/mute`, `/unmute`, `/kick`, `/ban`, `/unban`, `/purge` |
+| Members and cases | `/profile`, `/note`, `/case`, `/cases`, `/appeals`, `/mod-report`, `/shift` |
+| Moderation settings | `/moderation`, `/automod`, `/access` |
+| Backups | `/backup` |
+| Automations | `/automations` |
+| Tickets | `/ticket` |
+| Tags | `/tags` |
+| Server | `/setup`, `/settings`, `/language`, `/dashboard`, `/premium`, `/vote`, `/invite`, `/help` |
+| In a message's **Apps** menu | **Replay from here**, **Profile**, **Save as evidence**, **Block image or file**, **See initial reactors**, **Send to Jira**, **Send to Linear** |
+| In a log's **Apps** menu | **Get IDs**, **Show edits**, **Report log issue** |
+| In a member's **Apps** menu | **Moderation profile**, **Add note** |
 
 See the [list](/commands/list) for every option and who can use each command.
 
 ## Things to know
 
 - Commands only work in a server, not in DMs.
-- Replies are visible only to you, apart from tags and a shared `/troubleshoot` report.
+- Replies are visible only to you, with [a few exceptions](/commands/list).
 - Most commands are hidden from members who do not have the permission they need. A member who cannot see `/ban` cannot use it.
 - If the Quark Pro bot is also in your server, it has its own copy of each command. A command acts on the bot you run it from.
 
-<Tip>To change who sees a command, or to hide Quark's commands completely, go to **Server Settings → Integrations → Quark** in Discord. The moderation commands and `/tags send` still check the Discord permission listed for them, so this setting can restrict them but not open them up.</Tip>
+- Every button and menu in a reply checks your permission again when you press it.
+
+<Tip>To give a role Quark's moderation commands, use [command access](/moderation/command-access). To hide Quark's commands, go to **Server Settings → Integrations → Quark** in Discord. That setting alone does not let a member use a command they have no permission for.</Tip>
+
+## What stays on the dashboard
+
+A few things can only be done on the web: writing an automation rule from scratch, the layout of a log format or a tag, the questions on ticket forms, importing settings, API tokens, webhooks, company sign-in and billing.
+
+## Commands that were removed
+
+| Before | Now |
+| --- | --- |
+| `/commands`, `/privacy` | `/help` |
+| `/ping`, `/debug` | `/troubleshoot` |
+| `/tags help` | `/tags list` |
+| `/shift start`, `/shift end`, `/shift status` | `/shift` |
+| `/ticket claim`, `move`, `priority`, `note` and the other actions on one ticket | `/ticket manage` |
+| **Send to review** | Removed, with the review queue |
 
 ## The two you will use most
 
-**`/logging`** shows where each category of log goes and lets you change it: set the main channel, give a category its own channel, or switch categories and single log types on and off. Ignore options, formats and colours are on the dashboard. See [where logs go](/logs/overview#where-logs-go).
+**`/logging`** shows where each category of log goes and lets you change it: set the main channel, give a category its own channel, or switch categories and single log types on and off. It also has your ignore rules, the log options, and the name and picture logs are posted under. Formats are in `/formats`. See [where logs go](/logs/overview#where-logs-go).
 
 **`/troubleshoot`** checks your setup and tells you why logs are missing. See [troubleshooting](/troubleshooting).

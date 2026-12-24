@@ -108,16 +108,18 @@ Without it Quark can't see the channel. Logs about it show its ID and not its na
 
 ## For commands
 
-Quark's own permissions for each command. The member running the command needs their own permissions too. See the [command list](/commands/list).
+Quark's own permissions for each command. The member running the command needs their own permissions too, or a role with [command access](/moderation/command-access). See the [command list](/commands/list).
 
 | Command | Quark needs |
 | --- | --- |
 | `/ban`, `/unban`, the Ban button on join logs | Ban Members. For `/ban`, Quark's highest role must also be above the member's highest role |
 | `/kick` | Kick Members, and a role above the member's highest role |
 | `/mute`, `/unmute` | Timeout Members. Members with Administrator and the server owner cannot be timed out |
-| `/purge` | View Channel, Read Message History and Manage Messages. The member needs Manage Messages in that channel too |
+| `/purge` | View Channel, Read Message History and Manage Messages. The member needs Manage Messages in that channel too, or a role that has been given `/purge` |
 | `/tags send` | Send Messages and Embed Links in the channel |
 | Edit Reason on a modlog | View Channel and Read Message History in the modlog channel. To add images to a modlog that Quark posted itself and not through its webhook, Attach Files there too |
+| `/warn` | Nothing extra to warn. A warn step needs Timeout Members, Kick Members or Ban Members |
+| `/backup restore`, `/backup rewind`, `/backup deleted` | The permissions for what is restored: Manage Channels, Manage Roles, Manage Server, Manage Expressions, Ban Members, Manage Nicknames, and Manage Webhooks to post messages back. The check says what is missing |
 | Everything else | Nothing extra |
 
 ## For automations

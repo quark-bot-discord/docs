@@ -28,7 +28,7 @@ You need the **Manage Server** permission in the server to add a bot. To run `/l
 
     If you added Quark some other way (from Top.gg or Discord's app directory, for example), you will not see that page. Do one of these instead:
 
-    - In Discord, run `/logging` and pick a channel from **Set logging channel**.
+    - In Discord, run `/logging` and pick a channel from **Choose the main log channel**.
     - On the [dashboard](https://quark.bot/dashboard), open your server, go to **Logging → Channels** and set the main logging channel.
 
     Either way, this sets your **main log channel**. Every log goes there until you [split them up](/logs/overview#where-logs-go).
@@ -48,7 +48,7 @@ You need the **Manage Server** permission in the server to add a bot. To run `/l
   <Accordion icon="code-branch" title="Send different logs to different channels">
     On the dashboard, go to **Logging → Channels**. Each category (Modlogs, Members, Messages, Voice, Actions, Server, Roles, Channels, Quark Events) has a switch and a channel dropdown. Choose a channel to send that category somewhere else, or turn the switch off to stop logging it. Under them, the two special categories, Files and Age-restricted, can each have their own channel but cannot be switched off.
 
-    You can do the same in Discord with `/logging`: pick a category from **Select a category**. A few names differ there (Quark Events is **Quark Config**, Actions is **Server Actions**), and Files and Age-restricted can only be set on the dashboard.
+    You can do the same in Discord with `/logging`: press **Open** next to a category. A few names differ there (Quark Events is **Quark Config**, Actions is **Server Actions**), and Files and Age-restricted can only be set on the dashboard.
 
     See [where logs go](/logs/overview#where-logs-go).
   </Accordion>
@@ -62,7 +62,14 @@ You need the **Manage Server** permission in the server to add a bot. To run `/l
   <Accordion icon="magnifying-glass" title="Read your logs on the web">
     Open **Log Viewer** in the dashboard sidebar. It shows your logs as they happen, with filters for member, channel, log type and text.
 
-    See [log viewer](/logs/viewer).
+    To see the whole server as it was at a moment, open the **Replay** tab.
+
+    See [log viewer](/logs/viewer) and [Replay](/logs/replay).
+  </Accordion>
+  <Accordion icon="clock-rotate-left" title="Check your backups">
+    Quark backs up your server every day without any setup. Open **Backups** to see them, and to choose who can restore.
+
+    See [server backups](/dashboard/backups).
   </Accordion>
   <Accordion icon="user-group" title="Give your moderators access">
     Moderators without Manage Server can still be given the log viewer, or part of the dashboard. Go to **Settings → Dashboard Access**.

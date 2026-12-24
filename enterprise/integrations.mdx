@@ -29,7 +29,7 @@ The full reference is at [quark.bot/docs/api](https://quark.bot/docs/api).
 
 ## Webhooks
 
-Add an https address under **Settings → API and webhooks** and pick its events, such as a ticket being opened or closed, an appeal being decided or a review item being decided. Quark sends a `POST` with a JSON body when one happens.
+Add an https address under **Settings → API and webhooks** and pick its events, such as a ticket being opened or closed, or an appeal being decided. Quark sends a `POST` with a JSON body when one happens.
 
 - Every request is signed: `Quark-Signature: t=<unix time>,v1=<hex>` is the HMAC-SHA256 of `<t>.<body>` with the endpoint's signing secret, and `Quark-Event` names the event.
 - Answer with any 2xx within 10 seconds. Anything else is tried again after 1 minute, 5 minutes, 30 minutes, 2 hours, 6 hours, then each day, 8 tries in all. The same event keeps its id on every try, so use it to skip repeats.

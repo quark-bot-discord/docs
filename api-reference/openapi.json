@@ -829,7 +829,7 @@
             "schema": {
               "type": "integer",
               "minimum": 0,
-              "maximum": 112
+              "maximum": 124
             },
             "description": "A log type ID. See the log types page."
           },
@@ -880,7 +880,7 @@
         "tags": [
           "Logging settings"
         ],
-        "description": "Changes the settings of one log type.\n\nOn the free plan only `enabled` can be changed. The other fields need Quark Pro or Pro Lite.\n\nSend `log_channel` in a request of its own. When it is present, only the channel is changed and the other fields in the same request are ignored. A 202 for `log_channel` does not confirm that the channel was accepted. Read the settings back, or run the troubleshooter, to check.",
+        "description": "Changes the settings of one log type.\n\nOn the free plan only `enabled`, `active_ignore` and `include_content` can be changed. The other fields need Quark Pro or Pro Lite.\n\nThe colour and format of a log are set in Log Formats on the dashboard. Here they can only be cleared, with null.\n\nSend `log_channel` in a request of its own. When it is present, only the channel is changed and the other fields in the same request are ignored. A 202 for `log_channel` does not confirm that the channel was accepted. Read the settings back, or run the troubleshooter, to check.",
         "parameters": [
           {
             "$ref": "#/components/parameters/GuildId"
@@ -892,7 +892,7 @@
             "schema": {
               "type": "integer",
               "minimum": 0,
-              "maximum": 112
+              "maximum": 124
             },
             "description": "A log type ID. See the log types page."
           },
@@ -928,6 +928,16 @@
           },
           "429": {
             "$ref": "#/components/responses/RateLimited"
+          },
+          "400": {
+            "description": "The body is not valid, the log type is unknown, or `color` or `format_type` is not null.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
           }
         },
         "requestBody": {
@@ -950,25 +960,12 @@
                     "description": "A channel for this log type alone, or null to follow its category. Needs Quark Pro or Pro Lite."
                   },
                   "color": {
-                    "type": [
-                      "integer",
-                      "null"
-                    ],
-                    "description": "Embed colour as an integer RGB value, or null for the default. Needs Quark Pro or Pro Lite."
+                    "type": "null",
+                    "description": "null goes back to the default colour. Any other value is refused with 400."
                   },
                   "format_type": {
-                    "type": [
-                      "integer",
-                      "null"
-                    ],
-                    "enum": [
-                      0,
-                      1,
-                      2,
-                      3,
-                      null
-                    ],
-                    "description": "Format for this log type: 0 is Standard, 1 is Compact, 2 is Standard (no embed), 3 is Compact (no embed). null uses the server's format. Needs Quark Pro or Pro Lite."
+                    "type": "null",
+                    "description": "null goes back to the server's format. Any other value is refused with 400."
                   },
                   "ignore_bot_executors": {
                     "type": "boolean",
@@ -981,6 +978,10 @@
                   "active_ignore": {
                     "type": "boolean",
                     "description": "Turn Active Ignore on or off for this log type. Free on every plan. While it is on, each log of this type is held for about three seconds before it is sent."
+                  },
+                  "include_content": {
+                    "type": "boolean",
+                    "description": "AutoMod Blocked a Message (102) only: show what the blocked message said. Free on every plan."
                   }
                 }
               }
@@ -3173,7 +3174,7 @@
           "log_type": {
             "type": "integer",
             "minimum": 0,
-            "maximum": 112,
+            "maximum": 124,
             "description": "The log type ID. See the log types page."
           },
           "enabled": {
@@ -3260,6 +3261,18 @@
               "null"
             ],
             "description": "Token of that webhook. Treat it as a secret."
+          },
+          "include_content": {
+            "type": [
+              "integer",
+              "null"
+            ],
+            "enum": [
+              0,
+              1,
+              null
+            ],
+            "description": "AutoMod Blocked a Message (102) only: 0 if the log leaves out what the blocked message said."
           }
         }
       },

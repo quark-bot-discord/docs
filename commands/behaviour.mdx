@@ -7,23 +7,23 @@ description: 'The rules each command follows'
 
 The moderation commands that act on a member check the same things before they act:
 
-1. **You** need the matching Discord permission.
+1. **You** need the matching Discord permission, or a role that has been given the command. See [command access](/moderation/command-access).
 2. **Quark** needs the same permission. See [permissions](/permissions#for-commands).
-3. The member must be in the server. `/ban`, `/kick`, `/mute` and `/unmute` do not work on someone who has left.
+3. The member must be in the server, except for `/ban`. You can ban someone who has left by pasting their user ID.
 4. Your highest role must be above the member's highest role, unless you own the server.
 5. Quark's highest role must also be above the member's.
 
 `/unban` and `/purge` only check the first two. For `/purge`, the permission is checked in the channel you run it in.
 
-Reasons can be up to 480 characters. The action is recorded in Discord's audit log with your user ID in front of the reason, so Quark's modlog shows you as the moderator and not Quark.
+Reasons can be up to 480 characters. They autocomplete from your server's saved reasons, set in `/moderation`. The action is recorded in Discord's audit log with your user ID in front of the reason, so Quark's modlog shows you as the moderator and not Quark.
 
 ### /ban
 
-Bans a member. `delete` removes their messages from the last 1 to 7 days. Leave it out to delete nothing.
+Bans a member. `delete-messages` also deletes their messages from the last hour, 24 hours or 7 days. Leave it out to delete nothing.
 
 ### /unban
 
-Takes a **user ID**, not a mention, because a banned user is not in the server to be mentioned.
+Start typing in `member` and pick from your server's bans, or paste a user ID.
 
 ### /kick
 
@@ -33,8 +33,7 @@ Removes a member from the server. They can rejoin with an invite.
 
 `/mute` applies a Discord **timeout**. It does not use a "Muted" role.
 
-- `time` is a number. `type` is the unit: `minutes`, `hours` or `days`. If you leave `type` out, the unit is days.
-- Decimals work. `time: 1.5` with `type: hours` is 90 minutes.
+- `duration` is how long, such as `10m`, `2h30m` or `3d`. A number on its own is minutes.
 - The longest timeout is 28 days. That is Discord's limit.
 - Members with Administrator and the server owner cannot be timed out.
 
@@ -44,20 +43,50 @@ Removes a member from the server. They can rejoin with an invite.
 
 Deletes recent messages in the channel where you run it. `count` is 2 to 100. You need **Manage Messages** in that channel: a channel that takes the permission away from your role stops `/purge` there, even if your roles have it across the server.
 
+Quark shows how many messages it will delete. Nothing is deleted until you press **Delete**, within 15 minutes.
+
 With only `count`, it deletes the last `count` messages, including pinned ones. Add any of these options to delete only the messages that match all of them:
 
 | Option | Deletes only |
 | --- | --- |
-| `user` | Messages sent by that member |
+| `member` | Messages sent by that member |
 | `from` | `bots`: messages from bots and webhooks. `humans`: messages from people |
 | `contains` | Messages whose text contains these words, in any case. Up to 256 characters |
 | `has` | Messages with `files`, `links`, `embeds` or `mentions`. Links include invites written without `https://` |
-| `keep_pinned` | Set to true to leave pinned messages alone. Without it, pinned messages are deleted too |
+| `keep-pinned` | Set to true to leave pinned messages alone. Without it, pinned messages are deleted too |
 
 - With an option, `count` is how many matching messages to delete. Quark looks back through up to 500 messages to find them, and stops early at messages 14 days old.
 - If it finds fewer than `count`, the reply says how many it deleted and how many messages it looked through.
 - Messages older than 14 days are skipped. Discord does not allow them to be deleted in bulk.
 - The reply tells you how many messages were actually deleted.
+
+## Warns, notes and cases
+
+### /warn
+
+Warns a member and runs your server's [warn steps](/moderation/overview#warns-and-warn-steps). `note` keeps a longer write-up on the case, which is not sent to the member. It needs access to `/note`.
+
+### /clear-warns
+
+Clears all of a member's active warns at once. Each one is recorded in your modlog, with the `reason` if you give one. You can't clear your own warns, or those of a member whose highest role is the same as yours or higher. The **Clear warns** button on a member's profile does the same.
+
+### /profile
+
+Shows a member's active warns, notes and history, with buttons to warn, time out, kick, ban or add a note. **Apps → Moderation profile** on a member and **Apps → Profile** on a message open the same thing.
+
+### /note, /case and /cases
+
+`/note` adds a note to a member. It doesn't count as a warn, and the member is not told. `/case` opens one case by its number, to change its reason, add evidence, lock it or download it as a PDF. `/cases` lists cases, and can be filtered by member, moderator, kind, or cases without a reason.
+
+### /appeals
+
+Lists the appeals that are waiting, oldest first, to accept, deny or skip. See [appeals](/moderation/overview#appeals).
+
+## Searching logs
+
+`/logs` searches your server's logs in Discord, 10 to a page. Filter by member, log type, channel, words and time. Without `since` it shows the last 24 hours.
+
+It needs the same access as the [log viewer](/logs/viewer#who-can-use-it), and goes back as far as your plan keeps logs. With Quark Pro you can also export the result as a CSV and flag a log so that it is kept.
 
 ## Buttons on logs
 
@@ -65,8 +94,8 @@ Buttons are not restricted the way commands are. Anyone who can see the log can 
 
 | Button | Who can use it |
 | --- | --- |
-| Ban, on a join log | Members with **Ban Members**. The ban happens immediately, with no confirmation |
-| Edit Reason, on a modlog | Members with **Timeout Members**, **Kick Members** or **Ban Members**. Also where [images](#modlog-images) are added and removed |
+| Ban, on a join log | Members with **Ban Members**, or a role that has been given `/ban`. The ban happens immediately, with no confirmation |
+| Edit Reason, on a modlog | Members with **Timeout Members**, **Kick Members** or **Ban Members**, or a role that has been given **Edit Reason** under [command access](/moderation/command-access). Also where [images](#modlog-images) are added and removed |
 | Lock, on a modlog | Members with **Timeout Members**, **Kick Members**, **Ban Members** or **Manage Server**. The lock happens immediately, with no confirmation, and cannot be undone |
 | History, on a modlog | The same members as Lock. The reply is only visible to them |
 | User ID, [Show Edits](#show-edits), View Full New Permissions, Customize | Anyone who can see the log |
@@ -128,11 +157,11 @@ It only works on a log posted by the bot whose command you chose. On any other m
 
 ## Report log issue
 
-For a log that looks wrong: the wrong moderator, a missing detail, a layout that broke. Right-click the log, or long-press it on a phone, choose **Apps → Report log issue**, and say what is wrong in up to 1,000 characters.
+For a log that looks wrong: the wrong moderator, a missing detail, a layout that broke. Right-click the log, or long-press it on a phone, choose **Apps → Report log issue**, and say what is wrong in up to 1,000 characters. You can add a screenshot.
 
 Quark sends its developers:
 
-- What you wrote.
+- What you wrote, and the screenshot if you added one.
 - A copy of the log: its text, its embeds and buttons, and the names and sizes of any files on it. The files themselves, and the addresses of images and avatars, are left out.
 - Your server's ID, language and plan, your user ID, and the IDs of the log's channel, its message and the webhook that posted it.
 
@@ -162,9 +191,13 @@ Anyone who can see the log can press the button. The command is shown by default
 
 Sets the language Quark uses for everything in your server, including logs. See [languages](/languages/overview).
 
-## /debug
+## /dashboard
 
-Sends a report to Quark's developers containing your server ID, which permissions Quark has, your plan, and Quark's configuration for your server. Only run it when support asks you to.
+Gives you a link that opens this server's dashboard without a login. It works once, for 10 minutes. Do not share it. See [open the dashboard from Discord](/dashboard/overview#open-the-dashboard-from-discord).
+
+## /settings
+
+Changes the language, the [status updates](/dashboard/overview#settings) channel, Quark's profile in your server and [dashboard access](/dashboard/access), and resets Quark's settings. It needs **Manage Server**.
 
 ## /vote
 
@@ -172,4 +205,4 @@ Shows the link to vote for Quark on Top.gg and what your votes have unlocked. Se
 
 ## /premium
 
-On a server without a plan, explains Quark Pro. On a server with one, links to [getting started with a subscription](/subscriptions/overview#getting-started).
+Shows this server's plan and what it includes, when it renews or ends, and what Quark Pro adds.

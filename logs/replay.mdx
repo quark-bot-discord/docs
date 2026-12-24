@@ -1,0 +1,69 @@
+---
+title: 'Replay'
+description: 'See your server as it was at any moment'
+---
+
+Replay shows your server at a moment in the past, in a view that looks like Discord: the channels, the messages, who was in voice and the member list. Play it like a video to see what happened, in order.
+
+Open **Log Viewer** in the dashboard sidebar, then the **Replay** tab. It is on every plan.
+
+You can also go straight to a moment:
+
+- In the [log viewer](/logs/viewer), open a log and press **Replay from here**.
+- In Discord, right-click a message, or long-press it on a phone, and choose **Apps → Replay from here**. By default this is shown to members with **Manage Messages**.
+
+## Play
+
+| Control | What it does |
+| --- | --- |
+| Time span | How much time is loaded: 30 minutes, 2 hours, 24 hours, 7 days, 30 days or 1 year |
+| Speed | **Skip gaps** goes from one event or message to the next and leaves out the quiet time. 1×, 10× and 60× play at a fixed speed |
+| Timeline | A graph of the events and of the messages in the open channel. Click it to go to that moment. Drag across it to zoom in |
+| Events | A list of what happened. Choose one to go to that moment |
+| Show deleted | Keeps deleted messages, deleted channels and people who left on screen, with the text from before an edit |
+| Copy link to this moment | A link to the same moment. It only opens for people who can use Replay in your server |
+| Full screen | Replay fills the screen |
+
+A time span with too many changes can't be played. Choose a shorter one.
+
+### Keyboard shortcuts
+
+| Keys | What they do |
+| --- | --- |
+| Space or K | Play or pause |
+| ← → | Move back or forward |
+| J, L | Previous or next event |
+| <kbd>&lt;</kbd> <kbd>&gt;</kbd> | Slower or faster |
+| + − | Zoom in or out |
+| 0 or Esc | Reset zoom |
+| N | Go to now |
+| D | Show or hide deleted |
+| F | Full screen |
+| ? | Show this list |
+
+## Who can use it
+
+Anyone who can open the server's dashboard, and anyone given both **View logs** and **View log history** under [dashboard access](/dashboard/access).
+
+People only see what they can see in Discord now:
+
+- A channel is shown if they have **View Channel** and **Read Message History** in it. The owner and administrators see every channel that Quark can see.
+- A private thread also needs **Manage Threads** in its channel.
+- A deleted channel is shown if they could read it before it was deleted, and can still see the category it was in.
+- The text chat of a voice or stage channel is never shown.
+- An event in a channel they can't see stays in the list, without the channel's name.
+
+## How far back it goes
+
+| | Free and Pro Lite | Quark Pro | Quark Enterprise |
+| --- | --- | --- | --- |
+| Events, channels, roles and members | 30 days | 1 year | 5 years |
+| Longest time span at once | 30 days | 1 year | 1 year |
+| Messages that were not deleted or edited | 12 hours | 30 days | 1 year |
+
+Replay is built from your logs and from the messages Quark still has. So:
+
+- If a log type is off, Replay can't show those changes. It says when logs it needs are off.
+- Deleted and edited messages come from your [log history](/data/behaviour#log-history), so they go back as far as your logs do.
+- Nothing from before Quark joined can be shown.
+- Files are listed by name and size. The files themselves are not shown.

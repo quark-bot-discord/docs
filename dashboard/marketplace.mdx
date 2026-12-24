@@ -1,6 +1,6 @@
 ---
 title: 'Marketplace'
-description: 'Share tags, formats, automations, lists and ignore rules, and add what other servers share'
+description: 'Share tags, formats, automations, lists, ignore rules and server layouts, and add what other servers share'
 ---
 
 The Marketplace is at [quark.bot/marketplace](https://quark.bot/marketplace). Servers share what they have built for Quark there, and anyone can add a copy to a server they manage. Browsing is open to everyone. Sharing, adding and reporting need you to sign in with Discord.
@@ -17,6 +17,7 @@ The Tags, Log Formats and Automations pages of the dashboard, and the Lists sect
 | Automation | An [automation](/dashboard/automations) rule, with the names of the roles and channels it uses, and any list it checks against |
 | List | One of the lists of words, phrases or web addresses under **Automations → Lists**, with every entry |
 | Ignore rules | The server's [ignore rules](/logs/options#ignore-rules) that work on any server: channels, categories, roles, exact content and lists. Ignore rules about people are never shared |
+| Server layout | The channels, categories and roles of a [backup](/dashboard/backups), with their permissions. Never members, bans or messages |
 
 A listing never carries your members, your logs or the rest of your settings. It is a snapshot: changes you make on your dashboard later only reach the Marketplace when you [update the listing](#your-listings).
 
@@ -139,6 +140,7 @@ What arrives is a copy. Edit it on your dashboard like anything you made yoursel
 | Automation | Each rule is added to **Automations**, switched off so you can read it first. Tick **Switch on straight away** to skip that. Any list a rule checks against comes with it. A rule with an [advanced condition](/dashboard/automations#advanced-conditions) is added as a preview off Quark Pro. Rules past your plan's number are not added |
 | List | Added to **Automations → Lists**, renamed if the name is taken. Entries past your plan's limit for a list are left out. If the server already runs as many lists as its plan allows, the list is added and used once there is room |
 | Ignore rules | Merged with yours. Pick the channel or role for each, or leave one empty to skip it. Anything you already ignore is not added twice |
+| Server layout | **Use this layout** opens a [restore](/dashboard/backups#restore-a-backup) with the layout chosen. The channels and roles are added to what you have, and nothing is deleted. You need to be someone who can restore the server |
 
 Picking a channel for a rule only offers channels that suit what the rule does with it:
 

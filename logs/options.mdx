@@ -3,7 +3,7 @@ title: 'Options'
 description: 'Ignore rules and the other settings that decide what gets logged'
 ---
 
-All of these are on the dashboard under **Logging**. Everything on this page is free unless marked.
+All of these are on the dashboard under **Logging**. Ignore rules and most of the other options are also in `/logging` in Discord. Everything on this page is free unless marked.
 
 <Note>On a server with an [automation](/dashboard/automations) rule that moderates, a change here that lets more be logged needs a Discord permission as well. See [changes that let more logs reach a rule](/dashboard/automations#changes-that-let-more-logs-reach-a-rule).</Note>
 
@@ -48,7 +48,7 @@ Both are on by default. Turning them off needs **Quark Pro or Pro Lite**. On the
 ## Switch log types on and off
 
 - **A whole category**: turn its switch off under **Logging → Channels**.
-- **One log type**: under **Logging → Channels**, press **Log types** on the category to open its list, then press the log type. A dimmed one is off. The settings button at the end of each log type opens its [Individual Log Config](/dashboard/overview#logging), where **Enabled** does the same, and the channel and colour are set.
+- **One log type**: under **Logging → Channels**, press **Log types** on the category to open its list, then press the log type. A dimmed one is off. The settings button at the end of each log type opens its [Individual Log Config](/dashboard/overview#logging), where **Enabled** does the same, and the channel is set.
 
 The list stays open while you visit a log type's settings and come back.
 
@@ -85,6 +85,10 @@ A log's own buttons, such as Edit Reason and Lock on a modlog, are not affected.
 - A moderator can also lock a single modlog with its **Lock** button. Unlike a timed lock, that one is permanent: no setting here makes the modlog editable again. See [buttons on logs](/commands/behaviour#buttons-on-logs).
 - Changing the setting produces a **Logging Options Updated** log.
 
+### What AutoMod blocked
+
+An **AutoMod Blocked a Message** log shows what the blocked message said. To leave the text out, open the log type under **Logging → Individual Log Config** and switch off **Include content**. In Discord it is in the settings of the log type in `/logging`. It is on every plan, and on to start with.
+
 ## Active Ignore
 
 Active Ignore is for servers that run a bot of their own. It lets the bot ask Quark not to log something the bot is about to do, or has just done, such as a message it deletes as part of a command.
@@ -107,4 +111,4 @@ Active Ignore is for servers that run a bot of their own. It lets the bot ask Qu
 
 | Setting | What it does |
 | --- | --- |
-| Language | The language Quark uses in your server. Also `/language` in Discord |
+| Language | The language Quark uses in your server. Also `/language` or `/settings` in Discord |
