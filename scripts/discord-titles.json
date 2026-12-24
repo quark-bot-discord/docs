@@ -116,5 +116,8 @@
   "118": "Automation Updated",
   "119": "Automation Deleted",
   "120": "Warn",
-  "121": "Warn Removed"
+  "121": "Warn Removed",
+  "122": "Discord Signal Added",
+  "123": "Discord Signal Cleared",
+  "124": "Command Access Changed"
 }

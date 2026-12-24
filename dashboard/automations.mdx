@@ -237,7 +237,7 @@ An alert, a reply or a direct message, and an alert embed's title, can include t
 
 The text of an action can't contain hidden characters. A rule that has them can't be saved.
 
-`{message}` and `{content}` are only offered when every log the rule watches is about one message that is still there: message edits, pins, Message Sent and Reaction Added. A rule that uses either shows the message to whoever reads the alert, so it is held to the same rules as a forward: see [who can view and edit rules](#who-can-view-and-edit-rules) and [who a rule acts for](#who-a-rule-acts-for).
+`{message}` and `{content}` are only offered when every log the rule watches is about one message that is still there: message edits, pins, Message Sent and Reaction Added. A rule that uses either shows the message to whoever reads the alert, so it is held to the same rules as a forward: see [who can view and edit rules](#who-can-view-and-edit-rules) and [when a rule runs](#when-a-rule-runs).
 
 #### Alerts as embeds
 
@@ -271,7 +271,7 @@ A copy is the log as it was posted: its text or embeds, and the server's standar
 - The channel has to take messages. A category, a forum, a media channel or a directory cannot be chosen.
 - A message in an age-restricted channel is only forwarded to a channel that is age-restricted too. If Quark cannot tell whether either channel is, the message is not forwarded.
 - A forward counts as an alert towards the [hourly limits](#safety-rules).
-- A forward shows the message to whoever reads that channel. Saving the rule needs **View logs**, and the person who last changed the rule must be able to read the channel the message came from each time it runs. See [who can view and edit rules](#who-can-view-and-edit-rules).
+- A forward shows the message to whoever reads that channel. Saving the rule needs **View logs**. See [who can view and edit rules](#who-can-view-and-edit-rules).
 - If Quark cannot post in the channel, the forward is skipped and the rule's row says so.
 
 If Quark cannot tell whether a rule that holds logs back matches a log, because the rule hit an error or ran out of time, the log is sent and the rules listed after it do not run for that log.
@@ -364,7 +364,7 @@ Being able to edit rules is not enough for a moderation action. The person savin
 | --- | --- | --- |
 | Tell a channel | Nothing extra | View Channel and Send Messages in that channel |
 | Send a copy of the log to another channel | Nothing extra | View Channel, Send Messages and Embed Links in that channel |
-| Forward the message | Nothing extra when saving, apart from **View logs**. When it runs, see [who a rule acts for](#who-a-rule-acts-for) | View Channel and Send Messages in that channel |
+| Forward the message | Nothing extra, apart from **View logs** | View Channel and Send Messages in that channel |
 | Time someone out | Timeout Members | Timeout Members |
 | Kick someone | Kick Members | Kick Members |
 | Ban someone | Ban Members | Ban Members |
@@ -388,7 +388,7 @@ Being able to edit rules is not enough for a moderation action. The person savin
 - The server owner can save any rule. Administrator covers the permissions, but not the rule about your highest role.
 - Only the server owner can save a rule that **gives** a role with a moderation or management permission, or switch it on, rename it or take it out of dry run. Those permissions are Administrator, Manage Server, Manage Channels, Manage Roles, Manage Messages, Manage Webhooks, Manage Expressions, Manage Threads, Kick Members, Ban Members and Timeout Members. Only the role's own permissions are read, not what a channel allows it. Anyone who can edit rules can still switch such a rule off or put it into dry run, and a rule that takes such a role is not restricted this way.
 - Quark asks Discord for your permissions each time you save a rule with a moderation action, switch it on, take it out of dry run or rename it. If Discord does not answer, the change is refused.
-- The rule then acts for you. See [who a rule acts for](#who-a-rule-acts-for).
+- These checks are made when the rule is saved or switched, not when it runs. See [when a rule runs](#when-a-rule-runs).
 - If Quark is missing a permission, the step is skipped and the rule's row says why. See [permissions](/permissions#for-automations).
 
 ### Changes that let more logs reach a rule
@@ -407,39 +407,20 @@ The troubleshooter's fixes on the dashboard and [importing settings](/dashboard/
 - The Logging pages do not say which permission is missing. They say "You don't have permission to do that."
 - This is checked on the dashboard. The `/logging` and `/troubleshoot` commands in Discord go by their own permissions.
 
-## Who a rule acts for
+## When a rule runs
 
-A rule moderates, forwards and quotes messages on behalf of whoever last changed it: the person who created it, or who last edited it, renamed it, switched it on or off, or put it into or out of dry run. Pressing **Save rule** with nothing changed does not count, and neither does changing the order.
+A rule does the same whoever saved it. Quark does not look at that person when the rule runs: it goes on acting if they leave the server, lose a permission or are timed out, and it is not limited by their highest role or by the channels they can see.
 
-Each time a rule is about to moderate, forward the message, or post `{content}` or `{message}`, Quark checks what that person could do themselves in Discord at that moment.
+What that means when you give someone a permission:
 
-| Action | The person who last changed the rule must |
-| --- | --- |
-| Every moderation action | Still be in the server, and not be timed out |
-| Every moderation action | Still hold the permission in the table above |
-| Time someone out, kick, ban, remove a timeout, change a nickname | Have a highest role above the member's highest role |
-| Delete, pin or unpin the message | Have the permission in the channel the message is in |
-| Move someone to another voice channel | Be able to see and connect to the channel they are moved to |
-| The channel actions | Have the permission in the channel the rule changes |
-| Give or take a role | Have a highest role above the role |
-| Give a role with a moderation or management permission | Be the server owner |
-| Forward the message, or post an alert, reply or direct message with `{content}`, `{message}`, or `{match}` with a "not on the list" condition | Still be in the server, and have View Channel and Read Message History in the channel the message is in. In a private thread, also have Manage Threads in its channel |
+- Someone who can save a rule that bans can have Quark ban members whose highest role is above their own, as long as it is below Quark's.
+- A rule can forward or quote messages from channels that the person who saved it cannot read.
 
-- The server owner passes every check. Administrator covers the permissions, but not the two rows about the highest role.
-- The forward and quote check stops a rule copying messages out of a channel its author cannot read into one they, or others, can. A timeout does not stop it, because a member who is timed out can still read.
-- For the moderation rows, the permission has to come from one of the person's own roles. One that only @everyone has does not count. For reading a channel, @everyone's View Channel and Read Message History do count.
-- A message from an age-restricted channel is only forwarded or quoted into a channel that is age-restricted too, and is never quoted in a direct message. If Quark cannot tell whether a channel is age-restricted, the step is skipped.
-- When a check fails, that step is skipped and uses nothing from the [hourly limits](#safety-rules). Alerts, notices and held-back logs are not affected.
+Quark still needs its own permissions and role position, and follows the [safety rules](#safety-rules). A message from an age-restricted channel is only forwarded or quoted into a channel that is age-restricted too, and is never quoted in a direct message. If Quark cannot tell whether a channel is age-restricted, the step is skipped.
 
 ### If a rule stops acting
 
-A rule stops moderating when the person who last changed it leaves the server or loses the permission, and for as long as they are timed out. The rule's row says that Quark, or the person who last changed the rule, is missing a permission. The **Rule Action** log in your server says which of the two it is.
-
-A rule that forwards or quotes messages skips that step in a channel where the person who last changed it cannot view the channel or read its message history. The row says the same, and the Rule Action log says the rule "could not act in" that channel because "the person who last changed the rule does not have the Discord permission it needs in that channel". Its other steps still run.
-
-To fix it, someone who holds the permission edits the rule, or switches it off and on. A timeout also ends on its own. The rule then acts for them. The dashboard does not show who last changed a rule. The **Automation Created**, **Automation Updated** and **Automation Deleted** logs do.
-
-A rule that deletes messages shows the same thing after it is set off in a channel where the person who last changed it cannot delete messages. It goes on deleting in the other channels.
+The rule's row says what is wrong, and the **Rule Action** log in your server says which permission, channel or role it is. Fix that, and the rule carries on.
 
 ## Safety rules
 
@@ -449,8 +430,6 @@ A rule that deletes messages shows the same thing after it is set off in a chann
 - Quark itself
 - a member whose highest role is level with or above Quark's highest role
 - someone who is no longer in the server
-
-A timeout, kick or ban, removing a timeout or changing a nickname is also never carried out on a member whose highest role is level with or above that of the person who last changed the rule, unless that person owns the server. See [who a rule acts for](#who-a-rule-acts-for).
 
 Moving, disconnecting, muting and deafening are never carried out on the server owner, Quark or someone who is no longer in the server, but they are not held to the role hierarchy, as in Discord: a moderator can mute an admin.
 
