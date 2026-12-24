@@ -3,9 +3,12 @@ title: 'Server backups'
 description: 'Back up your server, and put it back after a raid or a mistake'
 ---
 
-Quark backs up your server every day. You can restore a backup, bring back one deleted channel, or undo what one member did. Backups are on every plan.
+Make a backup of your server, and restore it when something goes wrong. You can also bring back one deleted channel, or undo what one member did. Backups are on every plan.
 
 Open **Backups** in the dashboard sidebar, or run `/backup` in Discord.
+
+- To make a backup, press **Back up now**, or run `/backup create`.
+- To have Quark make them for you, turn on **Back up automatically** under **Automatic backups**, or in `/backup settings`. Automatic backups are off until you do.
 
 ## What is backed up
 
@@ -23,7 +26,7 @@ A backup does not hold messages. When a restore makes a deleted channel again, Q
 
 | Kind | When it is made | How long it is kept |
 | --- | --- | --- |
-| Automatic | Every day, unless you change it | 30 days, unless you change it |
+| Automatic | On the schedule you choose, once you turn on **Back up automatically** | 30 days, unless you change it |
 | Manual | When someone presses **Back up now** or runs `/backup create` | Until someone deletes it. A server can have 250 |
 | Before restore | By Quark, just before it restores something | 30 days |
 
@@ -85,7 +88,9 @@ Rewind can't undo a change that was not logged. If a log type it needs is off, i
 
 ## Undo mass deletions automatically
 
-When one member deletes 3 or more channels, roles, emojis or stickers within 5 minutes, Quark makes them again and sends the server owner a DM with an **Undo restore** button. This is on by default. It never acts on what the server owner deletes.
+When one member deletes 3 or more channels, roles, emojis or stickers within 5 minutes, Quark can make them again and send the server owner a DM with an **Undo restore** button. It never acts on what the server owner deletes.
+
+This is off by default. Turn on **Undo mass deletions automatically** under **Restoring** on the Backups page, or in `/backup settings`.
 
 ## Messages
 
@@ -109,11 +114,11 @@ Under **Automatic backups** on the Backups page, or with `/backup settings`:
 
 | Setting | Choices | Default |
 | --- | --- | --- |
-| Back up automatically | On or off | On |
+| Back up automatically | On or off | Off |
 | How often | Every 4 hours, 12 hours, day or week | Every day |
 | At | The hour, in UTC | An hour Quark picks for your server |
 | Keep for | 7, 14 or 30 days | 30 days |
-| Undo mass deletions automatically | On or off | On |
+| Undo mass deletions automatically | On or off | Off |
 | Lock every backup | On or off. Quark Pro | Off |
 | Who can restore | Server owner only, or Owner and Administrators | Server owner only |
 
