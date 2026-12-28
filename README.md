@@ -36,10 +36,11 @@ node scripts/generate-reference.mjs
 
 Only the text between the `GENERATED` markers in each page is replaced.
 
-Three columns of the log types table are kept by hand, in `scripts/`:
+Three parts of the log types reference are maintained by hand in `scripts/`:
 
 - `discord-titles.json`: the title each log type has in Discord, from the English strings in `languages`. Add an entry when a log type is added.
-- `NEEDS_AUDIT_LOG` and `NOTES` in `generate-reference.mjs`. The comment there says how they were worked out.
+- `NEEDS_AUDIT_LOG` in `log-type-cell.mjs` controls which logs show a shield. The comment above it explains how to check the permission requirement.
+- `NOTES` in `generate-reference.mjs` supplies the notes for individual log types.
 
 ## When something changes in Quark
 
