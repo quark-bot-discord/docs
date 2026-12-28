@@ -23,6 +23,10 @@
   background: color-mix(in srgb, #c336c3 14%, transparent);
 }
 
+#log-types-table {
+  max-width: 48rem;
+}
+
 /* Mintlify gives each table cell a 150px minimum, even for IDs and icons. */
 #log-types-table td {
   min-width: 0;
