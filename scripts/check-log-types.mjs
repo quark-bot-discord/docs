@@ -24,12 +24,13 @@ try {
   const C = await import(pathToFileURL(path.join(dir, "dist", "index.js")).href);
   const titles = JSON.parse(readFileSync(path.join(here, "discord-titles.json"), "utf8"));
   const mdx = readFileSync(path.join(here, "..", "logs", "types.mdx"), "utf8");
+  const alwaysLogsBots = new Set(C.EXCLUDED_IGNORE_BOT);
   const problems = [];
   for (const data of Object.values(C.SERVERLOG_TYPES)) {
     for (const log of data.logs) {
       if (log.disabled) continue;
       if (!(String(log.id) in titles)) problems.push(`discord-titles.json lacks ${log.id} "${log.name}"`);
-      if (!mdx.includes(`| ${log.id} | ${logTypeCells(log, titles[log.id])}`)) problems.push(`logs/types.mdx lacks the expected icons or titles for ${log.id} "${log.name}"`);
+      if (!mdx.includes(`| ${log.id} | ${logTypeCells(log, titles[log.id], alwaysLogsBots)}`)) problems.push(`logs/types.mdx lacks the expected icons or titles for ${log.id} "${log.name}"`);
     }
   }
   if (problems.length) {

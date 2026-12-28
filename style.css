@@ -33,7 +33,7 @@
   margin: 0;
 }
 
-#log-types-table img[src$="/audit-log.svg"] {
+#log-types-table :is(img[src$="/audit-log.svg"], img[src$="/always-bots.svg"]) {
   display: inline-block;
   width: 16px;
   margin: 0;

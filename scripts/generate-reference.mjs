@@ -19,7 +19,7 @@ import { createRequire } from "node:module";
 import { readFileSync, writeFileSync } from "node:fs";
 import { dirname, resolve } from "node:path";
 import { fileURLToPath } from "node:url";
-import { auditShield, logTypeCells } from "./log-type-cell.mjs";
+import { auditShield, botIcon, logTypeCells } from "./log-type-cell.mjs";
 
 const here = dirname(fileURLToPath(import.meta.url));
 const root = resolve(here, "..");
@@ -98,11 +98,6 @@ const NOTES = {
   111: 'A "Close and lock" sends Thread Closed and this',
 };
 
-// In EXCLUDED_IGNORE_BOT, but the note would mislead: a Rule Action log is
-// Quark reporting what a rule did, so it has no executor for the bot rules to
-// apply to.
-const NO_BOT_NOTE = new Set([101]);
-
 const alwaysLogsBots = new Set(constants.EXCLUDED_IGNORE_BOT);
 
 function logTypesTables() {
@@ -118,12 +113,8 @@ function logTypesTables() {
     for (const log of [...category.logs]
       .filter((l) => !l.disabled)
       .sort((a, b) => a.id - b.id)) {
-      const notes = [];
-      if (alwaysLogsBots.has(log.id) && !NO_BOT_NOTE.has(log.id))
-        notes.push("Always logged for bots");
-      if (NOTES[log.id]) notes.push(NOTES[log.id]);
-      const note = notes.length ? `<span className="log-note">${notes.join(". ")}</span>` : "";
-      rows.push(`| ${log.id} | ${logTypeCells(log, discordTitles[log.id])}${note} |`);
+      const note = NOTES[log.id] ? `<span className="log-note">${NOTES[log.id]}</span>` : "";
+      rows.push(`| ${log.id} | ${logTypeCells(log, discordTitles[log.id], alwaysLogsBots)}${note} |`);
     }
     if (!rows.length) continue;
     total += rows.length;
@@ -158,6 +149,7 @@ function logTypesTables() {
     "",
     '<div id="log-legend">',
     `<span>${auditShield} Requires View Audit Log</span>`,
+    `<span>${botIcon} Always logged for bots</span>`,
     "</div>",
     "",
     ...tables,

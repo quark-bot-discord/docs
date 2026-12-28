@@ -16,11 +16,15 @@ const NEEDS_AUDIT_LOG = new Set([
 
 export const auditShield = '<Tooltip tip="Quark needs the View Audit Log permission to send this log."><img src="/images/audit-log.svg" alt="Requires View Audit Log" width="16" height="16" noZoom /></Tooltip>';
 
-export function logTypeCells({ id, name }, discordTitle) {
+export const botIcon = '<Tooltip tip="Quark logs this even when a bot did it or it happened to a bot."><img src="/images/always-bots.svg" alt="Always logged for bots" width="16" height="16" noZoom /></Tooltip>';
+
+export function logTypeCells({ id, name }, discordTitle, alwaysLogsBots) {
   const icon = `<img src="https://quark.bot/public/icons/logs/${id}.svg" alt="" width="24" height="24" noZoom loading="lazy" />`;
   const shield = NEEDS_AUDIT_LOG.has(id) ? `&nbsp;${auditShield}` : "";
+  // Rule Action reports Quark's own work. It has no executor for bot rules.
+  const bot = id !== 101 && alwaysLogsBots.has(id) ? `&nbsp;${botIcon}` : "";
   const subtitle = discordTitle && discordTitle !== name
     ? `<span className="discord-title">${discordTitle}</span>`
     : "";
-  return `${icon} | **${name}**${shield}${subtitle}`;
+  return `${icon} | **${name}**${shield}${bot}${subtitle}`;
 }
