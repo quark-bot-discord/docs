@@ -110,6 +110,26 @@
 
 }
 
+#log-types-table [hidden] { display: none !important; }
+#log-search {
+  margin-block: 1rem;
+}
+#log-search input {
+  display: block;
+  width: 100%;
+  border: 1px solid color-mix(in srgb, currentColor 25%, transparent);
+  padding: 0.65rem 1rem;
+  font-size: 1rem;
+  border-radius: 0.625rem;
+  background: transparent;
+  color: inherit;
+  outline-color: #c336c3;
+}
+#log-search [role="status"]:not(:empty) {
+  display: block;
+  margin-top: 0.5rem;
+  font-size: 0.875rem;
+}
 #log-legend {
   display: flex;
   flex-wrap: wrap;

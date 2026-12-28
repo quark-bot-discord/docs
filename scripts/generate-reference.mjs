@@ -141,6 +141,8 @@ function logTypesTables() {
     "",
     '<div id="log-types-table">',
     "",
+    "<LogSearch />",
+    "",
     '<div id="log-categories" role="navigation" aria-label="Log categories">',
     "",
     links.join(" "),
