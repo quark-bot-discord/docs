@@ -9,9 +9,9 @@ Every log type is available on every plan, and each one can be switched on or of
 ## Reading the table
 
 - **ID** is the number the [API](/api-reference/introduction) and the log viewer's filters use for the log type.
-- **Name on the dashboard** is what the dashboard and the [log viewer](/logs/viewer) call it. **Title in Discord** is the heading on the log message itself. The two often differ, for example "Member Join" and "User Joined". Channel logs put the kind of channel first, as in "Text Channel Created".
+- **Log type** shows the name used on the dashboard and in the [log viewer](/logs/viewer). If the title in Discord differs, it appears underneath. Channel logs include the kind of channel, as in "Text Channel Created".
 - Each table covers one **category**, which determines where Quark sends the log. See [how logs are routed](/logs/overview#where-logs-go).
-- **Needs View Audit Log** means the log is built from Discord's audit log. Without the **View Audit Log** permission it is never sent. See [permissions](/permissions#view-audit-log).
+- A **shield** marks logs that require [View Audit Log](/permissions#view-audit-log). Quark can send the others without that permission, though some details may be missing.
 - **Always logged for bots** means the log is sent even when a bot did it or it happened to a bot. Other types follow the [bot rules](/logs/behaviour#actions-by-bots).
 
 ## All log types
@@ -29,23 +29,27 @@ Quark has **121 log types** in 9 categories.
 
 </div>
 
+<div id="log-legend">
+<span><Tooltip tip="Quark needs the View Audit Log permission to send this log."><img src="/images/audit-log.svg" alt="Requires View Audit Log" width="16" height="16" noZoom /></Tooltip> Requires View Audit Log</span>
+</div>
+
 <div data-category="members">
 
 ### Members
 
-| ID |  | Name on the dashboard | Title in Discord | Needs View Audit Log | Notes |
-| -: | :-: | --- | --- | :-: | --- |
-| 1 | <img src="https://quark.bot/public/icons/logs/1.svg" alt="" width="24" height="24" noZoom loading="lazy" /> | Member Join | User Joined |  | Always logged for bots. Says "joined without an invite" when Quark is an Administrator and found no invite that was used |
-| 2 | <img src="https://quark.bot/public/icons/logs/2.svg" alt="" width="24" height="24" noZoom loading="lazy" /> | Member Leave | User Left |  | Always logged for bots |
-| 25 | <img src="https://quark.bot/public/icons/logs/25.svg" alt="" width="24" height="24" noZoom loading="lazy" /> | Nickname Update | Nickname Updated | Yes |  |
-| 26 | <img src="https://quark.bot/public/icons/logs/26.svg" alt="" width="24" height="24" noZoom loading="lazy" /> | Server Avatar Changed | Server Avatar Changed |  |  |
-| 44 | <img src="https://quark.bot/public/icons/logs/44.svg" alt="" width="24" height="24" noZoom loading="lazy" /> | Role Given | Role Given | Yes |  |
-| 45 | <img src="https://quark.bot/public/icons/logs/45.svg" alt="" width="24" height="24" noZoom loading="lazy" /> | Role Taken | Role Taken | Yes |  |
-| 46 | <img src="https://quark.bot/public/icons/logs/46.svg" alt="" width="24" height="24" noZoom loading="lazy" /> | Members Pruned | Members Pruned | Yes |  |
-| 57 | <img src="https://quark.bot/public/icons/logs/57.svg" alt="" width="24" height="24" noZoom loading="lazy" /> | Bot Added | Bot Added | Yes | Always logged for bots |
-| 58 | <img src="https://quark.bot/public/icons/logs/58.svg" alt="" width="24" height="24" noZoom loading="lazy" /> | Bot Removed | Bot Removed |  | Always logged for bots |
-| 122 | <img src="https://quark.bot/public/icons/logs/122.svg" alt="" width="24" height="24" noZoom loading="lazy" /> | Discord Signal Added | Discord Signal Added |  | Discord flags a member for suspected spam or unusual DM activity, or a flagged member joins |
-| 123 | <img src="https://quark.bot/public/icons/logs/123.svg" alt="" width="24" height="24" noZoom loading="lazy" /> | Discord Signal Cleared | Discord Signal Cleared |  | Discord takes such a flag off a member |
+| ID |  | Log type |
+| -: | :-: | --- |
+| 1 | <img src="https://quark.bot/public/icons/logs/1.svg" alt="" width="24" height="24" noZoom loading="lazy" /> | **Member Join**<span className="discord-title">User Joined</span><span className="log-note">Always logged for bots. Says "joined without an invite" when Quark is an Administrator and found no invite that was used</span> |
+| 2 | <img src="https://quark.bot/public/icons/logs/2.svg" alt="" width="24" height="24" noZoom loading="lazy" /> | **Member Leave**<span className="discord-title">User Left</span><span className="log-note">Always logged for bots</span> |
+| 25 | <img src="https://quark.bot/public/icons/logs/25.svg" alt="" width="24" height="24" noZoom loading="lazy" /> | **Nickname Update**&nbsp;<Tooltip tip="Quark needs the View Audit Log permission to send this log."><img src="/images/audit-log.svg" alt="Requires View Audit Log" width="16" height="16" noZoom /></Tooltip><span className="discord-title">Nickname Updated</span> |
+| 26 | <img src="https://quark.bot/public/icons/logs/26.svg" alt="" width="24" height="24" noZoom loading="lazy" /> | **Server Avatar Changed** |
+| 44 | <img src="https://quark.bot/public/icons/logs/44.svg" alt="" width="24" height="24" noZoom loading="lazy" /> | **Role Given**&nbsp;<Tooltip tip="Quark needs the View Audit Log permission to send this log."><img src="/images/audit-log.svg" alt="Requires View Audit Log" width="16" height="16" noZoom /></Tooltip> |
+| 45 | <img src="https://quark.bot/public/icons/logs/45.svg" alt="" width="24" height="24" noZoom loading="lazy" /> | **Role Taken**&nbsp;<Tooltip tip="Quark needs the View Audit Log permission to send this log."><img src="/images/audit-log.svg" alt="Requires View Audit Log" width="16" height="16" noZoom /></Tooltip> |
+| 46 | <img src="https://quark.bot/public/icons/logs/46.svg" alt="" width="24" height="24" noZoom loading="lazy" /> | **Members Pruned**&nbsp;<Tooltip tip="Quark needs the View Audit Log permission to send this log."><img src="/images/audit-log.svg" alt="Requires View Audit Log" width="16" height="16" noZoom /></Tooltip> |
+| 57 | <img src="https://quark.bot/public/icons/logs/57.svg" alt="" width="24" height="24" noZoom loading="lazy" /> | **Bot Added**&nbsp;<Tooltip tip="Quark needs the View Audit Log permission to send this log."><img src="/images/audit-log.svg" alt="Requires View Audit Log" width="16" height="16" noZoom /></Tooltip><span className="log-note">Always logged for bots</span> |
+| 58 | <img src="https://quark.bot/public/icons/logs/58.svg" alt="" width="24" height="24" noZoom loading="lazy" /> | **Bot Removed**<span className="log-note">Always logged for bots</span> |
+| 122 | <img src="https://quark.bot/public/icons/logs/122.svg" alt="" width="24" height="24" noZoom loading="lazy" /> | **Discord Signal Added**<span className="log-note">Discord flags a member for suspected spam or unusual DM activity, or a flagged member joins</span> |
+| 123 | <img src="https://quark.bot/public/icons/logs/123.svg" alt="" width="24" height="24" noZoom loading="lazy" /> | **Discord Signal Cleared**<span className="log-note">Discord takes such a flag off a member</span> |
 
 </div>
 
@@ -53,31 +57,31 @@ Quark has **121 log types** in 9 categories.
 
 ### Messages
 
-| ID |  | Name on the dashboard | Title in Discord | Needs View Audit Log | Notes |
-| -: | :-: | --- | --- | :-: | --- |
-| 0 | <img src="https://quark.bot/public/icons/logs/0.svg" alt="" width="24" height="24" noZoom loading="lazy" /> | Delete Attachment | Attachment Deleted |  | Sent to the Files channel. A separate log when a Files channel is set, or when an attachment is removed by editing a message |
-| 3 | <img src="https://quark.bot/public/icons/logs/3.svg" alt="" width="24" height="24" noZoom loading="lazy" /> | Delete Multiple Messages | Multiple Messages Deleted | Yes | Always logged for bots. Attaches a text file of the deleted messages |
-| 4 | <img src="https://quark.bot/public/icons/logs/4.svg" alt="" width="24" height="24" noZoom loading="lazy" /> | Delete Thread Message | Message Deleted |  |  |
-| 5 | <img src="https://quark.bot/public/icons/logs/5.svg" alt="" width="24" height="24" noZoom loading="lazy" /> | Delete Single Message | Message Deleted |  |  |
-| 6 | <img src="https://quark.bot/public/icons/logs/6.svg" alt="" width="24" height="24" noZoom loading="lazy" /> | Edit Thread Message | Message Edited |  |  |
-| 7 | <img src="https://quark.bot/public/icons/logs/7.svg" alt="" width="24" height="24" noZoom loading="lazy" /> | Edit Message | Message Edited |  | Also an edit to a bot's embeds, with what changed in them. One embed-only edit per message every five minutes |
-| 10 | <img src="https://quark.bot/public/icons/logs/10.svg" alt="" width="24" height="24" noZoom loading="lazy" /> | Thread Create | Thread Created |  |  |
-| 11 | <img src="https://quark.bot/public/icons/logs/11.svg" alt="" width="24" height="24" noZoom loading="lazy" /> | Thread Delete | Thread Deleted | Yes |  |
-| 34 | <img src="https://quark.bot/public/icons/logs/34.svg" alt="" width="24" height="24" noZoom loading="lazy" /> | Message Pinned | Message Pinned |  | Sent without who did it when the audit log does not say, for example without View Audit Log |
-| 35 | <img src="https://quark.bot/public/icons/logs/35.svg" alt="" width="24" height="24" noZoom loading="lazy" /> | Message Unpinned | Message Unpinned |  | Sent without who did it when the audit log does not say, for example without View Audit Log |
-| 51 | <img src="https://quark.bot/public/icons/logs/51.svg" alt="" width="24" height="24" noZoom loading="lazy" /> | Reaction Removed | Reaction Removed |  |  |
-| 86 | <img src="https://quark.bot/public/icons/logs/86.svg" alt="" width="24" height="24" noZoom loading="lazy" /> | Poll Deleted | Poll Deleted |  |  |
-| 87 | <img src="https://quark.bot/public/icons/logs/87.svg" alt="" width="24" height="24" noZoom loading="lazy" /> | Thread Updated | Thread Modified | Yes | A thread's name, slowmode, auto-archive duration, tags, pin and whether members can invite. Closing, reopening, locking and unlocking have their own log types |
-| 100 | <img src="https://quark.bot/public/icons/logs/100.svg" alt="" width="24" height="24" noZoom loading="lazy" /> | Multiple Reactions Removed | Multiple Reactions Removed |  | Several reaction removals close together, sent as one log |
-| 102 | <img src="https://quark.bot/public/icons/logs/102.svg" alt="" width="24" height="24" noZoom loading="lazy" /> | Auto Moderation Message Blocked | AutoMod Blocked a Message | Yes | Names the AutoMod rule and shows what the blocked message said, unless **Include content** is off |
-| 103 | <img src="https://quark.bot/public/icons/logs/103.svg" alt="" width="24" height="24" noZoom loading="lazy" /> | Thread Member Joined | Thread Member Joined |  |  |
-| 104 | <img src="https://quark.bot/public/icons/logs/104.svg" alt="" width="24" height="24" noZoom loading="lazy" /> | Thread Member Left | Thread Member Left |  |  |
-| 105 | <img src="https://quark.bot/public/icons/logs/105.svg" alt="" width="24" height="24" noZoom loading="lazy" /> | Multiple Thread Member Events | Multiple Thread Member Events |  | Several thread joins and leaves at the same moment, sent as one log |
-| 108 | <img src="https://quark.bot/public/icons/logs/108.svg" alt="" width="24" height="24" noZoom loading="lazy" /> | Reactions Cleared | Reactions Cleared |  | Lists the reactions Quark had a record of |
-| 109 | <img src="https://quark.bot/public/icons/logs/109.svg" alt="" width="24" height="24" noZoom loading="lazy" /> | Thread Closed | Thread Closed | Yes | Not sent when Discord closes a thread for inactivity. A "Close and lock" sends this and Thread Locked |
-| 110 | <img src="https://quark.bot/public/icons/logs/110.svg" alt="" width="24" height="24" noZoom loading="lazy" /> | Thread Reopened | Thread Reopened | Yes |  |
-| 111 | <img src="https://quark.bot/public/icons/logs/111.svg" alt="" width="24" height="24" noZoom loading="lazy" /> | Thread Locked | Thread Locked | Yes | A "Close and lock" sends Thread Closed and this |
-| 112 | <img src="https://quark.bot/public/icons/logs/112.svg" alt="" width="24" height="24" noZoom loading="lazy" /> | Thread Unlocked | Thread Unlocked | Yes |  |
+| ID |  | Log type |
+| -: | :-: | --- |
+| 0 | <img src="https://quark.bot/public/icons/logs/0.svg" alt="" width="24" height="24" noZoom loading="lazy" /> | **Delete Attachment**<span className="discord-title">Attachment Deleted</span><span className="log-note">Sent to the Files channel. A separate log when a Files channel is set, or when an attachment is removed by editing a message</span> |
+| 3 | <img src="https://quark.bot/public/icons/logs/3.svg" alt="" width="24" height="24" noZoom loading="lazy" /> | **Delete Multiple Messages**&nbsp;<Tooltip tip="Quark needs the View Audit Log permission to send this log."><img src="/images/audit-log.svg" alt="Requires View Audit Log" width="16" height="16" noZoom /></Tooltip><span className="discord-title">Multiple Messages Deleted</span><span className="log-note">Always logged for bots. Attaches a text file of the deleted messages</span> |
+| 4 | <img src="https://quark.bot/public/icons/logs/4.svg" alt="" width="24" height="24" noZoom loading="lazy" /> | **Delete Thread Message**<span className="discord-title">Message Deleted</span> |
+| 5 | <img src="https://quark.bot/public/icons/logs/5.svg" alt="" width="24" height="24" noZoom loading="lazy" /> | **Delete Single Message**<span className="discord-title">Message Deleted</span> |
+| 6 | <img src="https://quark.bot/public/icons/logs/6.svg" alt="" width="24" height="24" noZoom loading="lazy" /> | **Edit Thread Message**<span className="discord-title">Message Edited</span> |
+| 7 | <img src="https://quark.bot/public/icons/logs/7.svg" alt="" width="24" height="24" noZoom loading="lazy" /> | **Edit Message**<span className="discord-title">Message Edited</span><span className="log-note">Also an edit to a bot's embeds, with what changed in them. One embed-only edit per message every five minutes</span> |
+| 10 | <img src="https://quark.bot/public/icons/logs/10.svg" alt="" width="24" height="24" noZoom loading="lazy" /> | **Thread Create**<span className="discord-title">Thread Created</span> |
+| 11 | <img src="https://quark.bot/public/icons/logs/11.svg" alt="" width="24" height="24" noZoom loading="lazy" /> | **Thread Delete**&nbsp;<Tooltip tip="Quark needs the View Audit Log permission to send this log."><img src="/images/audit-log.svg" alt="Requires View Audit Log" width="16" height="16" noZoom /></Tooltip><span className="discord-title">Thread Deleted</span> |
+| 34 | <img src="https://quark.bot/public/icons/logs/34.svg" alt="" width="24" height="24" noZoom loading="lazy" /> | **Message Pinned**<span className="log-note">Sent without who did it when the audit log does not say, for example without View Audit Log</span> |
+| 35 | <img src="https://quark.bot/public/icons/logs/35.svg" alt="" width="24" height="24" noZoom loading="lazy" /> | **Message Unpinned**<span className="log-note">Sent without who did it when the audit log does not say, for example without View Audit Log</span> |
+| 51 | <img src="https://quark.bot/public/icons/logs/51.svg" alt="" width="24" height="24" noZoom loading="lazy" /> | **Reaction Removed** |
+| 86 | <img src="https://quark.bot/public/icons/logs/86.svg" alt="" width="24" height="24" noZoom loading="lazy" /> | **Poll Deleted** |
+| 87 | <img src="https://quark.bot/public/icons/logs/87.svg" alt="" width="24" height="24" noZoom loading="lazy" /> | **Thread Updated**&nbsp;<Tooltip tip="Quark needs the View Audit Log permission to send this log."><img src="/images/audit-log.svg" alt="Requires View Audit Log" width="16" height="16" noZoom /></Tooltip><span className="discord-title">Thread Modified</span><span className="log-note">A thread's name, slowmode, auto-archive duration, tags, pin and whether members can invite. Closing, reopening, locking and unlocking have their own log types</span> |
+| 100 | <img src="https://quark.bot/public/icons/logs/100.svg" alt="" width="24" height="24" noZoom loading="lazy" /> | **Multiple Reactions Removed**<span className="log-note">Several reaction removals close together, sent as one log</span> |
+| 102 | <img src="https://quark.bot/public/icons/logs/102.svg" alt="" width="24" height="24" noZoom loading="lazy" /> | **Auto Moderation Message Blocked**&nbsp;<Tooltip tip="Quark needs the View Audit Log permission to send this log."><img src="/images/audit-log.svg" alt="Requires View Audit Log" width="16" height="16" noZoom /></Tooltip><span className="discord-title">AutoMod Blocked a Message</span><span className="log-note">Names the AutoMod rule and shows what the blocked message said, unless **Include content** is off</span> |
+| 103 | <img src="https://quark.bot/public/icons/logs/103.svg" alt="" width="24" height="24" noZoom loading="lazy" /> | **Thread Member Joined** |
+| 104 | <img src="https://quark.bot/public/icons/logs/104.svg" alt="" width="24" height="24" noZoom loading="lazy" /> | **Thread Member Left** |
+| 105 | <img src="https://quark.bot/public/icons/logs/105.svg" alt="" width="24" height="24" noZoom loading="lazy" /> | **Multiple Thread Member Events**<span className="log-note">Several thread joins and leaves at the same moment, sent as one log</span> |
+| 108 | <img src="https://quark.bot/public/icons/logs/108.svg" alt="" width="24" height="24" noZoom loading="lazy" /> | **Reactions Cleared**<span className="log-note">Lists the reactions Quark had a record of</span> |
+| 109 | <img src="https://quark.bot/public/icons/logs/109.svg" alt="" width="24" height="24" noZoom loading="lazy" /> | **Thread Closed**&nbsp;<Tooltip tip="Quark needs the View Audit Log permission to send this log."><img src="/images/audit-log.svg" alt="Requires View Audit Log" width="16" height="16" noZoom /></Tooltip><span className="log-note">Not sent when Discord closes a thread for inactivity. A "Close and lock" sends this and Thread Locked</span> |
+| 110 | <img src="https://quark.bot/public/icons/logs/110.svg" alt="" width="24" height="24" noZoom loading="lazy" /> | **Thread Reopened**&nbsp;<Tooltip tip="Quark needs the View Audit Log permission to send this log."><img src="/images/audit-log.svg" alt="Requires View Audit Log" width="16" height="16" noZoom /></Tooltip> |
+| 111 | <img src="https://quark.bot/public/icons/logs/111.svg" alt="" width="24" height="24" noZoom loading="lazy" /> | **Thread Locked**&nbsp;<Tooltip tip="Quark needs the View Audit Log permission to send this log."><img src="/images/audit-log.svg" alt="Requires View Audit Log" width="16" height="16" noZoom /></Tooltip><span className="log-note">A "Close and lock" sends Thread Closed and this</span> |
+| 112 | <img src="https://quark.bot/public/icons/logs/112.svg" alt="" width="24" height="24" noZoom loading="lazy" /> | **Thread Unlocked**&nbsp;<Tooltip tip="Quark needs the View Audit Log permission to send this log."><img src="/images/audit-log.svg" alt="Requires View Audit Log" width="16" height="16" noZoom /></Tooltip> |
 
 </div>
 
@@ -85,29 +89,29 @@ Quark has **121 log types** in 9 categories.
 
 ### Voice
 
-| ID |  | Name on the dashboard | Title in Discord | Needs View Audit Log | Notes |
-| -: | :-: | --- | --- | :-: | --- |
-| 8 | <img src="https://quark.bot/public/icons/logs/8.svg" alt="" width="24" height="24" noZoom loading="lazy" /> | Stream Start | Stream Started |  |  |
-| 9 | <img src="https://quark.bot/public/icons/logs/9.svg" alt="" width="24" height="24" noZoom loading="lazy" /> | Stream End | Stream Ended |  |  |
-| 12 | <img src="https://quark.bot/public/icons/logs/12.svg" alt="" width="24" height="24" noZoom loading="lazy" /> | Video Start | Video Started |  |  |
-| 13 | <img src="https://quark.bot/public/icons/logs/13.svg" alt="" width="24" height="24" noZoom loading="lazy" /> | Video Stop | Video Stopped |  |  |
-| 14 | <img src="https://quark.bot/public/icons/logs/14.svg" alt="" width="24" height="24" noZoom loading="lazy" /> | Moved | Moved | Yes |  |
-| 15 | <img src="https://quark.bot/public/icons/logs/15.svg" alt="" width="24" height="24" noZoom loading="lazy" /> | Voice Channel Change | Changed Channel |  |  |
-| 16 | <img src="https://quark.bot/public/icons/logs/16.svg" alt="" width="24" height="24" noZoom loading="lazy" /> | Server Deafen | Deafened |  | Moderator shown on Quark Pro |
-| 17 | <img src="https://quark.bot/public/icons/logs/17.svg" alt="" width="24" height="24" noZoom loading="lazy" /> | Voice Channel Join | Joined Channel |  |  |
-| 18 | <img src="https://quark.bot/public/icons/logs/18.svg" alt="" width="24" height="24" noZoom loading="lazy" /> | Voice Channel Leave | Left Channel |  |  |
-| 19 | <img src="https://quark.bot/public/icons/logs/19.svg" alt="" width="24" height="24" noZoom loading="lazy" /> | Server Mute | Muted |  | Moderator shown on Quark Pro |
-| 20 | <img src="https://quark.bot/public/icons/logs/20.svg" alt="" width="24" height="24" noZoom loading="lazy" /> | Server Undeafen | Undeafened |  | Moderator shown on Quark Pro |
-| 21 | <img src="https://quark.bot/public/icons/logs/21.svg" alt="" width="24" height="24" noZoom loading="lazy" /> | Server Unmute | Unmuted |  | Moderator shown on Quark Pro |
-| 22 | <img src="https://quark.bot/public/icons/logs/22.svg" alt="" width="24" height="24" noZoom loading="lazy" /> | Disconnected | Disconnected | Yes |  |
-| 54 | <img src="https://quark.bot/public/icons/logs/54.svg" alt="" width="24" height="24" noZoom loading="lazy" /> | Voice Channel Status Updated | Voice Channel Status Updated | Yes |  |
-| 59 | <img src="https://quark.bot/public/icons/logs/59.svg" alt="" width="24" height="24" noZoom loading="lazy" /> | Stage Started | Stage Started | Yes |  |
-| 60 | <img src="https://quark.bot/public/icons/logs/60.svg" alt="" width="24" height="24" noZoom loading="lazy" /> | Stage Ended | Stage Ended | Yes |  |
-| 61 | <img src="https://quark.bot/public/icons/logs/61.svg" alt="" width="24" height="24" noZoom loading="lazy" /> | Stage Updated | Stage Updated | Yes |  |
-| 62 | <img src="https://quark.bot/public/icons/logs/62.svg" alt="" width="24" height="24" noZoom loading="lazy" /> | New Stage Speaker | New Stage Speaker |  |  |
-| 63 | <img src="https://quark.bot/public/icons/logs/63.svg" alt="" width="24" height="24" noZoom loading="lazy" /> | Speaker Invited | Speaker Invited |  |  |
-| 64 | <img src="https://quark.bot/public/icons/logs/64.svg" alt="" width="24" height="24" noZoom loading="lazy" /> | Stopped Speaking | Stopped Speaking |  |  |
-| 88 | <img src="https://quark.bot/public/icons/logs/88.svg" alt="" width="24" height="24" noZoom loading="lazy" /> | Multiple Voice Channel Events | Multiple Voice Channel Events |  | Several voice events close together, sent as one log |
+| ID |  | Log type |
+| -: | :-: | --- |
+| 8 | <img src="https://quark.bot/public/icons/logs/8.svg" alt="" width="24" height="24" noZoom loading="lazy" /> | **Stream Start**<span className="discord-title">Stream Started</span> |
+| 9 | <img src="https://quark.bot/public/icons/logs/9.svg" alt="" width="24" height="24" noZoom loading="lazy" /> | **Stream End**<span className="discord-title">Stream Ended</span> |
+| 12 | <img src="https://quark.bot/public/icons/logs/12.svg" alt="" width="24" height="24" noZoom loading="lazy" /> | **Video Start**<span className="discord-title">Video Started</span> |
+| 13 | <img src="https://quark.bot/public/icons/logs/13.svg" alt="" width="24" height="24" noZoom loading="lazy" /> | **Video Stop**<span className="discord-title">Video Stopped</span> |
+| 14 | <img src="https://quark.bot/public/icons/logs/14.svg" alt="" width="24" height="24" noZoom loading="lazy" /> | **Moved**&nbsp;<Tooltip tip="Quark needs the View Audit Log permission to send this log."><img src="/images/audit-log.svg" alt="Requires View Audit Log" width="16" height="16" noZoom /></Tooltip> |
+| 15 | <img src="https://quark.bot/public/icons/logs/15.svg" alt="" width="24" height="24" noZoom loading="lazy" /> | **Voice Channel Change**<span className="discord-title">Changed Channel</span> |
+| 16 | <img src="https://quark.bot/public/icons/logs/16.svg" alt="" width="24" height="24" noZoom loading="lazy" /> | **Server Deafen**<span className="discord-title">Deafened</span><span className="log-note">Moderator shown on Quark Pro</span> |
+| 17 | <img src="https://quark.bot/public/icons/logs/17.svg" alt="" width="24" height="24" noZoom loading="lazy" /> | **Voice Channel Join**<span className="discord-title">Joined Channel</span> |
+| 18 | <img src="https://quark.bot/public/icons/logs/18.svg" alt="" width="24" height="24" noZoom loading="lazy" /> | **Voice Channel Leave**<span className="discord-title">Left Channel</span> |
+| 19 | <img src="https://quark.bot/public/icons/logs/19.svg" alt="" width="24" height="24" noZoom loading="lazy" /> | **Server Mute**<span className="discord-title">Muted</span><span className="log-note">Moderator shown on Quark Pro</span> |
+| 20 | <img src="https://quark.bot/public/icons/logs/20.svg" alt="" width="24" height="24" noZoom loading="lazy" /> | **Server Undeafen**<span className="discord-title">Undeafened</span><span className="log-note">Moderator shown on Quark Pro</span> |
+| 21 | <img src="https://quark.bot/public/icons/logs/21.svg" alt="" width="24" height="24" noZoom loading="lazy" /> | **Server Unmute**<span className="discord-title">Unmuted</span><span className="log-note">Moderator shown on Quark Pro</span> |
+| 22 | <img src="https://quark.bot/public/icons/logs/22.svg" alt="" width="24" height="24" noZoom loading="lazy" /> | **Disconnected**&nbsp;<Tooltip tip="Quark needs the View Audit Log permission to send this log."><img src="/images/audit-log.svg" alt="Requires View Audit Log" width="16" height="16" noZoom /></Tooltip> |
+| 54 | <img src="https://quark.bot/public/icons/logs/54.svg" alt="" width="24" height="24" noZoom loading="lazy" /> | **Voice Channel Status Updated**&nbsp;<Tooltip tip="Quark needs the View Audit Log permission to send this log."><img src="/images/audit-log.svg" alt="Requires View Audit Log" width="16" height="16" noZoom /></Tooltip> |
+| 59 | <img src="https://quark.bot/public/icons/logs/59.svg" alt="" width="24" height="24" noZoom loading="lazy" /> | **Stage Started**&nbsp;<Tooltip tip="Quark needs the View Audit Log permission to send this log."><img src="/images/audit-log.svg" alt="Requires View Audit Log" width="16" height="16" noZoom /></Tooltip> |
+| 60 | <img src="https://quark.bot/public/icons/logs/60.svg" alt="" width="24" height="24" noZoom loading="lazy" /> | **Stage Ended**&nbsp;<Tooltip tip="Quark needs the View Audit Log permission to send this log."><img src="/images/audit-log.svg" alt="Requires View Audit Log" width="16" height="16" noZoom /></Tooltip> |
+| 61 | <img src="https://quark.bot/public/icons/logs/61.svg" alt="" width="24" height="24" noZoom loading="lazy" /> | **Stage Updated**&nbsp;<Tooltip tip="Quark needs the View Audit Log permission to send this log."><img src="/images/audit-log.svg" alt="Requires View Audit Log" width="16" height="16" noZoom /></Tooltip> |
+| 62 | <img src="https://quark.bot/public/icons/logs/62.svg" alt="" width="24" height="24" noZoom loading="lazy" /> | **New Stage Speaker** |
+| 63 | <img src="https://quark.bot/public/icons/logs/63.svg" alt="" width="24" height="24" noZoom loading="lazy" /> | **Speaker Invited** |
+| 64 | <img src="https://quark.bot/public/icons/logs/64.svg" alt="" width="24" height="24" noZoom loading="lazy" /> | **Stopped Speaking** |
+| 88 | <img src="https://quark.bot/public/icons/logs/88.svg" alt="" width="24" height="24" noZoom loading="lazy" /> | **Multiple Voice Channel Events**<span className="log-note">Several voice events close together, sent as one log</span> |
 
 </div>
 
@@ -115,25 +119,25 @@ Quark has **121 log types** in 9 categories.
 
 ### Actions
 
-| ID |  | Name on the dashboard | Title in Discord | Needs View Audit Log | Notes |
-| -: | :-: | --- | --- | :-: | --- |
-| 23 | <img src="https://quark.bot/public/icons/logs/23.svg" alt="" width="24" height="24" noZoom loading="lazy" /> | Invite Create | Invite Created |  |  |
-| 24 | <img src="https://quark.bot/public/icons/logs/24.svg" alt="" width="24" height="24" noZoom loading="lazy" /> | Invite Delete | Invite Deleted | Yes |  |
-| 36 | <img src="https://quark.bot/public/icons/logs/36.svg" alt="" width="24" height="24" noZoom loading="lazy" /> | Emoji Create | Emoji Created | Yes |  |
-| 37 | <img src="https://quark.bot/public/icons/logs/37.svg" alt="" width="24" height="24" noZoom loading="lazy" /> | Emoji Delete | Emoji Deleted | Yes |  |
-| 38 | <img src="https://quark.bot/public/icons/logs/38.svg" alt="" width="24" height="24" noZoom loading="lazy" /> | Emoji Update | Emoji Edited | Yes |  |
-| 65 | <img src="https://quark.bot/public/icons/logs/65.svg" alt="" width="24" height="24" noZoom loading="lazy" /> | Event Created | Event Created | Yes |  |
-| 66 | <img src="https://quark.bot/public/icons/logs/66.svg" alt="" width="24" height="24" noZoom loading="lazy" /> | Event Deleted | Event Deleted | Yes |  |
-| 67 | <img src="https://quark.bot/public/icons/logs/67.svg" alt="" width="24" height="24" noZoom loading="lazy" /> | Event Updated | Event Updated | Yes |  |
-| 90 | <img src="https://quark.bot/public/icons/logs/90.svg" alt="" width="24" height="24" noZoom loading="lazy" /> | Sticker Created | Sticker Created | Yes |  |
-| 91 | <img src="https://quark.bot/public/icons/logs/91.svg" alt="" width="24" height="24" noZoom loading="lazy" /> | Sticker Deleted | Sticker Deleted | Yes |  |
-| 92 | <img src="https://quark.bot/public/icons/logs/92.svg" alt="" width="24" height="24" noZoom loading="lazy" /> | Sticker Updated | Sticker Edited | Yes |  |
-| 93 | <img src="https://quark.bot/public/icons/logs/93.svg" alt="" width="24" height="24" noZoom loading="lazy" /> | Soundboard Sound Added | Soundboard Sound Added |  | Without View Audit Log, sent without who did it |
-| 94 | <img src="https://quark.bot/public/icons/logs/94.svg" alt="" width="24" height="24" noZoom loading="lazy" /> | Soundboard Sound Deleted | Soundboard Sound Deleted |  | Without View Audit Log, sent without who did it |
-| 95 | <img src="https://quark.bot/public/icons/logs/95.svg" alt="" width="24" height="24" noZoom loading="lazy" /> | Soundboard Sound Updated | Soundboard Sound Updated |  | Without View Audit Log, sent without who did it |
-| 96 | <img src="https://quark.bot/public/icons/logs/96.svg" alt="" width="24" height="24" noZoom loading="lazy" /> | Auto Moderation Rule Created | Auto Moderation Rule Created |  | Without View Audit Log, sent without who did it |
-| 97 | <img src="https://quark.bot/public/icons/logs/97.svg" alt="" width="24" height="24" noZoom loading="lazy" /> | Auto Moderation Rule Deleted | Auto Moderation Rule Deleted |  | Without View Audit Log, sent without who did it |
-| 98 | <img src="https://quark.bot/public/icons/logs/98.svg" alt="" width="24" height="24" noZoom loading="lazy" /> | Auto Moderation Rule Updated | Auto Moderation Rule Updated |  | Without View Audit Log, sent without who did it |
+| ID |  | Log type |
+| -: | :-: | --- |
+| 23 | <img src="https://quark.bot/public/icons/logs/23.svg" alt="" width="24" height="24" noZoom loading="lazy" /> | **Invite Create**<span className="discord-title">Invite Created</span> |
+| 24 | <img src="https://quark.bot/public/icons/logs/24.svg" alt="" width="24" height="24" noZoom loading="lazy" /> | **Invite Delete**&nbsp;<Tooltip tip="Quark needs the View Audit Log permission to send this log."><img src="/images/audit-log.svg" alt="Requires View Audit Log" width="16" height="16" noZoom /></Tooltip><span className="discord-title">Invite Deleted</span> |
+| 36 | <img src="https://quark.bot/public/icons/logs/36.svg" alt="" width="24" height="24" noZoom loading="lazy" /> | **Emoji Create**&nbsp;<Tooltip tip="Quark needs the View Audit Log permission to send this log."><img src="/images/audit-log.svg" alt="Requires View Audit Log" width="16" height="16" noZoom /></Tooltip><span className="discord-title">Emoji Created</span> |
+| 37 | <img src="https://quark.bot/public/icons/logs/37.svg" alt="" width="24" height="24" noZoom loading="lazy" /> | **Emoji Delete**&nbsp;<Tooltip tip="Quark needs the View Audit Log permission to send this log."><img src="/images/audit-log.svg" alt="Requires View Audit Log" width="16" height="16" noZoom /></Tooltip><span className="discord-title">Emoji Deleted</span> |
+| 38 | <img src="https://quark.bot/public/icons/logs/38.svg" alt="" width="24" height="24" noZoom loading="lazy" /> | **Emoji Update**&nbsp;<Tooltip tip="Quark needs the View Audit Log permission to send this log."><img src="/images/audit-log.svg" alt="Requires View Audit Log" width="16" height="16" noZoom /></Tooltip><span className="discord-title">Emoji Edited</span> |
+| 65 | <img src="https://quark.bot/public/icons/logs/65.svg" alt="" width="24" height="24" noZoom loading="lazy" /> | **Event Created**&nbsp;<Tooltip tip="Quark needs the View Audit Log permission to send this log."><img src="/images/audit-log.svg" alt="Requires View Audit Log" width="16" height="16" noZoom /></Tooltip> |
+| 66 | <img src="https://quark.bot/public/icons/logs/66.svg" alt="" width="24" height="24" noZoom loading="lazy" /> | **Event Deleted**&nbsp;<Tooltip tip="Quark needs the View Audit Log permission to send this log."><img src="/images/audit-log.svg" alt="Requires View Audit Log" width="16" height="16" noZoom /></Tooltip> |
+| 67 | <img src="https://quark.bot/public/icons/logs/67.svg" alt="" width="24" height="24" noZoom loading="lazy" /> | **Event Updated**&nbsp;<Tooltip tip="Quark needs the View Audit Log permission to send this log."><img src="/images/audit-log.svg" alt="Requires View Audit Log" width="16" height="16" noZoom /></Tooltip> |
+| 90 | <img src="https://quark.bot/public/icons/logs/90.svg" alt="" width="24" height="24" noZoom loading="lazy" /> | **Sticker Created**&nbsp;<Tooltip tip="Quark needs the View Audit Log permission to send this log."><img src="/images/audit-log.svg" alt="Requires View Audit Log" width="16" height="16" noZoom /></Tooltip> |
+| 91 | <img src="https://quark.bot/public/icons/logs/91.svg" alt="" width="24" height="24" noZoom loading="lazy" /> | **Sticker Deleted**&nbsp;<Tooltip tip="Quark needs the View Audit Log permission to send this log."><img src="/images/audit-log.svg" alt="Requires View Audit Log" width="16" height="16" noZoom /></Tooltip> |
+| 92 | <img src="https://quark.bot/public/icons/logs/92.svg" alt="" width="24" height="24" noZoom loading="lazy" /> | **Sticker Updated**&nbsp;<Tooltip tip="Quark needs the View Audit Log permission to send this log."><img src="/images/audit-log.svg" alt="Requires View Audit Log" width="16" height="16" noZoom /></Tooltip><span className="discord-title">Sticker Edited</span> |
+| 93 | <img src="https://quark.bot/public/icons/logs/93.svg" alt="" width="24" height="24" noZoom loading="lazy" /> | **Soundboard Sound Added**<span className="log-note">Without View Audit Log, sent without who did it</span> |
+| 94 | <img src="https://quark.bot/public/icons/logs/94.svg" alt="" width="24" height="24" noZoom loading="lazy" /> | **Soundboard Sound Deleted**<span className="log-note">Without View Audit Log, sent without who did it</span> |
+| 95 | <img src="https://quark.bot/public/icons/logs/95.svg" alt="" width="24" height="24" noZoom loading="lazy" /> | **Soundboard Sound Updated**<span className="log-note">Without View Audit Log, sent without who did it</span> |
+| 96 | <img src="https://quark.bot/public/icons/logs/96.svg" alt="" width="24" height="24" noZoom loading="lazy" /> | **Auto Moderation Rule Created**<span className="log-note">Without View Audit Log, sent without who did it</span> |
+| 97 | <img src="https://quark.bot/public/icons/logs/97.svg" alt="" width="24" height="24" noZoom loading="lazy" /> | **Auto Moderation Rule Deleted**<span className="log-note">Without View Audit Log, sent without who did it</span> |
+| 98 | <img src="https://quark.bot/public/icons/logs/98.svg" alt="" width="24" height="24" noZoom loading="lazy" /> | **Auto Moderation Rule Updated**<span className="log-note">Without View Audit Log, sent without who did it</span> |
 
 </div>
 
@@ -141,22 +145,22 @@ Quark has **121 log types** in 9 categories.
 
 ### Channels
 
-| ID |  | Name on the dashboard | Title in Discord | Needs View Audit Log | Notes |
-| -: | :-: | --- | --- | :-: | --- |
-| 27 | <img src="https://quark.bot/public/icons/logs/27.svg" alt="" width="24" height="24" noZoom loading="lazy" /> | Channel Create | Channel Created | Yes |  |
-| 28 | <img src="https://quark.bot/public/icons/logs/28.svg" alt="" width="24" height="24" noZoom loading="lazy" /> | Channel Delete | Channel Deleted | Yes |  |
-| 29 | <img src="https://quark.bot/public/icons/logs/29.svg" alt="" width="24" height="24" noZoom loading="lazy" /> | Channel Update | Channel Modified | Yes | Includes a forum or media channel's guidelines, tags, default reaction, post slowmode, sort order, layout, require-a-tag and hide-after-inactivity settings |
-| 47 | <img src="https://quark.bot/public/icons/logs/47.svg" alt="" width="24" height="24" noZoom loading="lazy" /> | Channel Permissions Added | Channel Permissions Added | Yes |  |
-| 48 | <img src="https://quark.bot/public/icons/logs/48.svg" alt="" width="24" height="24" noZoom loading="lazy" /> | Channel Permissions Deleted | Channel Permissions Removed | Yes |  |
-| 49 | <img src="https://quark.bot/public/icons/logs/49.svg" alt="" width="24" height="24" noZoom loading="lazy" /> | Channel Permissions Updated | Channel Permissions Updated | Yes |  |
-| 79 | <img src="https://quark.bot/public/icons/logs/79.svg" alt="" width="24" height="24" noZoom loading="lazy" /> | Webhook Created | Webhook Created | Yes |  |
-| 80 | <img src="https://quark.bot/public/icons/logs/80.svg" alt="" width="24" height="24" noZoom loading="lazy" /> | Webhook Deleted | Webhook Deleted | Yes |  |
-| 81 | <img src="https://quark.bot/public/icons/logs/81.svg" alt="" width="24" height="24" noZoom loading="lazy" /> | Webhook Modified | Webhook Modified | Yes |  |
-| 82 | <img src="https://quark.bot/public/icons/logs/82.svg" alt="" width="24" height="24" noZoom loading="lazy" /> | Webhook Avatar Updated | Webhook Avatar Updated | Yes |  |
-| 83 | <img src="https://quark.bot/public/icons/logs/83.svg" alt="" width="24" height="24" noZoom loading="lazy" /> | Channel Followed | Channel Followed | Yes |  |
-| 84 | <img src="https://quark.bot/public/icons/logs/84.svg" alt="" width="24" height="24" noZoom loading="lazy" /> | Channel Unfollowed | Channel Unfollowed | Yes |  |
-| 85 | <img src="https://quark.bot/public/icons/logs/85.svg" alt="" width="24" height="24" noZoom loading="lazy" /> | Followed Channel Updated | Followed Channel Updated | Yes |  |
-| 106 | <img src="https://quark.bot/public/icons/logs/106.svg" alt="" width="24" height="24" noZoom loading="lazy" /> | Channels Reordered | Channels Reordered |  | Only for moves with no audit log entry of their own. A move that has one is logged as Channel Update |
+| ID |  | Log type |
+| -: | :-: | --- |
+| 27 | <img src="https://quark.bot/public/icons/logs/27.svg" alt="" width="24" height="24" noZoom loading="lazy" /> | **Channel Create**&nbsp;<Tooltip tip="Quark needs the View Audit Log permission to send this log."><img src="/images/audit-log.svg" alt="Requires View Audit Log" width="16" height="16" noZoom /></Tooltip><span className="discord-title">Channel Created</span> |
+| 28 | <img src="https://quark.bot/public/icons/logs/28.svg" alt="" width="24" height="24" noZoom loading="lazy" /> | **Channel Delete**&nbsp;<Tooltip tip="Quark needs the View Audit Log permission to send this log."><img src="/images/audit-log.svg" alt="Requires View Audit Log" width="16" height="16" noZoom /></Tooltip><span className="discord-title">Channel Deleted</span> |
+| 29 | <img src="https://quark.bot/public/icons/logs/29.svg" alt="" width="24" height="24" noZoom loading="lazy" /> | **Channel Update**&nbsp;<Tooltip tip="Quark needs the View Audit Log permission to send this log."><img src="/images/audit-log.svg" alt="Requires View Audit Log" width="16" height="16" noZoom /></Tooltip><span className="discord-title">Channel Modified</span><span className="log-note">Includes a forum or media channel's guidelines, tags, default reaction, post slowmode, sort order, layout, require-a-tag and hide-after-inactivity settings</span> |
+| 47 | <img src="https://quark.bot/public/icons/logs/47.svg" alt="" width="24" height="24" noZoom loading="lazy" /> | **Channel Permissions Added**&nbsp;<Tooltip tip="Quark needs the View Audit Log permission to send this log."><img src="/images/audit-log.svg" alt="Requires View Audit Log" width="16" height="16" noZoom /></Tooltip> |
+| 48 | <img src="https://quark.bot/public/icons/logs/48.svg" alt="" width="24" height="24" noZoom loading="lazy" /> | **Channel Permissions Deleted**&nbsp;<Tooltip tip="Quark needs the View Audit Log permission to send this log."><img src="/images/audit-log.svg" alt="Requires View Audit Log" width="16" height="16" noZoom /></Tooltip><span className="discord-title">Channel Permissions Removed</span> |
+| 49 | <img src="https://quark.bot/public/icons/logs/49.svg" alt="" width="24" height="24" noZoom loading="lazy" /> | **Channel Permissions Updated**&nbsp;<Tooltip tip="Quark needs the View Audit Log permission to send this log."><img src="/images/audit-log.svg" alt="Requires View Audit Log" width="16" height="16" noZoom /></Tooltip> |
+| 79 | <img src="https://quark.bot/public/icons/logs/79.svg" alt="" width="24" height="24" noZoom loading="lazy" /> | **Webhook Created**&nbsp;<Tooltip tip="Quark needs the View Audit Log permission to send this log."><img src="/images/audit-log.svg" alt="Requires View Audit Log" width="16" height="16" noZoom /></Tooltip> |
+| 80 | <img src="https://quark.bot/public/icons/logs/80.svg" alt="" width="24" height="24" noZoom loading="lazy" /> | **Webhook Deleted**&nbsp;<Tooltip tip="Quark needs the View Audit Log permission to send this log."><img src="/images/audit-log.svg" alt="Requires View Audit Log" width="16" height="16" noZoom /></Tooltip> |
+| 81 | <img src="https://quark.bot/public/icons/logs/81.svg" alt="" width="24" height="24" noZoom loading="lazy" /> | **Webhook Modified**&nbsp;<Tooltip tip="Quark needs the View Audit Log permission to send this log."><img src="/images/audit-log.svg" alt="Requires View Audit Log" width="16" height="16" noZoom /></Tooltip> |
+| 82 | <img src="https://quark.bot/public/icons/logs/82.svg" alt="" width="24" height="24" noZoom loading="lazy" /> | **Webhook Avatar Updated**&nbsp;<Tooltip tip="Quark needs the View Audit Log permission to send this log."><img src="/images/audit-log.svg" alt="Requires View Audit Log" width="16" height="16" noZoom /></Tooltip> |
+| 83 | <img src="https://quark.bot/public/icons/logs/83.svg" alt="" width="24" height="24" noZoom loading="lazy" /> | **Channel Followed**&nbsp;<Tooltip tip="Quark needs the View Audit Log permission to send this log."><img src="/images/audit-log.svg" alt="Requires View Audit Log" width="16" height="16" noZoom /></Tooltip> |
+| 84 | <img src="https://quark.bot/public/icons/logs/84.svg" alt="" width="24" height="24" noZoom loading="lazy" /> | **Channel Unfollowed**&nbsp;<Tooltip tip="Quark needs the View Audit Log permission to send this log."><img src="/images/audit-log.svg" alt="Requires View Audit Log" width="16" height="16" noZoom /></Tooltip> |
+| 85 | <img src="https://quark.bot/public/icons/logs/85.svg" alt="" width="24" height="24" noZoom loading="lazy" /> | **Followed Channel Updated**&nbsp;<Tooltip tip="Quark needs the View Audit Log permission to send this log."><img src="/images/audit-log.svg" alt="Requires View Audit Log" width="16" height="16" noZoom /></Tooltip> |
+| 106 | <img src="https://quark.bot/public/icons/logs/106.svg" alt="" width="24" height="24" noZoom loading="lazy" /> | **Channels Reordered**<span className="log-note">Only for moves with no audit log entry of their own. A move that has one is logged as Channel Update</span> |
 
 </div>
 
@@ -164,13 +168,13 @@ Quark has **121 log types** in 9 categories.
 
 ### Server
 
-| ID |  | Name on the dashboard | Title in Discord | Needs View Audit Log | Notes |
-| -: | :-: | --- | --- | :-: | --- |
-| 30 | <img src="https://quark.bot/public/icons/logs/30.svg" alt="" width="24" height="24" noZoom loading="lazy" /> | Server Modified | Server Modified | Yes |  |
-| 52 | <img src="https://quark.bot/public/icons/logs/52.svg" alt="" width="24" height="24" noZoom loading="lazy" /> | Server Icon Update | Server Icon Updated | Yes |  |
-| 55 | <img src="https://quark.bot/public/icons/logs/55.svg" alt="" width="24" height="24" noZoom loading="lazy" /> | Server Boosted | Server Boosted |  | Says "Someone" when Discord does not say who boosted |
-| 56 | <img src="https://quark.bot/public/icons/logs/56.svg" alt="" width="24" height="24" noZoom loading="lazy" /> | Server Boost Removed | Server Boost Removed |  | Says "Someone" when Discord does not say who stopped boosting |
-| 107 | <img src="https://quark.bot/public/icons/logs/107.svg" alt="" width="24" height="24" noZoom loading="lazy" /> | Server Banner Update | Server Banner Updated | Yes |  |
+| ID |  | Log type |
+| -: | :-: | --- |
+| 30 | <img src="https://quark.bot/public/icons/logs/30.svg" alt="" width="24" height="24" noZoom loading="lazy" /> | **Server Modified**&nbsp;<Tooltip tip="Quark needs the View Audit Log permission to send this log."><img src="/images/audit-log.svg" alt="Requires View Audit Log" width="16" height="16" noZoom /></Tooltip> |
+| 52 | <img src="https://quark.bot/public/icons/logs/52.svg" alt="" width="24" height="24" noZoom loading="lazy" /> | **Server Icon Update**&nbsp;<Tooltip tip="Quark needs the View Audit Log permission to send this log."><img src="/images/audit-log.svg" alt="Requires View Audit Log" width="16" height="16" noZoom /></Tooltip><span className="discord-title">Server Icon Updated</span> |
+| 55 | <img src="https://quark.bot/public/icons/logs/55.svg" alt="" width="24" height="24" noZoom loading="lazy" /> | **Server Boosted**<span className="log-note">Says "Someone" when Discord does not say who boosted</span> |
+| 56 | <img src="https://quark.bot/public/icons/logs/56.svg" alt="" width="24" height="24" noZoom loading="lazy" /> | **Server Boost Removed**<span className="log-note">Says "Someone" when Discord does not say who stopped boosting</span> |
+| 107 | <img src="https://quark.bot/public/icons/logs/107.svg" alt="" width="24" height="24" noZoom loading="lazy" /> | **Server Banner Update**&nbsp;<Tooltip tip="Quark needs the View Audit Log permission to send this log."><img src="/images/audit-log.svg" alt="Requires View Audit Log" width="16" height="16" noZoom /></Tooltip><span className="discord-title">Server Banner Updated</span> |
 
 </div>
 
@@ -178,13 +182,13 @@ Quark has **121 log types** in 9 categories.
 
 ### Roles
 
-| ID |  | Name on the dashboard | Title in Discord | Needs View Audit Log | Notes |
-| -: | :-: | --- | --- | :-: | --- |
-| 31 | <img src="https://quark.bot/public/icons/logs/31.svg" alt="" width="24" height="24" noZoom loading="lazy" /> | Role Create | Role Created | Yes |  |
-| 32 | <img src="https://quark.bot/public/icons/logs/32.svg" alt="" width="24" height="24" noZoom loading="lazy" /> | Role Delete | Role Deleted | Yes |  |
-| 33 | <img src="https://quark.bot/public/icons/logs/33.svg" alt="" width="24" height="24" noZoom loading="lazy" /> | Role Update | Role Modified | Yes | Shows gradient and holographic colours |
-| 50 | <img src="https://quark.bot/public/icons/logs/50.svg" alt="" width="24" height="24" noZoom loading="lazy" /> | Role Permissions Updated | Role Permissions Updated | Yes |  |
-| 53 | <img src="https://quark.bot/public/icons/logs/53.svg" alt="" width="24" height="24" noZoom loading="lazy" /> | Role Icon Update | Role Icon Updated | Yes |  |
+| ID |  | Log type |
+| -: | :-: | --- |
+| 31 | <img src="https://quark.bot/public/icons/logs/31.svg" alt="" width="24" height="24" noZoom loading="lazy" /> | **Role Create**&nbsp;<Tooltip tip="Quark needs the View Audit Log permission to send this log."><img src="/images/audit-log.svg" alt="Requires View Audit Log" width="16" height="16" noZoom /></Tooltip><span className="discord-title">Role Created</span> |
+| 32 | <img src="https://quark.bot/public/icons/logs/32.svg" alt="" width="24" height="24" noZoom loading="lazy" /> | **Role Delete**&nbsp;<Tooltip tip="Quark needs the View Audit Log permission to send this log."><img src="/images/audit-log.svg" alt="Requires View Audit Log" width="16" height="16" noZoom /></Tooltip><span className="discord-title">Role Deleted</span> |
+| 33 | <img src="https://quark.bot/public/icons/logs/33.svg" alt="" width="24" height="24" noZoom loading="lazy" /> | **Role Update**&nbsp;<Tooltip tip="Quark needs the View Audit Log permission to send this log."><img src="/images/audit-log.svg" alt="Requires View Audit Log" width="16" height="16" noZoom /></Tooltip><span className="discord-title">Role Modified</span><span className="log-note">Shows gradient and holographic colours</span> |
+| 50 | <img src="https://quark.bot/public/icons/logs/50.svg" alt="" width="24" height="24" noZoom loading="lazy" /> | **Role Permissions Updated**&nbsp;<Tooltip tip="Quark needs the View Audit Log permission to send this log."><img src="/images/audit-log.svg" alt="Requires View Audit Log" width="16" height="16" noZoom /></Tooltip> |
+| 53 | <img src="https://quark.bot/public/icons/logs/53.svg" alt="" width="24" height="24" noZoom loading="lazy" /> | **Role Icon Update**&nbsp;<Tooltip tip="Quark needs the View Audit Log permission to send this log."><img src="/images/audit-log.svg" alt="Requires View Audit Log" width="16" height="16" noZoom /></Tooltip><span className="discord-title">Role Icon Updated</span> |
 
 </div>
 
@@ -192,26 +196,26 @@ Quark has **121 log types** in 9 categories.
 
 ### Quark Events
 
-| ID |  | Name on the dashboard | Title in Discord | Needs View Audit Log | Notes |
-| -: | :-: | --- | --- | :-: | --- |
-| 68 | <img src="https://quark.bot/public/icons/logs/68.svg" alt="" width="24" height="24" noZoom loading="lazy" /> | Logging Channel Changed | Logging Channel Changed |  |  |
-| 69 | <img src="https://quark.bot/public/icons/logs/69.svg" alt="" width="24" height="24" noZoom loading="lazy" /> | Ignore Options Updated | Ignore Options Updated |  | Also records Active Ignore requests. Those are logged even when this type is switched off |
-| 70 | <img src="https://quark.bot/public/icons/logs/70.svg" alt="" width="24" height="24" noZoom loading="lazy" /> | Language Changed | Language Changed |  |  |
-| 71 | <img src="https://quark.bot/public/icons/logs/71.svg" alt="" width="24" height="24" noZoom loading="lazy" /> | Token Revoked | Token Revoked |  |  |
-| 72 | <img src="https://quark.bot/public/icons/logs/72.svg" alt="" width="24" height="24" noZoom loading="lazy" /> | Token Generated | Token Generated |  |  |
-| 73 | <img src="https://quark.bot/public/icons/logs/73.svg" alt="" width="24" height="24" noZoom loading="lazy" /> | Tag Deleted | Tag Deleted |  |  |
-| 74 | <img src="https://quark.bot/public/icons/logs/74.svg" alt="" width="24" height="24" noZoom loading="lazy" /> | Tag Added | Tag Added |  |  |
-| 75 | <img src="https://quark.bot/public/icons/logs/75.svg" alt="" width="24" height="24" noZoom loading="lazy" /> | Tag Updated | Tag Updated |  |  |
-| 76 | <img src="https://quark.bot/public/icons/logs/76.svg" alt="" width="24" height="24" noZoom loading="lazy" /> | Logging Options Updated | Logging Options Updated |  |  |
-| 77 | <img src="https://quark.bot/public/icons/logs/77.svg" alt="" width="24" height="24" noZoom loading="lazy" /> | Log Updated | Log Updated |  |  |
-| 78 | <img src="https://quark.bot/public/icons/logs/78.svg" alt="" width="24" height="24" noZoom loading="lazy" /> | Configuration Reset | Configuration Reset |  |  |
-| 89 | <img src="https://quark.bot/public/icons/logs/89.svg" alt="" width="24" height="24" noZoom loading="lazy" /> | Server Subscription Update | Server Upgraded / Server Plan Changed / Server Downgraded |  | Server Plan Changed when a server moves between Pro Lite and Pro. Says who gave the plan, or whose plan it is |
-| 99 | <img src="https://quark.bot/public/icons/logs/99.svg" alt="" width="24" height="24" noZoom loading="lazy" /> | Dashboard Access Changed | Dashboard Access Changed |  |  |
-| 101 | <img src="https://quark.bot/public/icons/logs/101.svg" alt="" width="24" height="24" noZoom loading="lazy" /> | Rule Action | Rule Action |  | What an automation rule did, and what an action button on a log or a tag did when it was pressed. A rule's moderation actions are logged even when this type is switched off |
-| 117 | <img src="https://quark.bot/public/icons/logs/117.svg" alt="" width="24" height="24" noZoom loading="lazy" /> | Automation Created | Automation Created |  | What sets it off and what it does. Before October 2026 this was a line in Logging Options Updated |
-| 118 | <img src="https://quark.bot/public/icons/logs/118.svg" alt="" width="24" height="24" noZoom loading="lazy" /> | Automation Updated | Automation Updated |  | Only what changed: name, on or off, dry run, what sets it off, conditions, actions |
-| 119 | <img src="https://quark.bot/public/icons/logs/119.svg" alt="" width="24" height="24" noZoom loading="lazy" /> | Automation Deleted | Automation Deleted |  | What it was set off by and what it did |
-| 124 | <img src="https://quark.bot/public/icons/logs/124.svg" alt="" width="24" height="24" noZoom loading="lazy" /> | Command Access Changed | Command Access Changed |  | A role's command access changed, or using commands by Discord permission was switched on or off |
+| ID |  | Log type |
+| -: | :-: | --- |
+| 68 | <img src="https://quark.bot/public/icons/logs/68.svg" alt="" width="24" height="24" noZoom loading="lazy" /> | **Logging Channel Changed** |
+| 69 | <img src="https://quark.bot/public/icons/logs/69.svg" alt="" width="24" height="24" noZoom loading="lazy" /> | **Ignore Options Updated**<span className="log-note">Also records Active Ignore requests. Those are logged even when this type is switched off</span> |
+| 70 | <img src="https://quark.bot/public/icons/logs/70.svg" alt="" width="24" height="24" noZoom loading="lazy" /> | **Language Changed** |
+| 71 | <img src="https://quark.bot/public/icons/logs/71.svg" alt="" width="24" height="24" noZoom loading="lazy" /> | **Token Revoked** |
+| 72 | <img src="https://quark.bot/public/icons/logs/72.svg" alt="" width="24" height="24" noZoom loading="lazy" /> | **Token Generated** |
+| 73 | <img src="https://quark.bot/public/icons/logs/73.svg" alt="" width="24" height="24" noZoom loading="lazy" /> | **Tag Deleted** |
+| 74 | <img src="https://quark.bot/public/icons/logs/74.svg" alt="" width="24" height="24" noZoom loading="lazy" /> | **Tag Added** |
+| 75 | <img src="https://quark.bot/public/icons/logs/75.svg" alt="" width="24" height="24" noZoom loading="lazy" /> | **Tag Updated** |
+| 76 | <img src="https://quark.bot/public/icons/logs/76.svg" alt="" width="24" height="24" noZoom loading="lazy" /> | **Logging Options Updated** |
+| 77 | <img src="https://quark.bot/public/icons/logs/77.svg" alt="" width="24" height="24" noZoom loading="lazy" /> | **Log Updated** |
+| 78 | <img src="https://quark.bot/public/icons/logs/78.svg" alt="" width="24" height="24" noZoom loading="lazy" /> | **Configuration Reset** |
+| 89 | <img src="https://quark.bot/public/icons/logs/89.svg" alt="" width="24" height="24" noZoom loading="lazy" /> | **Server Subscription Update**<span className="discord-title">Server Upgraded / Server Plan Changed / Server Downgraded</span><span className="log-note">Server Plan Changed when a server moves between Pro Lite and Pro. Says who gave the plan, or whose plan it is</span> |
+| 99 | <img src="https://quark.bot/public/icons/logs/99.svg" alt="" width="24" height="24" noZoom loading="lazy" /> | **Dashboard Access Changed** |
+| 101 | <img src="https://quark.bot/public/icons/logs/101.svg" alt="" width="24" height="24" noZoom loading="lazy" /> | **Rule Action**<span className="log-note">What an automation rule did, and what an action button on a log or a tag did when it was pressed. A rule's moderation actions are logged even when this type is switched off</span> |
+| 117 | <img src="https://quark.bot/public/icons/logs/117.svg" alt="" width="24" height="24" noZoom loading="lazy" /> | **Automation Created**<span className="log-note">What sets it off and what it does. Before October 2026 this was a line in Logging Options Updated</span> |
+| 118 | <img src="https://quark.bot/public/icons/logs/118.svg" alt="" width="24" height="24" noZoom loading="lazy" /> | **Automation Updated**<span className="log-note">Only what changed: name, on or off, dry run, what sets it off, conditions, actions</span> |
+| 119 | <img src="https://quark.bot/public/icons/logs/119.svg" alt="" width="24" height="24" noZoom loading="lazy" /> | **Automation Deleted**<span className="log-note">What it was set off by and what it did</span> |
+| 124 | <img src="https://quark.bot/public/icons/logs/124.svg" alt="" width="24" height="24" noZoom loading="lazy" /> | **Command Access Changed**<span className="log-note">A role's command access changed, or using commands by Discord permission was switched on or off</span> |
 
 </div>
 
@@ -219,15 +223,15 @@ Quark has **121 log types** in 9 categories.
 
 ### Modlogs
 
-| ID |  | Name on the dashboard | Title in Discord | Needs View Audit Log | Notes |
-| -: | :-: | --- | --- | :-: | --- |
-| 39 | <img src="https://quark.bot/public/icons/logs/39.svg" alt="" width="24" height="24" noZoom loading="lazy" /> | Ban | Ban | Yes | Always logged for bots |
-| 40 | <img src="https://quark.bot/public/icons/logs/40.svg" alt="" width="24" height="24" noZoom loading="lazy" /> | Timeout | Timeout | Yes | Always logged for bots |
-| 41 | <img src="https://quark.bot/public/icons/logs/41.svg" alt="" width="24" height="24" noZoom loading="lazy" /> | Kick | Kick | Yes | Always logged for bots |
-| 42 | <img src="https://quark.bot/public/icons/logs/42.svg" alt="" width="24" height="24" noZoom loading="lazy" /> | Timeout Removed | Timeout Removed | Yes | Always logged for bots |
-| 43 | <img src="https://quark.bot/public/icons/logs/43.svg" alt="" width="24" height="24" noZoom loading="lazy" /> | Unban | Unban | Yes | Always logged for bots |
-| 120 | <img src="https://quark.bot/public/icons/logs/120.svg" alt="" width="24" height="24" noZoom loading="lazy" /> | Warn | Warn |  | Always logged for bots |
-| 121 | <img src="https://quark.bot/public/icons/logs/121.svg" alt="" width="24" height="24" noZoom loading="lazy" /> | Warn Removed | Warn Removed |  | Always logged for bots |
+| ID |  | Log type |
+| -: | :-: | --- |
+| 39 | <img src="https://quark.bot/public/icons/logs/39.svg" alt="" width="24" height="24" noZoom loading="lazy" /> | **Ban**&nbsp;<Tooltip tip="Quark needs the View Audit Log permission to send this log."><img src="/images/audit-log.svg" alt="Requires View Audit Log" width="16" height="16" noZoom /></Tooltip><span className="log-note">Always logged for bots</span> |
+| 40 | <img src="https://quark.bot/public/icons/logs/40.svg" alt="" width="24" height="24" noZoom loading="lazy" /> | **Timeout**&nbsp;<Tooltip tip="Quark needs the View Audit Log permission to send this log."><img src="/images/audit-log.svg" alt="Requires View Audit Log" width="16" height="16" noZoom /></Tooltip><span className="log-note">Always logged for bots</span> |
+| 41 | <img src="https://quark.bot/public/icons/logs/41.svg" alt="" width="24" height="24" noZoom loading="lazy" /> | **Kick**&nbsp;<Tooltip tip="Quark needs the View Audit Log permission to send this log."><img src="/images/audit-log.svg" alt="Requires View Audit Log" width="16" height="16" noZoom /></Tooltip><span className="log-note">Always logged for bots</span> |
+| 42 | <img src="https://quark.bot/public/icons/logs/42.svg" alt="" width="24" height="24" noZoom loading="lazy" /> | **Timeout Removed**&nbsp;<Tooltip tip="Quark needs the View Audit Log permission to send this log."><img src="/images/audit-log.svg" alt="Requires View Audit Log" width="16" height="16" noZoom /></Tooltip><span className="log-note">Always logged for bots</span> |
+| 43 | <img src="https://quark.bot/public/icons/logs/43.svg" alt="" width="24" height="24" noZoom loading="lazy" /> | **Unban**&nbsp;<Tooltip tip="Quark needs the View Audit Log permission to send this log."><img src="/images/audit-log.svg" alt="Requires View Audit Log" width="16" height="16" noZoom /></Tooltip><span className="log-note">Always logged for bots</span> |
+| 120 | <img src="https://quark.bot/public/icons/logs/120.svg" alt="" width="24" height="24" noZoom loading="lazy" /> | **Warn**<span className="log-note">Always logged for bots</span> |
+| 121 | <img src="https://quark.bot/public/icons/logs/121.svg" alt="" width="24" height="24" noZoom loading="lazy" /> | **Warn Removed**<span className="log-note">Always logged for bots</span> |
 
 </div>
 

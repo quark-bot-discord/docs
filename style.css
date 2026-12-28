@@ -28,9 +28,34 @@
   min-width: 0;
   vertical-align: top;
 }
-#log-types-table img {
+#log-types-table td:nth-child(2) img {
   width: 24px;
   margin: 0;
+}
+
+#log-types-table img[src$="/audit-log.svg"] {
+  display: inline-block;
+  width: 16px;
+  margin: 0;
+  vertical-align: -0.15em;
+}
+#log-types-table td:nth-child(3) span.discord-title {
+  display: block;
+  font-size: 0.875rem;
+  font-weight: 400;
+  opacity: 0.85;
+}
+
+#log-types-table .log-note {
+  display: block;
+  margin-top: 0.25rem;
+  font-size: 0.875rem;
+  font-weight: 400;
+  line-height: 1.5;
+}
+#log-types-table td:nth-child(3) {
+  font-size: 1rem;
+  line-height: 1.5;
 }
 
 @media (min-width: 768px) {
@@ -38,8 +63,8 @@
     width: 36px;
     padding-inline: 6px;
   }
-  #log-types-table :is(td, th):last-child {
-    width: 28%;
+  #log-types-table :is(td, th):first-child {
+    width: 3.5rem;
   }
 }
 
@@ -80,12 +105,20 @@
   #log-types-table tr td:nth-child(2) { grid-area: 1 / 1; }
   #log-types-table tr td:nth-child(3) {
     grid-area: 1 / 2;
-    font-weight: 600;
-    font-size: 1rem;
   }
-  #log-types-table td:nth-child(4)::before { content: "Discord · "; }
-  #log-types-table td:nth-child(5)::before { content: "Needs View Audit Log · "; }
-  #log-types-table tr td:nth-child(5) { text-align: left !important; }
   #log-types-table td:empty { display: none; }
-  #log-types-table tr td:last-child { margin-top: 4px; }
+
+}
+
+#log-legend {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.25rem 1rem;
+  font-size: 0.875rem;
+}
+@media (pointer: coarse) {
+  #log-types-table button:has(img) {
+    padding: 4px;
+    margin-block: -4px;
+  }
 }

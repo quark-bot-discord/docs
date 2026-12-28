@@ -29,7 +29,7 @@ try {
     for (const log of data.logs) {
       if (log.disabled) continue;
       if (!(String(log.id) in titles)) problems.push(`discord-titles.json lacks ${log.id} "${log.name}"`);
-      if (!mdx.includes(`| ${log.id} | ${logTypeCells(log)} |`)) problems.push(`logs/types.mdx lacks the expected icon or name for ${log.id} "${log.name}"`);
+      if (!mdx.includes(`| ${log.id} | ${logTypeCells(log, titles[log.id])}`)) problems.push(`logs/types.mdx lacks the expected icons or titles for ${log.id} "${log.name}"`);
     }
   }
   if (problems.length) {

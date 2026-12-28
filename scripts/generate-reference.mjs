@@ -19,7 +19,7 @@ import { createRequire } from "node:module";
 import { readFileSync, writeFileSync } from "node:fs";
 import { dirname, resolve } from "node:path";
 import { fileURLToPath } from "node:url";
-import { logTypeCells } from "./log-type-cell.mjs";
+import { auditShield, logTypeCells } from "./log-type-cell.mjs";
 
 const here = dirname(fileURLToPath(import.meta.url));
 const root = resolve(here, "..");
@@ -55,22 +55,6 @@ const CATEGORY_LABELS = {
   categoryQuark: "Quark Events",
   categoryModlog: "Modlogs",
 };
-
-// Log types that are only ever built from an audit log entry, so they are
-// never sent unless Quark has View Audit Log. Checked against the handlers in
-// serverlog (src/handlers/client/guildAuditLogEntryCreate.ts and the events
-// that call fetchAuditLogs without catching a missing permission).
-//
-// This is NOT the same list as AUDIT_LOG_DEPENDENT_TYPES in database-tools:
-// soundboard and AutoMod rule logs (93-98) are sent from their own gateway
-// events and only lose the executor, while bulk delete (3), Thread Delete (11),
-// Bot Added (57), Thread Updated (87) and the four logs split out of it, Thread
-// Closed, Reopened, Locked and Unlocked (109-112), do depend on the audit log.
-const NEEDS_AUDIT_LOG = new Set([
-  39, 40, 41, 42, 43, 31, 32, 33, 44, 45, 50, 53, 27, 28, 29, 47, 48, 49, 79,
-  80, 81, 82, 83, 84, 85, 30, 52, 25, 46, 24, 36, 37, 38, 65, 66, 67, 90, 91,
-  92, 14, 22, 54, 59, 60, 61, 3, 11, 57, 87, 102, 107, 109, 110, 111, 112,
-]);
 
 const WITHOUT_AUDIT_LOG = "Without View Audit Log, sent without who did it";
 const NOTES = {
@@ -138,11 +122,8 @@ function logTypesTables() {
       if (alwaysLogsBots.has(log.id) && !NO_BOT_NOTE.has(log.id))
         notes.push("Always logged for bots");
       if (NOTES[log.id]) notes.push(NOTES[log.id]);
-      rows.push(
-        `| ${log.id} | ${logTypeCells(log)} | ${discordTitles[log.id] ?? log.name} | ${
-          NEEDS_AUDIT_LOG.has(log.id) ? "Yes" : ""
-        } | ${notes.join(". ")} |`,
-      );
+      const note = notes.length ? `<span className="log-note">${notes.join(". ")}</span>` : "";
+      rows.push(`| ${log.id} | ${logTypeCells(log, discordTitles[log.id])}${note} |`);
     }
     if (!rows.length) continue;
     total += rows.length;
@@ -153,8 +134,8 @@ function logTypesTables() {
       "",
       `### ${label}`,
       "",
-      "| ID |  | Name on the dashboard | Title in Discord | Needs View Audit Log | Notes |",
-      "| -: | :-: | --- | --- | :-: | --- |",
+      "| ID |  | Log type |",
+      "| -: | :-: | --- |",
       ...rows,
       "",
       "</div>",
@@ -173,6 +154,10 @@ function logTypesTables() {
     "",
     links.join(" "),
     "",
+    "</div>",
+    "",
+    '<div id="log-legend">',
+    `<span>${auditShield} Requires View Audit Log</span>`,
     "</div>",
     "",
     ...tables,
