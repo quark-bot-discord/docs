@@ -11,6 +11,7 @@ import { mkdtempSync, readFileSync, rmSync } from "node:fs";
 import { tmpdir } from "node:os";
 import path from "node:path";
 import { fileURLToPath, pathToFileURL } from "node:url";
+import { logTypeCell } from "./log-type-cell.mjs";
 
 const here = path.dirname(fileURLToPath(import.meta.url));
 const REF = process.env.LOG_TYPES_GUARD_REF || "main";
@@ -28,7 +29,7 @@ try {
     for (const log of data.logs) {
       if (log.disabled) continue;
       if (!(String(log.id) in titles)) problems.push(`discord-titles.json lacks ${log.id} "${log.name}"`);
-      if (!mdx.includes(`| ${log.id} | ${log.name} |`)) problems.push(`logs/types.mdx lacks the row for ${log.id} "${log.name}"`);
+      if (!mdx.includes(`| ${log.id} | ${logTypeCell(log)} |`)) problems.push(`logs/types.mdx lacks the expected icon or name for ${log.id} "${log.name}"`);
     }
   }
   if (problems.length) {

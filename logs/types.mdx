@@ -22,127 +22,127 @@ Quark has **121 log types** in 9 categories.
 
 | ID | Name on the dashboard | Title in Discord | Category | Needs View Audit Log | Notes |
 | -: | --- | --- | --- | :-: | --- |
-| 1 | Member Join | User Joined | Members |  | Always logged for bots. Says "joined without an invite" when Quark is an Administrator and found no invite that was used |
-| 2 | Member Leave | User Left | Members |  | Always logged for bots |
-| 25 | Nickname Update | Nickname Updated | Members | Yes |  |
-| 26 | Server Avatar Changed | Server Avatar Changed | Members |  |  |
-| 44 | Role Given | Role Given | Members | Yes |  |
-| 45 | Role Taken | Role Taken | Members | Yes |  |
-| 46 | Members Pruned | Members Pruned | Members | Yes |  |
-| 57 | Bot Added | Bot Added | Members | Yes | Always logged for bots |
-| 58 | Bot Removed | Bot Removed | Members |  | Always logged for bots |
-| 122 | Discord Signal Added | Discord Signal Added | Members |  | Discord flags a member for suspected spam or unusual DM activity, or a flagged member joins |
-| 123 | Discord Signal Cleared | Discord Signal Cleared | Members |  | Discord takes such a flag off a member |
-| 0 | Delete Attachment | Attachment Deleted | Messages |  | Sent to the Files channel. A separate log when a Files channel is set, or when an attachment is removed by editing a message |
-| 3 | Delete Multiple Messages | Multiple Messages Deleted | Messages | Yes | Always logged for bots. Attaches a text file of the deleted messages |
-| 4 | Delete Thread Message | Message Deleted | Messages |  |  |
-| 5 | Delete Single Message | Message Deleted | Messages |  |  |
-| 6 | Edit Thread Message | Message Edited | Messages |  |  |
-| 7 | Edit Message | Message Edited | Messages |  | Also an edit to a bot's embeds, with what changed in them. One embed-only edit per message every five minutes |
-| 10 | Thread Create | Thread Created | Messages |  |  |
-| 11 | Thread Delete | Thread Deleted | Messages | Yes |  |
-| 34 | Message Pinned | Message Pinned | Messages |  | Sent without who did it when the audit log does not say, for example without View Audit Log |
-| 35 | Message Unpinned | Message Unpinned | Messages |  | Sent without who did it when the audit log does not say, for example without View Audit Log |
-| 51 | Reaction Removed | Reaction Removed | Messages |  |  |
-| 86 | Poll Deleted | Poll Deleted | Messages |  |  |
-| 87 | Thread Updated | Thread Modified | Messages | Yes | A thread's name, slowmode, auto-archive duration, tags, pin and whether members can invite. Closing, reopening, locking and unlocking have their own log types |
-| 100 | Multiple Reactions Removed | Multiple Reactions Removed | Messages |  | Several reaction removals close together, sent as one log |
-| 102 | Auto Moderation Message Blocked | AutoMod Blocked a Message | Messages | Yes | Names the AutoMod rule and shows what the blocked message said, unless **Include content** is off |
-| 103 | Thread Member Joined | Thread Member Joined | Messages |  |  |
-| 104 | Thread Member Left | Thread Member Left | Messages |  |  |
-| 105 | Multiple Thread Member Events | Multiple Thread Member Events | Messages |  | Several thread joins and leaves at the same moment, sent as one log |
-| 108 | Reactions Cleared | Reactions Cleared | Messages |  | Lists the reactions Quark had a record of |
-| 109 | Thread Closed | Thread Closed | Messages | Yes | Not sent when Discord closes a thread for inactivity. A "Close and lock" sends this and Thread Locked |
-| 110 | Thread Reopened | Thread Reopened | Messages | Yes |  |
-| 111 | Thread Locked | Thread Locked | Messages | Yes | A "Close and lock" sends Thread Closed and this |
-| 112 | Thread Unlocked | Thread Unlocked | Messages | Yes |  |
-| 8 | Stream Start | Stream Started | Voice |  |  |
-| 9 | Stream End | Stream Ended | Voice |  |  |
-| 12 | Video Start | Video Started | Voice |  |  |
-| 13 | Video Stop | Video Stopped | Voice |  |  |
-| 14 | Moved | Moved | Voice | Yes |  |
-| 15 | Voice Channel Change | Changed Channel | Voice |  |  |
-| 16 | Server Deafen | Deafened | Voice |  | Moderator shown on Quark Pro |
-| 17 | Voice Channel Join | Joined Channel | Voice |  |  |
-| 18 | Voice Channel Leave | Left Channel | Voice |  |  |
-| 19 | Server Mute | Muted | Voice |  | Moderator shown on Quark Pro |
-| 20 | Server Undeafen | Undeafened | Voice |  | Moderator shown on Quark Pro |
-| 21 | Server Unmute | Unmuted | Voice |  | Moderator shown on Quark Pro |
-| 22 | Disconnected | Disconnected | Voice | Yes |  |
-| 54 | Voice Channel Status Updated | Voice Channel Status Updated | Voice | Yes |  |
-| 59 | Stage Started | Stage Started | Voice | Yes |  |
-| 60 | Stage Ended | Stage Ended | Voice | Yes |  |
-| 61 | Stage Updated | Stage Updated | Voice | Yes |  |
-| 62 | New Stage Speaker | New Stage Speaker | Voice |  |  |
-| 63 | Speaker Invited | Speaker Invited | Voice |  |  |
-| 64 | Stopped Speaking | Stopped Speaking | Voice |  |  |
-| 88 | Multiple Voice Channel Events | Multiple Voice Channel Events | Voice |  | Several voice events close together, sent as one log |
-| 23 | Invite Create | Invite Created | Actions |  |  |
-| 24 | Invite Delete | Invite Deleted | Actions | Yes |  |
-| 36 | Emoji Create | Emoji Created | Actions | Yes |  |
-| 37 | Emoji Delete | Emoji Deleted | Actions | Yes |  |
-| 38 | Emoji Update | Emoji Edited | Actions | Yes |  |
-| 65 | Event Created | Event Created | Actions | Yes |  |
-| 66 | Event Deleted | Event Deleted | Actions | Yes |  |
-| 67 | Event Updated | Event Updated | Actions | Yes |  |
-| 90 | Sticker Created | Sticker Created | Actions | Yes |  |
-| 91 | Sticker Deleted | Sticker Deleted | Actions | Yes |  |
-| 92 | Sticker Updated | Sticker Edited | Actions | Yes |  |
-| 93 | Soundboard Sound Added | Soundboard Sound Added | Actions |  | Without View Audit Log, sent without who did it |
-| 94 | Soundboard Sound Deleted | Soundboard Sound Deleted | Actions |  | Without View Audit Log, sent without who did it |
-| 95 | Soundboard Sound Updated | Soundboard Sound Updated | Actions |  | Without View Audit Log, sent without who did it |
-| 96 | Auto Moderation Rule Created | Auto Moderation Rule Created | Actions |  | Without View Audit Log, sent without who did it |
-| 97 | Auto Moderation Rule Deleted | Auto Moderation Rule Deleted | Actions |  | Without View Audit Log, sent without who did it |
-| 98 | Auto Moderation Rule Updated | Auto Moderation Rule Updated | Actions |  | Without View Audit Log, sent without who did it |
-| 27 | Channel Create | Channel Created | Channels | Yes |  |
-| 28 | Channel Delete | Channel Deleted | Channels | Yes |  |
-| 29 | Channel Update | Channel Modified | Channels | Yes | Includes a forum or media channel's guidelines, tags, default reaction, post slowmode, sort order, layout, require-a-tag and hide-after-inactivity settings |
-| 47 | Channel Permissions Added | Channel Permissions Added | Channels | Yes |  |
-| 48 | Channel Permissions Deleted | Channel Permissions Removed | Channels | Yes |  |
-| 49 | Channel Permissions Updated | Channel Permissions Updated | Channels | Yes |  |
-| 79 | Webhook Created | Webhook Created | Channels | Yes |  |
-| 80 | Webhook Deleted | Webhook Deleted | Channels | Yes |  |
-| 81 | Webhook Modified | Webhook Modified | Channels | Yes |  |
-| 82 | Webhook Avatar Updated | Webhook Avatar Updated | Channels | Yes |  |
-| 83 | Channel Followed | Channel Followed | Channels | Yes |  |
-| 84 | Channel Unfollowed | Channel Unfollowed | Channels | Yes |  |
-| 85 | Followed Channel Updated | Followed Channel Updated | Channels | Yes |  |
-| 106 | Channels Reordered | Channels Reordered | Channels |  | Only for moves with no audit log entry of their own. A move that has one is logged as Channel Update |
-| 30 | Server Modified | Server Modified | Server | Yes |  |
-| 52 | Server Icon Update | Server Icon Updated | Server | Yes |  |
-| 55 | Server Boosted | Server Boosted | Server |  | Says "Someone" when Discord does not say who boosted |
-| 56 | Server Boost Removed | Server Boost Removed | Server |  | Says "Someone" when Discord does not say who stopped boosting |
-| 107 | Server Banner Update | Server Banner Updated | Server | Yes |  |
-| 31 | Role Create | Role Created | Roles | Yes |  |
-| 32 | Role Delete | Role Deleted | Roles | Yes |  |
-| 33 | Role Update | Role Modified | Roles | Yes | Shows gradient and holographic colours |
-| 50 | Role Permissions Updated | Role Permissions Updated | Roles | Yes |  |
-| 53 | Role Icon Update | Role Icon Updated | Roles | Yes |  |
-| 68 | Logging Channel Changed | Logging Channel Changed | Quark Events |  |  |
-| 69 | Ignore Options Updated | Ignore Options Updated | Quark Events |  | Also records Active Ignore requests. Those are logged even when this type is switched off |
-| 70 | Language Changed | Language Changed | Quark Events |  |  |
-| 71 | Token Revoked | Token Revoked | Quark Events |  |  |
-| 72 | Token Generated | Token Generated | Quark Events |  |  |
-| 73 | Tag Deleted | Tag Deleted | Quark Events |  |  |
-| 74 | Tag Added | Tag Added | Quark Events |  |  |
-| 75 | Tag Updated | Tag Updated | Quark Events |  |  |
-| 76 | Logging Options Updated | Logging Options Updated | Quark Events |  |  |
-| 77 | Log Updated | Log Updated | Quark Events |  |  |
-| 78 | Configuration Reset | Configuration Reset | Quark Events |  |  |
-| 89 | Server Subscription Update | Server Upgraded / Server Plan Changed / Server Downgraded | Quark Events |  | Server Plan Changed when a server moves between Pro Lite and Pro. Says who gave the plan, or whose plan it is |
-| 99 | Dashboard Access Changed | Dashboard Access Changed | Quark Events |  |  |
-| 101 | Rule Action | Rule Action | Quark Events |  | What an automation rule did, and what an action button on a log or a tag did when it was pressed. A rule's moderation actions are logged even when this type is switched off |
-| 117 | Automation Created | Automation Created | Quark Events |  | What sets it off and what it does. Before October 2026 this was a line in Logging Options Updated |
-| 118 | Automation Updated | Automation Updated | Quark Events |  | Only what changed: name, on or off, dry run, what sets it off, conditions, actions |
-| 119 | Automation Deleted | Automation Deleted | Quark Events |  | What it was set off by and what it did |
-| 124 | Command Access Changed | Command Access Changed | Quark Events |  | A role's command access changed, or using commands by Discord permission was switched on or off |
-| 39 | Ban | Ban | Modlogs | Yes | Always logged for bots |
-| 40 | Timeout | Timeout | Modlogs | Yes | Always logged for bots |
-| 41 | Kick | Kick | Modlogs | Yes | Always logged for bots |
-| 42 | Timeout Removed | Timeout Removed | Modlogs | Yes | Always logged for bots |
-| 43 | Unban | Unban | Modlogs | Yes | Always logged for bots |
-| 120 | Warn | Warn | Modlogs |  | Always logged for bots |
-| 121 | Warn Removed | Warn Removed | Modlogs |  | Always logged for bots |
+| 1 | <img src="https://quark.bot/public/icons/logs/1.svg" alt="" width="20" height="20" className="inline-block align-middle m-0" loading="lazy" /> Member Join | User Joined | Members |  | Always logged for bots. Says "joined without an invite" when Quark is an Administrator and found no invite that was used |
+| 2 | <img src="https://quark.bot/public/icons/logs/2.svg" alt="" width="20" height="20" className="inline-block align-middle m-0" loading="lazy" /> Member Leave | User Left | Members |  | Always logged for bots |
+| 25 | <img src="https://quark.bot/public/icons/logs/25.svg" alt="" width="20" height="20" className="inline-block align-middle m-0" loading="lazy" /> Nickname Update | Nickname Updated | Members | Yes |  |
+| 26 | <img src="https://quark.bot/public/icons/logs/26.svg" alt="" width="20" height="20" className="inline-block align-middle m-0" loading="lazy" /> Server Avatar Changed | Server Avatar Changed | Members |  |  |
+| 44 | <img src="https://quark.bot/public/icons/logs/44.svg" alt="" width="20" height="20" className="inline-block align-middle m-0" loading="lazy" /> Role Given | Role Given | Members | Yes |  |
+| 45 | <img src="https://quark.bot/public/icons/logs/45.svg" alt="" width="20" height="20" className="inline-block align-middle m-0" loading="lazy" /> Role Taken | Role Taken | Members | Yes |  |
+| 46 | <img src="https://quark.bot/public/icons/logs/46.svg" alt="" width="20" height="20" className="inline-block align-middle m-0" loading="lazy" /> Members Pruned | Members Pruned | Members | Yes |  |
+| 57 | <img src="https://quark.bot/public/icons/logs/57.svg" alt="" width="20" height="20" className="inline-block align-middle m-0" loading="lazy" /> Bot Added | Bot Added | Members | Yes | Always logged for bots |
+| 58 | <img src="https://quark.bot/public/icons/logs/58.svg" alt="" width="20" height="20" className="inline-block align-middle m-0" loading="lazy" /> Bot Removed | Bot Removed | Members |  | Always logged for bots |
+| 122 | <img src="https://quark.bot/public/icons/logs/122.svg" alt="" width="20" height="20" className="inline-block align-middle m-0" loading="lazy" /> Discord Signal Added | Discord Signal Added | Members |  | Discord flags a member for suspected spam or unusual DM activity, or a flagged member joins |
+| 123 | <img src="https://quark.bot/public/icons/logs/123.svg" alt="" width="20" height="20" className="inline-block align-middle m-0" loading="lazy" /> Discord Signal Cleared | Discord Signal Cleared | Members |  | Discord takes such a flag off a member |
+| 0 | <img src="https://quark.bot/public/icons/logs/0.svg" alt="" width="20" height="20" className="inline-block align-middle m-0" loading="lazy" /> Delete Attachment | Attachment Deleted | Messages |  | Sent to the Files channel. A separate log when a Files channel is set, or when an attachment is removed by editing a message |
+| 3 | <img src="https://quark.bot/public/icons/logs/3.svg" alt="" width="20" height="20" className="inline-block align-middle m-0" loading="lazy" /> Delete Multiple Messages | Multiple Messages Deleted | Messages | Yes | Always logged for bots. Attaches a text file of the deleted messages |
+| 4 | <img src="https://quark.bot/public/icons/logs/4.svg" alt="" width="20" height="20" className="inline-block align-middle m-0" loading="lazy" /> Delete Thread Message | Message Deleted | Messages |  |  |
+| 5 | <img src="https://quark.bot/public/icons/logs/5.svg" alt="" width="20" height="20" className="inline-block align-middle m-0" loading="lazy" /> Delete Single Message | Message Deleted | Messages |  |  |
+| 6 | <img src="https://quark.bot/public/icons/logs/6.svg" alt="" width="20" height="20" className="inline-block align-middle m-0" loading="lazy" /> Edit Thread Message | Message Edited | Messages |  |  |
+| 7 | <img src="https://quark.bot/public/icons/logs/7.svg" alt="" width="20" height="20" className="inline-block align-middle m-0" loading="lazy" /> Edit Message | Message Edited | Messages |  | Also an edit to a bot's embeds, with what changed in them. One embed-only edit per message every five minutes |
+| 10 | <img src="https://quark.bot/public/icons/logs/10.svg" alt="" width="20" height="20" className="inline-block align-middle m-0" loading="lazy" /> Thread Create | Thread Created | Messages |  |  |
+| 11 | <img src="https://quark.bot/public/icons/logs/11.svg" alt="" width="20" height="20" className="inline-block align-middle m-0" loading="lazy" /> Thread Delete | Thread Deleted | Messages | Yes |  |
+| 34 | <img src="https://quark.bot/public/icons/logs/34.svg" alt="" width="20" height="20" className="inline-block align-middle m-0" loading="lazy" /> Message Pinned | Message Pinned | Messages |  | Sent without who did it when the audit log does not say, for example without View Audit Log |
+| 35 | <img src="https://quark.bot/public/icons/logs/35.svg" alt="" width="20" height="20" className="inline-block align-middle m-0" loading="lazy" /> Message Unpinned | Message Unpinned | Messages |  | Sent without who did it when the audit log does not say, for example without View Audit Log |
+| 51 | <img src="https://quark.bot/public/icons/logs/51.svg" alt="" width="20" height="20" className="inline-block align-middle m-0" loading="lazy" /> Reaction Removed | Reaction Removed | Messages |  |  |
+| 86 | <img src="https://quark.bot/public/icons/logs/86.svg" alt="" width="20" height="20" className="inline-block align-middle m-0" loading="lazy" /> Poll Deleted | Poll Deleted | Messages |  |  |
+| 87 | <img src="https://quark.bot/public/icons/logs/87.svg" alt="" width="20" height="20" className="inline-block align-middle m-0" loading="lazy" /> Thread Updated | Thread Modified | Messages | Yes | A thread's name, slowmode, auto-archive duration, tags, pin and whether members can invite. Closing, reopening, locking and unlocking have their own log types |
+| 100 | <img src="https://quark.bot/public/icons/logs/100.svg" alt="" width="20" height="20" className="inline-block align-middle m-0" loading="lazy" /> Multiple Reactions Removed | Multiple Reactions Removed | Messages |  | Several reaction removals close together, sent as one log |
+| 102 | <img src="https://quark.bot/public/icons/logs/102.svg" alt="" width="20" height="20" className="inline-block align-middle m-0" loading="lazy" /> Auto Moderation Message Blocked | AutoMod Blocked a Message | Messages | Yes | Names the AutoMod rule and shows what the blocked message said, unless **Include content** is off |
+| 103 | <img src="https://quark.bot/public/icons/logs/103.svg" alt="" width="20" height="20" className="inline-block align-middle m-0" loading="lazy" /> Thread Member Joined | Thread Member Joined | Messages |  |  |
+| 104 | <img src="https://quark.bot/public/icons/logs/104.svg" alt="" width="20" height="20" className="inline-block align-middle m-0" loading="lazy" /> Thread Member Left | Thread Member Left | Messages |  |  |
+| 105 | <img src="https://quark.bot/public/icons/logs/105.svg" alt="" width="20" height="20" className="inline-block align-middle m-0" loading="lazy" /> Multiple Thread Member Events | Multiple Thread Member Events | Messages |  | Several thread joins and leaves at the same moment, sent as one log |
+| 108 | <img src="https://quark.bot/public/icons/logs/108.svg" alt="" width="20" height="20" className="inline-block align-middle m-0" loading="lazy" /> Reactions Cleared | Reactions Cleared | Messages |  | Lists the reactions Quark had a record of |
+| 109 | <img src="https://quark.bot/public/icons/logs/109.svg" alt="" width="20" height="20" className="inline-block align-middle m-0" loading="lazy" /> Thread Closed | Thread Closed | Messages | Yes | Not sent when Discord closes a thread for inactivity. A "Close and lock" sends this and Thread Locked |
+| 110 | <img src="https://quark.bot/public/icons/logs/110.svg" alt="" width="20" height="20" className="inline-block align-middle m-0" loading="lazy" /> Thread Reopened | Thread Reopened | Messages | Yes |  |
+| 111 | <img src="https://quark.bot/public/icons/logs/111.svg" alt="" width="20" height="20" className="inline-block align-middle m-0" loading="lazy" /> Thread Locked | Thread Locked | Messages | Yes | A "Close and lock" sends Thread Closed and this |
+| 112 | <img src="https://quark.bot/public/icons/logs/112.svg" alt="" width="20" height="20" className="inline-block align-middle m-0" loading="lazy" /> Thread Unlocked | Thread Unlocked | Messages | Yes |  |
+| 8 | <img src="https://quark.bot/public/icons/logs/8.svg" alt="" width="20" height="20" className="inline-block align-middle m-0" loading="lazy" /> Stream Start | Stream Started | Voice |  |  |
+| 9 | <img src="https://quark.bot/public/icons/logs/9.svg" alt="" width="20" height="20" className="inline-block align-middle m-0" loading="lazy" /> Stream End | Stream Ended | Voice |  |  |
+| 12 | <img src="https://quark.bot/public/icons/logs/12.svg" alt="" width="20" height="20" className="inline-block align-middle m-0" loading="lazy" /> Video Start | Video Started | Voice |  |  |
+| 13 | <img src="https://quark.bot/public/icons/logs/13.svg" alt="" width="20" height="20" className="inline-block align-middle m-0" loading="lazy" /> Video Stop | Video Stopped | Voice |  |  |
+| 14 | <img src="https://quark.bot/public/icons/logs/14.svg" alt="" width="20" height="20" className="inline-block align-middle m-0" loading="lazy" /> Moved | Moved | Voice | Yes |  |
+| 15 | <img src="https://quark.bot/public/icons/logs/15.svg" alt="" width="20" height="20" className="inline-block align-middle m-0" loading="lazy" /> Voice Channel Change | Changed Channel | Voice |  |  |
+| 16 | <img src="https://quark.bot/public/icons/logs/16.svg" alt="" width="20" height="20" className="inline-block align-middle m-0" loading="lazy" /> Server Deafen | Deafened | Voice |  | Moderator shown on Quark Pro |
+| 17 | <img src="https://quark.bot/public/icons/logs/17.svg" alt="" width="20" height="20" className="inline-block align-middle m-0" loading="lazy" /> Voice Channel Join | Joined Channel | Voice |  |  |
+| 18 | <img src="https://quark.bot/public/icons/logs/18.svg" alt="" width="20" height="20" className="inline-block align-middle m-0" loading="lazy" /> Voice Channel Leave | Left Channel | Voice |  |  |
+| 19 | <img src="https://quark.bot/public/icons/logs/19.svg" alt="" width="20" height="20" className="inline-block align-middle m-0" loading="lazy" /> Server Mute | Muted | Voice |  | Moderator shown on Quark Pro |
+| 20 | <img src="https://quark.bot/public/icons/logs/20.svg" alt="" width="20" height="20" className="inline-block align-middle m-0" loading="lazy" /> Server Undeafen | Undeafened | Voice |  | Moderator shown on Quark Pro |
+| 21 | <img src="https://quark.bot/public/icons/logs/21.svg" alt="" width="20" height="20" className="inline-block align-middle m-0" loading="lazy" /> Server Unmute | Unmuted | Voice |  | Moderator shown on Quark Pro |
+| 22 | <img src="https://quark.bot/public/icons/logs/22.svg" alt="" width="20" height="20" className="inline-block align-middle m-0" loading="lazy" /> Disconnected | Disconnected | Voice | Yes |  |
+| 54 | <img src="https://quark.bot/public/icons/logs/54.svg" alt="" width="20" height="20" className="inline-block align-middle m-0" loading="lazy" /> Voice Channel Status Updated | Voice Channel Status Updated | Voice | Yes |  |
+| 59 | <img src="https://quark.bot/public/icons/logs/59.svg" alt="" width="20" height="20" className="inline-block align-middle m-0" loading="lazy" /> Stage Started | Stage Started | Voice | Yes |  |
+| 60 | <img src="https://quark.bot/public/icons/logs/60.svg" alt="" width="20" height="20" className="inline-block align-middle m-0" loading="lazy" /> Stage Ended | Stage Ended | Voice | Yes |  |
+| 61 | <img src="https://quark.bot/public/icons/logs/61.svg" alt="" width="20" height="20" className="inline-block align-middle m-0" loading="lazy" /> Stage Updated | Stage Updated | Voice | Yes |  |
+| 62 | <img src="https://quark.bot/public/icons/logs/62.svg" alt="" width="20" height="20" className="inline-block align-middle m-0" loading="lazy" /> New Stage Speaker | New Stage Speaker | Voice |  |  |
+| 63 | <img src="https://quark.bot/public/icons/logs/63.svg" alt="" width="20" height="20" className="inline-block align-middle m-0" loading="lazy" /> Speaker Invited | Speaker Invited | Voice |  |  |
+| 64 | <img src="https://quark.bot/public/icons/logs/64.svg" alt="" width="20" height="20" className="inline-block align-middle m-0" loading="lazy" /> Stopped Speaking | Stopped Speaking | Voice |  |  |
+| 88 | <img src="https://quark.bot/public/icons/logs/88.svg" alt="" width="20" height="20" className="inline-block align-middle m-0" loading="lazy" /> Multiple Voice Channel Events | Multiple Voice Channel Events | Voice |  | Several voice events close together, sent as one log |
+| 23 | <img src="https://quark.bot/public/icons/logs/23.svg" alt="" width="20" height="20" className="inline-block align-middle m-0" loading="lazy" /> Invite Create | Invite Created | Actions |  |  |
+| 24 | <img src="https://quark.bot/public/icons/logs/24.svg" alt="" width="20" height="20" className="inline-block align-middle m-0" loading="lazy" /> Invite Delete | Invite Deleted | Actions | Yes |  |
+| 36 | <img src="https://quark.bot/public/icons/logs/36.svg" alt="" width="20" height="20" className="inline-block align-middle m-0" loading="lazy" /> Emoji Create | Emoji Created | Actions | Yes |  |
+| 37 | <img src="https://quark.bot/public/icons/logs/37.svg" alt="" width="20" height="20" className="inline-block align-middle m-0" loading="lazy" /> Emoji Delete | Emoji Deleted | Actions | Yes |  |
+| 38 | <img src="https://quark.bot/public/icons/logs/38.svg" alt="" width="20" height="20" className="inline-block align-middle m-0" loading="lazy" /> Emoji Update | Emoji Edited | Actions | Yes |  |
+| 65 | <img src="https://quark.bot/public/icons/logs/65.svg" alt="" width="20" height="20" className="inline-block align-middle m-0" loading="lazy" /> Event Created | Event Created | Actions | Yes |  |
+| 66 | <img src="https://quark.bot/public/icons/logs/66.svg" alt="" width="20" height="20" className="inline-block align-middle m-0" loading="lazy" /> Event Deleted | Event Deleted | Actions | Yes |  |
+| 67 | <img src="https://quark.bot/public/icons/logs/67.svg" alt="" width="20" height="20" className="inline-block align-middle m-0" loading="lazy" /> Event Updated | Event Updated | Actions | Yes |  |
+| 90 | <img src="https://quark.bot/public/icons/logs/90.svg" alt="" width="20" height="20" className="inline-block align-middle m-0" loading="lazy" /> Sticker Created | Sticker Created | Actions | Yes |  |
+| 91 | <img src="https://quark.bot/public/icons/logs/91.svg" alt="" width="20" height="20" className="inline-block align-middle m-0" loading="lazy" /> Sticker Deleted | Sticker Deleted | Actions | Yes |  |
+| 92 | <img src="https://quark.bot/public/icons/logs/92.svg" alt="" width="20" height="20" className="inline-block align-middle m-0" loading="lazy" /> Sticker Updated | Sticker Edited | Actions | Yes |  |
+| 93 | <img src="https://quark.bot/public/icons/logs/93.svg" alt="" width="20" height="20" className="inline-block align-middle m-0" loading="lazy" /> Soundboard Sound Added | Soundboard Sound Added | Actions |  | Without View Audit Log, sent without who did it |
+| 94 | <img src="https://quark.bot/public/icons/logs/94.svg" alt="" width="20" height="20" className="inline-block align-middle m-0" loading="lazy" /> Soundboard Sound Deleted | Soundboard Sound Deleted | Actions |  | Without View Audit Log, sent without who did it |
+| 95 | <img src="https://quark.bot/public/icons/logs/95.svg" alt="" width="20" height="20" className="inline-block align-middle m-0" loading="lazy" /> Soundboard Sound Updated | Soundboard Sound Updated | Actions |  | Without View Audit Log, sent without who did it |
+| 96 | <img src="https://quark.bot/public/icons/logs/96.svg" alt="" width="20" height="20" className="inline-block align-middle m-0" loading="lazy" /> Auto Moderation Rule Created | Auto Moderation Rule Created | Actions |  | Without View Audit Log, sent without who did it |
+| 97 | <img src="https://quark.bot/public/icons/logs/97.svg" alt="" width="20" height="20" className="inline-block align-middle m-0" loading="lazy" /> Auto Moderation Rule Deleted | Auto Moderation Rule Deleted | Actions |  | Without View Audit Log, sent without who did it |
+| 98 | <img src="https://quark.bot/public/icons/logs/98.svg" alt="" width="20" height="20" className="inline-block align-middle m-0" loading="lazy" /> Auto Moderation Rule Updated | Auto Moderation Rule Updated | Actions |  | Without View Audit Log, sent without who did it |
+| 27 | <img src="https://quark.bot/public/icons/logs/27.svg" alt="" width="20" height="20" className="inline-block align-middle m-0" loading="lazy" /> Channel Create | Channel Created | Channels | Yes |  |
+| 28 | <img src="https://quark.bot/public/icons/logs/28.svg" alt="" width="20" height="20" className="inline-block align-middle m-0" loading="lazy" /> Channel Delete | Channel Deleted | Channels | Yes |  |
+| 29 | <img src="https://quark.bot/public/icons/logs/29.svg" alt="" width="20" height="20" className="inline-block align-middle m-0" loading="lazy" /> Channel Update | Channel Modified | Channels | Yes | Includes a forum or media channel's guidelines, tags, default reaction, post slowmode, sort order, layout, require-a-tag and hide-after-inactivity settings |
+| 47 | <img src="https://quark.bot/public/icons/logs/47.svg" alt="" width="20" height="20" className="inline-block align-middle m-0" loading="lazy" /> Channel Permissions Added | Channel Permissions Added | Channels | Yes |  |
+| 48 | <img src="https://quark.bot/public/icons/logs/48.svg" alt="" width="20" height="20" className="inline-block align-middle m-0" loading="lazy" /> Channel Permissions Deleted | Channel Permissions Removed | Channels | Yes |  |
+| 49 | <img src="https://quark.bot/public/icons/logs/49.svg" alt="" width="20" height="20" className="inline-block align-middle m-0" loading="lazy" /> Channel Permissions Updated | Channel Permissions Updated | Channels | Yes |  |
+| 79 | <img src="https://quark.bot/public/icons/logs/79.svg" alt="" width="20" height="20" className="inline-block align-middle m-0" loading="lazy" /> Webhook Created | Webhook Created | Channels | Yes |  |
+| 80 | <img src="https://quark.bot/public/icons/logs/80.svg" alt="" width="20" height="20" className="inline-block align-middle m-0" loading="lazy" /> Webhook Deleted | Webhook Deleted | Channels | Yes |  |
+| 81 | <img src="https://quark.bot/public/icons/logs/81.svg" alt="" width="20" height="20" className="inline-block align-middle m-0" loading="lazy" /> Webhook Modified | Webhook Modified | Channels | Yes |  |
+| 82 | <img src="https://quark.bot/public/icons/logs/82.svg" alt="" width="20" height="20" className="inline-block align-middle m-0" loading="lazy" /> Webhook Avatar Updated | Webhook Avatar Updated | Channels | Yes |  |
+| 83 | <img src="https://quark.bot/public/icons/logs/83.svg" alt="" width="20" height="20" className="inline-block align-middle m-0" loading="lazy" /> Channel Followed | Channel Followed | Channels | Yes |  |
+| 84 | <img src="https://quark.bot/public/icons/logs/84.svg" alt="" width="20" height="20" className="inline-block align-middle m-0" loading="lazy" /> Channel Unfollowed | Channel Unfollowed | Channels | Yes |  |
+| 85 | <img src="https://quark.bot/public/icons/logs/85.svg" alt="" width="20" height="20" className="inline-block align-middle m-0" loading="lazy" /> Followed Channel Updated | Followed Channel Updated | Channels | Yes |  |
+| 106 | <img src="https://quark.bot/public/icons/logs/106.svg" alt="" width="20" height="20" className="inline-block align-middle m-0" loading="lazy" /> Channels Reordered | Channels Reordered | Channels |  | Only for moves with no audit log entry of their own. A move that has one is logged as Channel Update |
+| 30 | <img src="https://quark.bot/public/icons/logs/30.svg" alt="" width="20" height="20" className="inline-block align-middle m-0" loading="lazy" /> Server Modified | Server Modified | Server | Yes |  |
+| 52 | <img src="https://quark.bot/public/icons/logs/52.svg" alt="" width="20" height="20" className="inline-block align-middle m-0" loading="lazy" /> Server Icon Update | Server Icon Updated | Server | Yes |  |
+| 55 | <img src="https://quark.bot/public/icons/logs/55.svg" alt="" width="20" height="20" className="inline-block align-middle m-0" loading="lazy" /> Server Boosted | Server Boosted | Server |  | Says "Someone" when Discord does not say who boosted |
+| 56 | <img src="https://quark.bot/public/icons/logs/56.svg" alt="" width="20" height="20" className="inline-block align-middle m-0" loading="lazy" /> Server Boost Removed | Server Boost Removed | Server |  | Says "Someone" when Discord does not say who stopped boosting |
+| 107 | <img src="https://quark.bot/public/icons/logs/107.svg" alt="" width="20" height="20" className="inline-block align-middle m-0" loading="lazy" /> Server Banner Update | Server Banner Updated | Server | Yes |  |
+| 31 | <img src="https://quark.bot/public/icons/logs/31.svg" alt="" width="20" height="20" className="inline-block align-middle m-0" loading="lazy" /> Role Create | Role Created | Roles | Yes |  |
+| 32 | <img src="https://quark.bot/public/icons/logs/32.svg" alt="" width="20" height="20" className="inline-block align-middle m-0" loading="lazy" /> Role Delete | Role Deleted | Roles | Yes |  |
+| 33 | <img src="https://quark.bot/public/icons/logs/33.svg" alt="" width="20" height="20" className="inline-block align-middle m-0" loading="lazy" /> Role Update | Role Modified | Roles | Yes | Shows gradient and holographic colours |
+| 50 | <img src="https://quark.bot/public/icons/logs/50.svg" alt="" width="20" height="20" className="inline-block align-middle m-0" loading="lazy" /> Role Permissions Updated | Role Permissions Updated | Roles | Yes |  |
+| 53 | <img src="https://quark.bot/public/icons/logs/53.svg" alt="" width="20" height="20" className="inline-block align-middle m-0" loading="lazy" /> Role Icon Update | Role Icon Updated | Roles | Yes |  |
+| 68 | <img src="https://quark.bot/public/icons/logs/68.svg" alt="" width="20" height="20" className="inline-block align-middle m-0" loading="lazy" /> Logging Channel Changed | Logging Channel Changed | Quark Events |  |  |
+| 69 | <img src="https://quark.bot/public/icons/logs/69.svg" alt="" width="20" height="20" className="inline-block align-middle m-0" loading="lazy" /> Ignore Options Updated | Ignore Options Updated | Quark Events |  | Also records Active Ignore requests. Those are logged even when this type is switched off |
+| 70 | <img src="https://quark.bot/public/icons/logs/70.svg" alt="" width="20" height="20" className="inline-block align-middle m-0" loading="lazy" /> Language Changed | Language Changed | Quark Events |  |  |
+| 71 | <img src="https://quark.bot/public/icons/logs/71.svg" alt="" width="20" height="20" className="inline-block align-middle m-0" loading="lazy" /> Token Revoked | Token Revoked | Quark Events |  |  |
+| 72 | <img src="https://quark.bot/public/icons/logs/72.svg" alt="" width="20" height="20" className="inline-block align-middle m-0" loading="lazy" /> Token Generated | Token Generated | Quark Events |  |  |
+| 73 | <img src="https://quark.bot/public/icons/logs/73.svg" alt="" width="20" height="20" className="inline-block align-middle m-0" loading="lazy" /> Tag Deleted | Tag Deleted | Quark Events |  |  |
+| 74 | <img src="https://quark.bot/public/icons/logs/74.svg" alt="" width="20" height="20" className="inline-block align-middle m-0" loading="lazy" /> Tag Added | Tag Added | Quark Events |  |  |
+| 75 | <img src="https://quark.bot/public/icons/logs/75.svg" alt="" width="20" height="20" className="inline-block align-middle m-0" loading="lazy" /> Tag Updated | Tag Updated | Quark Events |  |  |
+| 76 | <img src="https://quark.bot/public/icons/logs/76.svg" alt="" width="20" height="20" className="inline-block align-middle m-0" loading="lazy" /> Logging Options Updated | Logging Options Updated | Quark Events |  |  |
+| 77 | <img src="https://quark.bot/public/icons/logs/77.svg" alt="" width="20" height="20" className="inline-block align-middle m-0" loading="lazy" /> Log Updated | Log Updated | Quark Events |  |  |
+| 78 | <img src="https://quark.bot/public/icons/logs/78.svg" alt="" width="20" height="20" className="inline-block align-middle m-0" loading="lazy" /> Configuration Reset | Configuration Reset | Quark Events |  |  |
+| 89 | <img src="https://quark.bot/public/icons/logs/89.svg" alt="" width="20" height="20" className="inline-block align-middle m-0" loading="lazy" /> Server Subscription Update | Server Upgraded / Server Plan Changed / Server Downgraded | Quark Events |  | Server Plan Changed when a server moves between Pro Lite and Pro. Says who gave the plan, or whose plan it is |
+| 99 | <img src="https://quark.bot/public/icons/logs/99.svg" alt="" width="20" height="20" className="inline-block align-middle m-0" loading="lazy" /> Dashboard Access Changed | Dashboard Access Changed | Quark Events |  |  |
+| 101 | <img src="https://quark.bot/public/icons/logs/101.svg" alt="" width="20" height="20" className="inline-block align-middle m-0" loading="lazy" /> Rule Action | Rule Action | Quark Events |  | What an automation rule did, and what an action button on a log or a tag did when it was pressed. A rule's moderation actions are logged even when this type is switched off |
+| 117 | <img src="https://quark.bot/public/icons/logs/117.svg" alt="" width="20" height="20" className="inline-block align-middle m-0" loading="lazy" /> Automation Created | Automation Created | Quark Events |  | What sets it off and what it does. Before October 2026 this was a line in Logging Options Updated |
+| 118 | <img src="https://quark.bot/public/icons/logs/118.svg" alt="" width="20" height="20" className="inline-block align-middle m-0" loading="lazy" /> Automation Updated | Automation Updated | Quark Events |  | Only what changed: name, on or off, dry run, what sets it off, conditions, actions |
+| 119 | <img src="https://quark.bot/public/icons/logs/119.svg" alt="" width="20" height="20" className="inline-block align-middle m-0" loading="lazy" /> Automation Deleted | Automation Deleted | Quark Events |  | What it was set off by and what it did |
+| 124 | <img src="https://quark.bot/public/icons/logs/124.svg" alt="" width="20" height="20" className="inline-block align-middle m-0" loading="lazy" /> Command Access Changed | Command Access Changed | Quark Events |  | A role's command access changed, or using commands by Discord permission was switched on or off |
+| 39 | <img src="https://quark.bot/public/icons/logs/39.svg" alt="" width="20" height="20" className="inline-block align-middle m-0" loading="lazy" /> Ban | Ban | Modlogs | Yes | Always logged for bots |
+| 40 | <img src="https://quark.bot/public/icons/logs/40.svg" alt="" width="20" height="20" className="inline-block align-middle m-0" loading="lazy" /> Timeout | Timeout | Modlogs | Yes | Always logged for bots |
+| 41 | <img src="https://quark.bot/public/icons/logs/41.svg" alt="" width="20" height="20" className="inline-block align-middle m-0" loading="lazy" /> Kick | Kick | Modlogs | Yes | Always logged for bots |
+| 42 | <img src="https://quark.bot/public/icons/logs/42.svg" alt="" width="20" height="20" className="inline-block align-middle m-0" loading="lazy" /> Timeout Removed | Timeout Removed | Modlogs | Yes | Always logged for bots |
+| 43 | <img src="https://quark.bot/public/icons/logs/43.svg" alt="" width="20" height="20" className="inline-block align-middle m-0" loading="lazy" /> Unban | Unban | Modlogs | Yes | Always logged for bots |
+| 120 | <img src="https://quark.bot/public/icons/logs/120.svg" alt="" width="20" height="20" className="inline-block align-middle m-0" loading="lazy" /> Warn | Warn | Modlogs |  | Always logged for bots |
+| 121 | <img src="https://quark.bot/public/icons/logs/121.svg" alt="" width="20" height="20" className="inline-block align-middle m-0" loading="lazy" /> Warn Removed | Warn Removed | Modlogs |  | Always logged for bots |
 {/* GENERATED:END */}
 
 <Note>Older logs end their footer with the log type ID after the user ID. Newer logs show only `ID:` followed by the ID.</Note>

@@ -19,6 +19,7 @@ import { createRequire } from "node:module";
 import { readFileSync, writeFileSync } from "node:fs";
 import { dirname, resolve } from "node:path";
 import { fileURLToPath } from "node:url";
+import { logTypeCell } from "./log-type-cell.mjs";
 
 const here = dirname(fileURLToPath(import.meta.url));
 const root = resolve(here, "..");
@@ -135,7 +136,7 @@ function logTypesTable() {
         notes.push("Always logged for bots");
       if (NOTES[log.id]) notes.push(NOTES[log.id]);
       rows.push(
-        `| ${log.id} | ${log.name} | ${discordTitles[log.id] ?? log.name} | ${label} | ${
+        `| ${log.id} | ${logTypeCell(log)} | ${discordTitles[log.id] ?? log.name} | ${label} | ${
           NEEDS_AUDIT_LOG.has(log.id) ? "Yes" : ""
         } | ${notes.join(". ")} |`,
       );
