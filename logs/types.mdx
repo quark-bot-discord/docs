@@ -6,13 +6,15 @@ description: 'Every log type Quark can send, with its ID and category'
 
 Every log type is available on every plan, and each one can be switched on or off individually on the dashboard under **Logging → Individual Log Config**.
 
-## Reading the table
+<Accordion title="How to read the tables" icon="book-open">
 
 - **ID** is the number the [API](/api-reference/introduction) and the log viewer's filters use for the log type.
 - **Log type** shows the name used on the dashboard and in the [log viewer](/logs/viewer). If the title in Discord differs, it appears underneath. Channel logs include the kind of channel, as in "Text Channel Created".
 - Each table covers one **category**, which determines where Quark sends the log. See [how logs are routed](/logs/overview#where-logs-go).
 - A **shield** marks logs that require [View Audit Log](/permissions#view-audit-log). Quark can send the others without that permission, though some details may be missing.
 - **Always logged for bots** means the log is sent even when a bot did it or it happened to a bot. Other types follow the [bot rules](/logs/behaviour#actions-by-bots).
+
+</Accordion>
 
 ## All log types
 
